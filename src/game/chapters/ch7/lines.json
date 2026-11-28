@@ -1,0 +1,36 @@
+{
+  "en": {
+    "hero": {
+      "ch7_late": "Almost midnight in Ruzafa, and Mia is still cheering us on. We have been building inside the exact same Antigravity chat thread since this morning.",
+      "ch7_full": "Whoa, our context meter just hit eighty-eight percent! Dozens of file reads, tool outputs, and diffs all piled up in one giant conversation.",
+      "ch7_prompt_intro": "Down to twenty-four percent context and our clean diff is approved. Now let us finish the Adoption Application Form in our local build while memory is sharp.",
+      "ch7_celebrate": "Look how crisp that Adoption Application Form is! Spanish phone checks, microchip links, and a spotless twenty-four percent memory bar.",
+      "ch7_oops_fill": "Hmm, that's not about Paws. Press Tab for my idea, or try again.",
+      "ch7_oops_fill@touch": "Hmm, that's not about Paws. Double-tap for my idea, or try again."
+    },
+    "aggy": {
+      "ch7_warning": "Good catch! One marathon chat thread fills my context window fast, so let us tidy up my memory before we write another line of code.",
+      "ch7_widget": "First ask a quick side question with /btw so it adds zero clutter, then run /compact to distill this thread down to twenty-four percent, and inspect the /diff!",
+      "ch7_compacted": "Aaah, that feels so crisp! Every architecture decision stayed intact while hours of old tool outputs vanished from my context window.",
+      "ch7_prompt": "My memory is light and sharp again! Tell me in plain words to wire the Adoption Application Form with Spanish phone validation into Paws.",
+      "ch7_next": "Compacting long threads keeps every answer fast and accurate. Next up, let us launch an overnight pre-launch test loop until every check turns green!"
+    }
+  },
+  "es": {
+    "hero": {
+      "ch7_late": "Casi medianoche en Ruzafa, y Mia sigue aquí dándonos ánimos. Llevamos desde esta mañana construyendo dentro del mismo hilo de chat en Antigravity.",
+      "ch7_full": "¡Vaya, el medidor de contexto acaba de llegar al ochenta y ocho por ciento! Docenas de archivos leídos, salidas de herramientas y diffs se han acumulado en un solo hilo.",
+      "ch7_prompt_intro": "Bajamos al veinticuatro por ciento de contexto y el diff limpio está aprobado. Terminemos el formulario de adopción en nuestra copia local ahora que la memoria está nítida.",
+      "ch7_celebrate": "¡Qué limpio quedó el formulario de adopción! Valida teléfonos españoles, enlaza el microchip y mantiene la memoria impecable al veinticuatro por ciento.",
+      "ch7_oops_fill": "Mmm, eso no va de Huellas. Pulsa Tab para mi idea, o prueba otra vez.",
+      "ch7_oops_fill@touch": "Mmm, eso no va de Huellas. Haz doble toque para mi idea, o prueba otra vez."
+    },
+    "aggy": {
+      "ch7_warning": "¡Buen ojo! Un hilo maratoniano llena mi ventana de contexto muy rápido, así que vamos a despejar mi memoria antes de escribir una línea más.",
+      "ch7_widget": "Primero haz una pregunta rápida con /btw para no sumar ruido, luego ejecuta /compact para resumir el hilo al veinticuatro por ciento y revisa el /diff.",
+      "ch7_compacted": "¡Qué alivio mental! Todas las decisiones clave siguen intactas mientras horas de salidas antiguas han desaparecido de mi memoria.",
+      "ch7_prompt": "¡Mi memoria vuelve a estar ligera y nítida! Pídeme con tus palabras conectar el formulario de adopción con validación de teléfono español en Huellas.",
+      "ch7_next": "Compactar hilos largos mantiene cada respuesta rápida y precisa. ¡A continuación, lanzaremos un bucle nocturno pre-estreno hasta poner todas las pruebas en verde!"
+    }
+  }
+}

@@ -1,0 +1,347 @@
+/* Chapter 4 — Safe Permissions (40 Valencia Shelter Dogs inside unified Paws Brand Shell) */
+
+.ch4-preview .preview-page {
+  gap: 7px;
+  padding: 10px 14px;
+  overflow-y: auto;
+}
+
+.ch4-badges-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.ch4-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.ch4-pill.online {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.ch4-pill.blocked {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.ch4-pill.sandbox {
+  background: #e0f2fe;
+  color: #0369a1;
+  font-family: var(--font-mono);
+}
+
+.ch4-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ch4-search-wrap {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 10px;
+  border: 1.5px solid #e2d5c4;
+  border-radius: 9px;
+  background: #fff;
+  color: #8a6f58;
+}
+
+.ch4-search-wrap:focus-within {
+  border-color: #16a34a;
+  box-shadow: 0 0 0 2px rgb(34 197 94 / 0.18);
+}
+
+.ch4-search-input {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  color: #3b2a1d;
+  font-size: 12.5px;
+  outline: none;
+}
+
+.ch4-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.ch4-filter-chip {
+  padding: 3px 9px;
+  border: 1px solid #dfd0bd;
+  border-radius: 999px;
+  background: #fff;
+  color: #6b5444;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.14s, color 0.14s, border-color 0.14s;
+}
+
+.ch4-filter-chip:hover {
+  border-color: #ea580c;
+}
+
+.ch4-filter-chip.active {
+  border-color: #16a34a;
+  background: #16a34a;
+  color: #fff;
+}
+
+.ch4-count-note {
+  margin: 0;
+  color: #8a6f58;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.ch4-roster-scroll {
+  flex: 1;
+  min-height: 110px;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  padding-right: 4px;
+  align-content: start;
+}
+
+.ch4-roster-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 9px;
+  border: 1.5px solid #e7d8c5;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 3px 10px rgb(120 70 20 / 0.06);
+  transition: border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.ch4-roster-row:hover {
+  border-color: rgb(22 163 74 / 0.45);
+  box-shadow: 0 6px 16px rgb(22 163 74 / 0.1);
+  transform: translateY(-1px);
+}
+
+.ch4-roster-avatar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 3px;
+  border: 2px solid rgb(180 145 115 / 0.55);
+  border-radius: 10px;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.72);
+  overflow: hidden;
+}
+
+.ch4-roster-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 2px 3px rgb(15 23 42 / 0.16));
+}
+
+.ch4-roster-num {
+  display: inline-block;
+  margin-right: 3px;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: #ffedd5;
+  color: #c2410c;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 800;
+  vertical-align: 1px;
+}
+
+.ch4-roster-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.ch4-roster-name {
+  margin: 0;
+  color: #291d14;
+  font-size: 12.5px;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ch4-roster-sub {
+  margin: 0;
+  color: #7c624d;
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ch4-size-tag {
+  flex: none;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: #f3e8d9;
+  color: #6b5444;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.ch4-empty {
+  grid-column: 1 / -1;
+  margin: 18px 0;
+  text-align: center;
+  color: #8a6f58;
+  font-size: 12.5px;
+}
+
+.ch4-footer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 7px;
+  border-top: 1px solid #eadfce;
+}
+
+.ch4-footer-hint {
+  margin: 0;
+  color: #7c624d;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ch4-continue-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 8px;
+  background: #16a34a;
+  color: #fff;
+  font-family: var(--font-pixel);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #14532d;
+  white-space: nowrap;
+}
+
+.ch4-continue-btn:hover,
+.ch4-continue-btn:focus-visible {
+  background: #15803d;
+  outline: 2px solid #facc15;
+  outline-offset: 2px;
+}
+
+@media (max-width: 720px) {
+  .ch4-roster-scroll {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Touch: 16px input so iOS does not zoom on focus, finger-sized filter chips. */
+@media (pointer: coarse) {
+  .ch4-search-input {
+    font-size: 16px;
+  }
+
+  .ch4-filter-chip {
+    min-height: 36px;
+    padding: 5px 12px;
+    font-size: 12.5px;
+  }
+
+  .ch4-pill,
+  .ch4-count-note,
+  .ch4-footer-hint {
+    font-size: 12px;
+  }
+
+  .ch4-roster-sub {
+    font-size: 12px;
+  }
+
+  .ch4-roster-name {
+    font-size: 13.5px;
+  }
+}
+
+/* Phones: the whole preview scrolls (paws-app-shell.css), so the roster is not a second
+   scroll box inside it. */
+@media (orientation: portrait) and (max-width: 600px), (orientation: landscape) and (max-height: 500px) {
+  .ch4-preview .preview-page {
+    overflow: visible;
+  }
+
+  .ch4-roster-scroll {
+    flex: none;
+    overflow: visible;
+  }
+}
+
+/* Touch: no text under 12px. Same selectors as the compact desktop sizes above, so these win. */
+@media (pointer: coarse) {
+  .ch4-pill,
+  .ch4-filter-chip,
+  .ch4-count-note,
+  .ch4-roster-num,
+  .ch4-roster-sub,
+  .ch4-size-tag,
+  .ch4-footer-hint,
+  .ch4-continue-btn {
+    font-size: 12px;
+  }
+}
+
+/* Touch: the roster's search box and filter chips are full 44px tap targets. */
+@media (pointer: coarse) {
+  .ch4-search-input,
+  .ch4-filter-chip {
+    min-height: 44px;
+  }
+}
+
+/* Touch: this chapter's own terminal title bar ("~/paws — agy · Ch. 4") is never under 12px. */
+@media (pointer: coarse) {
+  .game.chapter .term-bar {
+    font-size: 12px;
+  }
+}
+
+/* Full roster text: a row's name and breed line wrap instead of being cut. */
+.ch4-roster-name,
+.ch4-roster-sub {
+  overflow: visible;
+  text-overflow: clip;
+  white-space: normal;
+}
+
+/* A narrow window (phones, the short-landscape column, a Pro Max landscape window) lists the dogs
+   in one column, so each row keeps room for its name, barrio and breed. */
+@container paws-window (max-width: 540px) {
+  .ch4-roster-scroll {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,1216 @@
+/* Chapter 10: Valencia Launch Night — Interactive Vercel Drop, Live Adoption Feed & Social Share Card */
+
+.ch10-drop-window {
+  height: min(74vh, 680px);
+}
+
+.ch10-bar-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+
+.ch10-zip-dl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1.5px solid rgb(56 189 248 / 0.55);
+  background: rgb(14 165 233 / 0.18);
+  color: #e0f2fe;
+  font-family: var(--font-sans, system-ui, sans-serif);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: none;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: none;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.14s ease;
+}
+
+.ch10-zip-dl-btn:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.ch10-zip-dl-btn.compact {
+  padding: 3px 9px;
+  font-size: 12px;
+}
+
+.ch10-zip-dl-btn.on-light,
+.ch10-drop-window.is-live .ch10-zip-dl-btn.compact {
+  border-color: #0f766e;
+  background: #f0fdfa;
+  color: #0f766e;
+}
+
+.ch10-zip-dl-btn:hover,
+.ch10-zip-dl-btn:focus-visible {
+  background: rgb(14 165 233 / 0.3);
+  border-color: #7dd3fc;
+  outline: 2px solid #fde047;
+  outline-offset: 1px;
+  transform: translateY(-1px);
+}
+
+.ch10-zip-dl-btn.on-light:hover,
+.ch10-zip-dl-btn.on-light:focus-visible,
+.ch10-drop-window.is-live .ch10-zip-dl-btn.compact:hover,
+.ch10-drop-window.is-live .ch10-zip-dl-btn.compact:focus-visible {
+  background: #ccfbf1;
+  border-color: #0d9488;
+  color: #115e59;
+}
+
+/* Unmistakable High-Contrast Primary Pill Button for Open vercel.com/drop ↗ */
+.ch10-vercel-drop-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: none;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1.5px solid #ffffff;
+  background: #ffffff;
+  color: #090b12;
+  font-family: var(--font-sans, system-ui, sans-serif);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 4px 16px rgb(255 255 255 / 0.24), 0 0 0 1px rgb(56 189 248 / 0.35);
+  transition: transform 0.14s ease, background 0.14s ease, box-shadow 0.14s ease, color 0.14s ease;
+}
+
+.ch10-vercel-drop-cta.compact {
+  padding: 3px 10px;
+  font-size: 12px;
+  box-shadow: 0 2px 10px rgb(255 255 255 / 0.18);
+}
+
+.ch10-vercel-drop-cta.on-light,
+.ch10-drop-window.is-live .ch10-vercel-drop-cta.compact {
+  border-color: #090b12;
+  background: #090b12;
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgb(9 11 18 / 0.28);
+}
+
+.ch10-vercel-drop-cta:hover,
+.ch10-vercel-drop-cta:focus-visible {
+  background: #fde047;
+  border-color: #fde047;
+  color: #090b12;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgb(253 224 71 / 0.38);
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
+
+.ch10-vercel-drop-cta.on-light:hover,
+.ch10-vercel-drop-cta.on-light:focus-visible,
+.ch10-drop-window.is-live .ch10-vercel-drop-cta.compact:hover,
+.ch10-drop-window.is-live .ch10-vercel-drop-cta.compact:focus-visible {
+  background: #1e293b;
+  border-color: #090b12;
+  color: #fde047;
+}
+
+.ch10-drag-banner {
+  padding: 7px 12px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, rgb(250 204 21 / 0.2), rgb(56 189 248 / 0.2));
+  border: 1.5px solid rgb(250 204 21 / 0.65);
+  color: #fef08a;
+  font-size: 12px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.ch10-folder-chip.pulse-ready {
+  animation: ch10PulseRing 2s ease-in-out infinite;
+}
+
+.ch10-grab-pill {
+  margin-left: auto;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: rgb(255 255 255 / 0.1);
+  color: #fde047;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.ch10-drag-guide {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 2px 0;
+}
+
+.ch10-drag-dashed {
+  flex: 1;
+  max-width: 110px;
+  height: 0;
+  border-top: 2px dashed rgb(250 204 21 / 0.55);
+}
+
+.ch10-ghost-folder {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px dashed #fde047;
+  background: rgb(250 204 21 / 0.14);
+  color: #fef08a;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 800;
+  animation: ch10GhostDrag 1.35s ease-in-out infinite;
+}
+
+.ch10-dropzone.pulse-target {
+  border-color: rgb(250 204 21 / 0.65);
+  box-shadow: inset 0 0 0 1px rgb(56 189 248 / 0.28), 0 0 22px rgb(250 204 21 / 0.16);
+}
+
+.ch10-drop-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.ch10-drop-secondary-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.ch10-share-card .ch10-zip-dl-btn {
+  flex: 0 1 auto !important;
+  width: auto !important;
+  padding: 7px 14px !important;
+  border-radius: 999px !important;
+  border: 1.5px solid rgb(56 189 248 / 0.6) !important;
+  background: rgb(14 165 233 / 0.2) !important;
+  color: #e0f2fe !important;
+  font-family: var(--font-sans, system-ui, sans-serif) !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  box-shadow: none !important;
+}
+
+.ch10-share-card .ch10-zip-dl-btn:hover,
+.ch10-share-card .ch10-zip-dl-btn:focus-visible {
+  background: rgb(14 165 233 / 0.34) !important;
+  border-color: #7dd3fc !important;
+  color: #ffffff !important;
+}
+
+.ch10-share-foot-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+@keyframes ch10PulseRing {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgb(56 189 248 / 0.45), 0 8px 24px rgb(56 189 248 / 0.18);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgb(56 189 248 / 0), 0 10px 28px rgb(250 204 21 / 0.28);
+  }
+}
+
+@keyframes ch10GhostDrag {
+  0%, 100% {
+    transform: translateY(-3px);
+    opacity: 0.78;
+  }
+  55% {
+    transform: translateY(4px);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ch10-folder-chip.pulse-ready,
+  .ch10-ghost-folder {
+    animation: none;
+  }
+}
+
+.ch10-drop-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 9px;
+  min-height: 0;
+  padding: 10px 14px;
+  overflow-y: auto;
+}
+
+.ch10-vercel-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #fff;
+  font-size: 16px;
+}
+
+.ch10-vercel-tag {
+  margin-left: auto;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgb(56 189 248 / 0.16);
+  border: 1px solid rgb(56 189 248 / 0.4);
+  color: #7dd3fc;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.ch10-drop-explainer {
+  margin: 0;
+  padding: 8px 11px;
+  border-radius: 10px;
+  background: rgb(30 41 59 / 0.65);
+  border: 1px solid rgb(148 163 184 / 0.22);
+  color: #cbd5e1;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.ch10-drop-stage {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ch10-folder-chip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border: 1.5px solid #38bdf8;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgb(56 189 248 / 0.16), rgb(251 146 60 / 0.14));
+  box-shadow: 0 8px 24px rgb(56 189 248 / 0.18);
+  cursor: grab;
+  transition: transform 0.16s, box-shadow 0.16s, opacity 0.25s;
+}
+
+.ch10-folder-chip:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgb(56 189 248 / 0.3);
+}
+
+.ch10-folder-chip:active {
+  cursor: grabbing;
+}
+
+.ch10-folder-chip.launched {
+  opacity: 0.45;
+  transform: scale(0.96);
+  pointer-events: none;
+}
+
+.ch10-folder-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: #0284c7;
+  color: #fff;
+  flex: none;
+}
+
+.ch10-folder-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12.5px;
+}
+
+.ch10-folder-text strong {
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 14px;
+}
+
+.ch10-folder-text span {
+  color: #cbd5e1;
+  font-size: 12px;
+}
+
+.ch10-folder-text em {
+  color: #fde047;
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.ch10-dropzone {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 16px;
+  border: 2px dashed rgb(255 255 255 / 0.26);
+  border-radius: 14px;
+  background: radial-gradient(circle at 50% 0%, rgb(255 255 255 / 0.07), rgb(15 23 42 / 0.65));
+  text-align: center;
+  transition: border-color 0.16s, background 0.16s, transform 0.16s;
+}
+
+.ch10-dropzone.drag-over {
+  border-color: #4ade80;
+  background: radial-gradient(circle at 50% 50%, rgb(74 222 128 / 0.2), rgb(15 23 42 / 0.85));
+  transform: scale(1.015);
+}
+
+.ch10-dropzone h3 {
+  margin: 0;
+  color: #fff;
+  font-size: 15.5px;
+  font-weight: 800;
+}
+
+.ch10-dropzone p {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 12px;
+  max-width: 440px;
+}
+
+.ch10-cloud-icon {
+  color: #38bdf8;
+}
+
+.ch10-drop-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #fde047, #fb923c);
+  color: #090b12;
+  font-family: var(--font-pixel);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 0 0 2px rgb(250 204 21 / 0.45), 0 8px 24px rgb(251 146 60 / 0.28);
+}
+
+.ch10-drop-cta:hover,
+.ch10-drop-cta:focus-visible {
+  filter: brightness(1.08);
+  outline: 3px solid #38bdf8;
+  outline-offset: 2px;
+}
+
+.ch10-deploy-progress {
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ch10-spinner-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #fde047;
+  font-size: 13px;
+}
+
+.ch10-spin {
+  width: 14px;
+  height: 14px;
+  border: 2px solid #fde047;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+.ch10-bar-track {
+  height: 10px;
+  border-radius: 999px;
+  background: #1e293b;
+  overflow: hidden;
+}
+
+.ch10-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #38bdf8, #4ade80);
+  transition: width 0.45s ease-out;
+}
+
+.ch10-edge-note {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+/* =================================================== LIVE ADOPTION CELEBRATION */
+
+@keyframes ch10DogBounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes ch10HeartFloat {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scale(1.22);
+    opacity: 1;
+  }
+}
+
+@keyframes ch10FeedPop {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.ch10-live-panel {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.ch10-live-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.ch10-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #15803d, #0d9488);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  box-shadow: 0 2px 8px rgb(21 128 61 / 0.25);
+}
+
+.ch10-live-domain {
+  color: #0369a1;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.ch10-counter-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #fff7ed, #fef3c7);
+  border: 1.5px solid #fb923c;
+  text-align: center;
+}
+
+.ch10-counter-num {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #c2410c;
+  font-family: var(--font-arcade);
+  font-size: clamp(20px, 2vw, 28px);
+}
+
+.ch10-counter-hero p {
+  margin: 0;
+  color: #7c2d12;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.ch10-happy-pack {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 9px 11px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid #eadfce;
+  box-shadow: 0 4px 14px rgb(120 70 20 / 0.08);
+}
+
+.ch10-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 800;
+  color: #7c2d12;
+}
+
+.ch10-section-head > span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.ch10-pack-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.ch10-matched-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #ffe4e6;
+  color: #be123c;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.ch10-dog-pack-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.ch10-pack-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-align: center;
+  animation: ch10DogBounce 2.2s ease-in-out infinite;
+}
+
+.ch10-pack-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  max-width: 64px;
+  padding: 4px;
+  border-radius: 10px;
+  border: 2px solid #0f766e;
+  background: linear-gradient(155deg, #fef9c3, #fed7aa);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgb(15 23 42 / 0.12);
+}
+
+.ch10-pack-item.is-mia .ch10-pack-frame {
+  border-color: #ea580c;
+  background: linear-gradient(155deg, #fef08a, #fdba74);
+  box-shadow: 0 0 0 2px rgb(251 146 60 / 0.3), 0 3px 10px rgb(234 88 12 / 0.24);
+}
+
+.ch10-pack-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+  display: block;
+}
+
+.ch10-pack-heart {
+  position: absolute;
+  top: 2px;
+  right: 3px;
+  color: #e11d48;
+  font-size: 12px;
+  line-height: 1;
+  text-shadow: 0 1px 2px #fff;
+  animation: ch10HeartFloat 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ch10-pack-item,
+  .ch10-pack-heart {
+    animation: none;
+  }
+}
+
+.ch10-pack-item strong {
+  color: #2b1d13;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.ch10-pack-item span {
+  color: #6b5444;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.ch10-adoption-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #f0fdf4, #fffbeb);
+  border: 1px solid #bbf7d0;
+}
+
+.ch10-feed-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ch10-feed-card {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 8px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid #dcfce7;
+  color: #1e293b;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 1px 4px rgb(15 23 42 / 0.05);
+  animation: ch10FeedPop 0.28s ease-out both;
+}
+
+.ch10-feed-card.is-mia {
+  background: linear-gradient(135deg, #fff7ed, #fef9c3);
+  border-color: #fb923c;
+  color: #7c2d12;
+}
+
+.ch10-feed-icon {
+  font-size: 13px;
+  flex: none;
+}
+
+.ch10-feed-text {
+  line-height: 1.25;
+}
+
+.ch10-live-actions {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ch10-live-export-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.ch10-diploma-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border: 0;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #ea580c, #d97706);
+  color: #fff;
+  font-family: var(--font-pixel);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #9a3412;
+}
+
+.ch10-diploma-cta:hover,
+.ch10-diploma-cta:focus-visible {
+  filter: brightness(1.1);
+  outline: 3px solid #38bdf8;
+  outline-offset: 2px;
+}
+
+/* =================================================== SOCIAL SHARE CARD (MODAL) */
+
+.ch10-share-card {
+  margin: 0 0 14px;
+  padding: 14px 16px;
+  border: 1.5px solid rgb(56 189 248 / 0.45);
+  border-radius: 14px;
+  background: linear-gradient(155deg, rgb(15 23 42 / 0.94), rgb(30 27 75 / 0.9));
+  box-shadow: 0 12px 32px rgb(2 6 23 / 0.48);
+}
+
+.ch10-share-header {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ch10-share-header h3 {
+  margin: 0;
+  color: #f8fafc;
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+}
+
+.ch10-share-sub {
+  margin: 0;
+  color: #cbd5e1;
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+/* Exact uncropped 1200x630 /og-image.png preview — zero cropping of logo or characters */
+.ch10-og-preview {
+  position: relative;
+  margin: 12px 0;
+  border-radius: 10px;
+  border: 2px solid rgb(125 211 252 / 0.55);
+  overflow: hidden;
+  background: #020617;
+  width: 100%;
+  aspect-ratio: 1200 / 630;
+  box-shadow: 0 8px 22px rgb(0 0 0 / 0.45);
+}
+
+.ch10-og-img {
+  width: 100%;
+  aspect-ratio: 1200 / 630;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.ch10-share-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.ch10-share-btn {
+  flex: 0 1 auto !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 7px 12px !important;
+  border: 1px solid rgb(255 255 255 / 0.22) !important;
+  border-radius: 999px !important;
+  background: #1e293b !important;
+  color: #f8fafc !important;
+  font-family: var(--font-sans, system-ui, sans-serif) !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: none !important;
+  transition: transform 0.14s, filter 0.14s, background 0.14s;
+}
+
+.ch10-share-btn:hover,
+.ch10-share-btn:focus-visible {
+  transform: translateY(-1px);
+  filter: brightness(1.12);
+  outline: 2px solid #fde047;
+  outline-offset: 1px;
+}
+
+.ch10-share-btn.x {
+  background: #0f172a !important;
+  border-color: rgb(255 255 255 / 0.38) !important;
+}
+
+.ch10-share-btn.linkedin {
+  background: #0a66c2 !important;
+  border-color: #38bdf8 !important;
+}
+
+.ch10-share-btn.whatsapp {
+  background: #15803d !important;
+  border-color: #4ade80 !important;
+}
+
+.ch10-share-btn.native {
+  background: #7c3aed !important;
+  border-color: #c4b5fd !important;
+}
+
+.ch10-share-btn.copy {
+  background: #334155 !important;
+  border-color: #94a3b8 !important;
+}
+
+.ch10-share-btn.copy.copied {
+  background: #166534 !important;
+  border-color: #4ade80 !important;
+  color: #dcfce7 !important;
+}
+
+.ch10-in-glyph {
+  font-weight: 900;
+  font-size: 12px;
+  line-height: 1;
+}
+
+.ch10-share-drop-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 11px;
+  border-top: 1px solid rgb(255 255 255 / 0.14);
+}
+
+.ch10-share-drop-label {
+  color: #bae6fd;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+@media (max-width: 899px), (max-aspect-ratio: 115/100) {
+  .ch10-drop-window {
+    height: 62vh;
+  }
+
+  .ch10-dog-pack-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* The page's bottom padding matches the sticky CTA bar's negative margin (paws-app-shell.css). */
+.ch10-drop-body {
+  padding-bottom: 12px;
+}
+
+/* A finger drags the folder chip itself (pointer events), so the page must not scroll under it, and
+   a long press neither selects its text nor opens the iOS callout. */
+.ch10-folder-chip.pulse-ready {
+  touch-action: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* While a finger drags it, the chip floats above the drop zone and the sticky button bar. */
+.ch10-folder-chip.dragging {
+  position: relative;
+  z-index: 30;
+  background: linear-gradient(135deg, #0c2a40, #3a2414);
+  box-shadow: 0 18px 40px rgb(0 0 0 / 0.55), 0 0 0 2px #38bdf8;
+  animation: none;
+}
+
+/* Phones: the zip and vercel.com/drop pills in the window bar overflow it, and the same two
+   actions sit right in the drop zone and the live panel, so the bar keeps only the URL. */
+@media (max-width: 600px), (orientation: landscape) and (max-height: 500px) {
+  .ch10-drop-window .ch10-bar-actions {
+    display: none;
+  }
+
+  .ch10-drop-secondary-row {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .ch10-vercel-drop-cta,
+  .ch10-zip-dl-btn {
+    max-width: 100%;
+  }
+}
+
+@media (pointer: coarse) {
+  .ch10-diploma-cta,
+  .ch10-drop-cta {
+    min-height: 48px;
+  }
+
+  .ch10-zip-dl-btn,
+  .ch10-vercel-drop-cta {
+    min-height: 40px;
+    font-size: 12.5px;
+  }
+}
+
+/* The Drop & Publish button lives in the sticky footer, always in view under the drop zone. */
+.paws-shell .ch10-drop-footer,
+.paws-shell .ch10-diploma-footer {
+  justify-content: center;
+}
+
+.ch10-diploma-footer {
+  margin-top: 0;
+}
+
+.paws-cta-bar > .ch10-drop-cta:last-child,
+.paws-cta-bar > .ch10-diploma-cta:last-child {
+  margin: 0;
+}
+
+/* Phones: the subtitle already explains Vercel Drop; keep the folder, the box and the button. */
+@media (orientation: portrait) and (max-width: 600px), (orientation: landscape) and (max-height: 500px) {
+  .ch10-drop-explainer,
+  .ch10-vercel-tag {
+    display: none;
+  }
+
+  .ch10-drag-banner {
+    padding: 7px 10px;
+    font-size: 12.5px;
+  }
+
+  .ch10-dropzone {
+    padding: 12px;
+  }
+}
+
+/* =================================================== SHARE CARD: READABLE + TAPPABLE */
+
+/* No label in the share card is under 12px, on any device. */
+.ch10-share-drop-label {
+  font-size: 12.5px;
+}
+
+.ch10-share-card .ch10-zip-dl-btn,
+.ch10-share-card .ch10-vercel-drop-cta {
+  font-size: 12px !important;
+}
+
+/* Touch: every share / download / publish button is a full 44px target. */
+@media (pointer: coarse) {
+  .ch10-share-actions {
+    gap: 8px;
+  }
+
+  /* Rows fill the card edge to edge instead of leaving ragged gaps. */
+  .ch10-share-btn {
+    flex: 1 1 auto !important;
+    min-height: 44px;
+    padding: 10px 15px !important;
+    font-size: 13px !important;
+  }
+
+  .ch10-share-card .ch10-zip-dl-btn,
+  .ch10-share-card .ch10-vercel-drop-cta {
+    flex: 1 1 auto !important;
+    min-height: 44px;
+    font-size: 13px !important;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .ch10-share-card .ch10-share-btn svg,
+  .ch10-share-card .ch10-zip-dl-btn svg,
+  .ch10-share-card .ch10-vercel-drop-cta svg {
+    flex: none;
+  }
+}
+
+@media (pointer: coarse) and (max-width: 360px) {
+  .ch10-share-card {
+    padding: 12px;
+  }
+
+  .ch10-share-btn,
+  .ch10-share-card .ch10-vercel-drop-cta {
+    padding: 10px 12px !important;
+    font-size: 12.5px !important;
+  }
+
+  /* "Download paws-valencia.zip" stays on one line next to its icon. */
+  .ch10-share-card .ch10-zip-dl-btn {
+    gap: 5px;
+    padding: 10px 8px !important;
+    font-size: 12px !important;
+    white-space: nowrap;
+  }
+}
+
+/* Landscape phones: the share banner at full modal width is taller than the screen; keep it a
+   thumbnail so the share buttons follow right under it. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .ch10-og-preview {
+    max-width: min(100%, 340px);
+    margin-inline: auto;
+  }
+}
+
+/* Touch: no text under 12px. Same selectors as the compact desktop sizes above, so these win. */
+@media (pointer: coarse) {
+  .ch10-zip-dl-btn.compact,
+  .ch10-vercel-drop-cta.compact,
+  .ch10-ghost-folder,
+  .ch10-vercel-tag,
+  .ch10-folder-text span,
+  .ch10-folder-text em,
+  .ch10-drop-cta,
+  .ch10-edge-note,
+  .ch10-live-pill,
+  .ch10-live-domain,
+  .ch10-section-head,
+  .ch10-matched-tag,
+  .ch10-pack-heart,
+  .ch10-pack-item strong,
+  .ch10-pack-item span,
+  .ch10-feed-card,
+  .ch10-diploma-cta {
+    font-size: 12px;
+  }
+}
+
+/* Touch: the drop page's zip / vercel.com/drop pills are full 44px targets too (they sat at 40px). */
+@media (pointer: coarse) {
+  .ch10-zip-dl-btn,
+  .ch10-vercel-drop-cta {
+    min-height: 44px;
+  }
+}
+
+/* The window's own bar has room for the URL pill only when the window is wide: below 680px the
+   compact zip / vercel.com/drop pills (the same two actions sit in the drop zone) step aside, so
+   the URL never collapses (iPad landscape, narrow desktop windows). */
+.ch10-drop-window {
+  container-type: inline-size;
+}
+
+@container (max-width: 680px) {
+  .ch10-drop-window .ch10-bar-actions {
+    display: none;
+  }
+}
+
+/* Short windows (iPad landscape, laptops): the subtitle already explains Vercel Drop, so the
+   explainer card goes and the drag banner slims down; the drop zone stays in view above the
+   sticky Drop & Publish bar. */
+@media (max-height: 820px) {
+  .ch10-drop-explainer,
+  .ch10-vercel-tag {
+    display: none;
+  }
+
+  .ch10-drag-banner {
+    padding: 6px 10px;
+  }
+}
+
+/* Short windows: the drop zone drops its cloud icon and repeat caption, so its title and both
+   buttons stay in view above the sticky Drop & Publish bar (iPad mini landscape). */
+@media (max-height: 820px) {
+  .ch10-dropzone .ch10-cloud-icon,
+  .ch10-dropzone > p,
+  .ch10-drag-guide {
+    display: none;
+  }
+
+  .ch10-dropzone {
+    padding-block: 10px;
+  }
+
+  .ch10-dropzone h3 {
+    margin: 0 0 8px;
+  }
+}
+
+/* Resumed at the Drop step: the launch prompt was already sent, so its input row is not shown. */
+.laptop.ch10-term-done .term-input {
+  display: none;
+}
+
+.laptop.ch10-term-done .term-hint > button {
+  display: none;
+}
+
+/* Short landscape: the subtitle already says "drag the folder or tap Drop & Publish", so the
+   banner steps aside and the folder and the drop zone get the window's few hundred pixels. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .ch10-drag-banner {
+    display: none;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .ch10-drop-window .ch10-vercel-brand,
+  .ch10-folder-text > span {
+    display: none;
+  }
+}
+
+/* Section heads wrap their badges under the title on a narrow window, so the title
+   ("Happy Dogs Finding Forever Homes") wraps between words instead of one word per line. */
+.ch10-section-head {
+  flex-wrap: wrap;
+}
+
+.ch10-section-head > span:first-child {
+  flex: 1 1 14ch;
+  min-width: min(100%, 14ch);
+}
+
+/* A narrow window: the happy-pack portraits keep a readable width (two-word barrios wrap once,
+   not word by word). */
+@container paws-window (max-width: 640px) {
+  .ch10-dog-pack-grid {
+    grid-template-columns: repeat(auto-fill, minmax(74px, 1fr));
+  }
+}

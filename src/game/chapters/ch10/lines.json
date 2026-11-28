@@ -1,0 +1,60 @@
+{
+  "en": {
+    "hero": {
+      "ch10_launch": "Sunset over Ciutat de les Arts. Let's check our usage quota, run a headless pre-flight build, and ship this tonight.",
+      "ch10_prompt": "All five checks are green! Let's add the festival launch banner and get our app folder ready to publish online.",
+      "ch10_oops": "Whoa, launch night butterflies! Let me type the final pre-flight export command, then press Enter.",
+      "ch10_oops@touch": "Whoa, launch night butterflies! Let me type the final pre-flight export command, then tap Enter.",
+      "ch10_finale": "From one lost puppy on a quiet night to forty-three happy tails in Valencia. We built all of this with plain words and Antigravity.",
+      "ch10_oops_fill": "Hmm, that's not about Paws. Press Tab for my idea, or try again.",
+      "ch10_oops_fill@touch": "Hmm, that's not about Paws. Double-tap for my idea, or try again."
+    },
+    "elena": {
+      "ch10_crowd": "Look at this festival crowd! Families from all over Valencia are waiting for our adoption page to go live.",
+      "ch10_forty": "I cannot believe my phone right now! Forty-three out of forty-three shelter dogs already have adoption applications coming in!"
+    },
+    "carmen": {
+      "ch10_ready": "Every single dog has a verified vet passport and clean vaccines. Mia's paw is completely healed and ready for the big night.",
+      "ch10_mia": "And look at Mia! Three lovely families just applied for her, and she is stealing the entire festival spotlight."
+    },
+    "aggy": {
+      "ch10_preflight": "Check our session usage budget and press Enter to run the headless pre-flight build so our folder is spotless.",
+      "ch10_preflight@touch": "Check our session usage budget and tap the button to run the headless pre-flight build so our folder is spotless.",
+      "ch10_drop": "Until now, Paws only ran locally on our laptop. Drag our finished folder onto Vercel Drop, or press Enter, and anyone in Valencia can open our public website link in seconds with zero server setup!",
+      "ch10_drop@touch": "Until now, Paws only ran locally on our laptop. Drag our finished folder onto Vercel Drop, or tap Drop and Publish, and anyone in Valencia can open our public website link in seconds with zero server setup!",
+      "ch10_live": "Woohoo! Paws is officially live on the public internet! Anyone in Valencia can open the link right now, and families are already adopting!"
+    },
+    "announcer": {
+      "ch10_grad": "Mission accomplished. All ten Antigravity superpowers mastered... welcome to the Valencia Builders Hall of Fame."
+    }
+  },
+  "es": {
+    "hero": {
+      "ch10_launch": "Atardecer en la Ciudad de las Artes. Revisemos nuestra cuota, lancemos el pre-flight sin interfaz y publiquemos esta noche.",
+      "ch10_prompt": "¡Las cinco pruebas están en verde! Pongamos el banner del festival y dejemos la carpeta lista para publicarla en internet.",
+      "ch10_oops": "¡Uf, qué nervios de estreno! Déjame escribir el último ajuste de exportación y tú pulsa Enter.",
+      "ch10_oops@touch": "¡Uf, qué nervios de estreno! Déjame escribir el último ajuste de exportación y tú toca Enter.",
+      "ch10_finale": "De una perrita perdida en una noche tranquila a cuarenta y tres colitas felices en Valencia. Lo construimos todo con palabras claras y Antigravity.",
+      "ch10_oops_fill": "Mmm, eso no va de Huellas. Pulsa Tab para mi idea, o prueba otra vez.",
+      "ch10_oops_fill@touch": "Mmm, eso no va de Huellas. Haz doble toque para mi idea, o prueba otra vez."
+    },
+    "elena": {
+      "ch10_crowd": "¡Mira cuánta gente en el festival! Familias de toda Valencia están esperando a que salga nuestra página de adopción.",
+      "ch10_forty": "¡No me puedo creer el teléfono ahora mismo! ¡Cuarenta y tres de cuarenta y tres perros del refugio ya están recibiendo solicitudes de adopción!"
+    },
+    "carmen": {
+      "ch10_ready": "Todos los perros tienen su pasaporte veterinario verificado y las vacunas al día. La patita de Mia está curada para la gran noche.",
+      "ch10_mia": "¡Y mira a Mia! Tres familias encantadoras acaban de escribir por ella y se está robando todo el protagonismo del festival."
+    },
+    "aggy": {
+      "ch10_preflight": "Revisa nuestra cuota de sesión y pulsa Enter para lanzar el pre-flight sin interfaz y dejar la carpeta impecable.",
+      "ch10_preflight@touch": "Revisa nuestra cuota de sesión y toca el botón para lanzar el pre-flight sin interfaz y dejar la carpeta impecable.",
+      "ch10_drop": "Hasta ahora, Huellas solo funcionaba en nuestro portátil. Arrastra la carpeta terminada a Vercel Drop, o pulsa Enter, y toda Valencia podrá abrir nuestro enlace público en segundos sin configurar servidores.",
+      "ch10_drop@touch": "Hasta ahora, Huellas solo funcionaba en nuestro portátil. Arrastra la carpeta terminada a Vercel Drop, o toca Soltar y publicar, y toda Valencia podrá abrir nuestro enlace público en segundos sin configurar servidores.",
+      "ch10_live": "¡Yujuuu! ¡Huellas ya está en internet para todo el mundo! Cualquier familia de Valencia puede abrir el enlace ahora mismo y ¡ya están adoptando!"
+    },
+    "announcer": {
+      "ch10_grad": "Misión cumplida. Los diez superpoderes de Antigravity dominados... bienvenidos al Salón de la Fama de Valencia."
+    }
+  }
+}

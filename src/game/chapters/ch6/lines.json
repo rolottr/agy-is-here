@@ -1,0 +1,36 @@
+{
+  "en": {
+    "hero": {
+      "ch6_fair": "Look at Turia Park at golden hour! The adoption fair is packed, and Mia is already greeting half the neighborhood.",
+      "ch6_arrivals": "Three newly rescued puppies just arrived at Elena's booth with fresh photos and Doctor Carmen's checkup: Bruno, Chispa, and Naranjito, bringing us to forty-three dogs! Writing the same prompt three times will take all evening.",
+      "ch6_prompt_intro": "That rescue-card skill drafted all three puppy profiles in seconds. Let us add their bilingual Foster Application cards to our local Paws build.",
+      "ch6_celebrate": "Bruno, Chispa, and Naranjito are drafted and ready in our local build with bilingual foster cards, and any volunteer can reuse this exact skill.",
+      "ch6_oops_fill": "Hmm, that's not about Paws. Press Tab for my idea, or try again.",
+      "ch6_oops_fill@touch": "Hmm, that's not about Paws. Double-tap for my idea, or try again."
+    },
+    "aggy": {
+      "ch6_idea": "Do not repeat yourself! Turn your best workflow into a reusable SKILL.md playbook inside your skills folder so I can run it on demand.",
+      "ch6_open_skills": "Open /skills in the slash menu so we can load our rescue-card skill and onboard all three puppies in one clean batch.",
+      "ch6_runner": "Check how progressive disclosure works: I only read the tiny YAML header first, and load the full SKILL.md steps when you trigger the batch!",
+      "ch6_wire_prompt": "Three rescue cards crafted in one shot! Now tell me in plain words to add Bruno, Chispa, and Naranjito with Foster Application cards to our local Paws build.",
+      "ch6_next": "Skills turn one great idea into a repeatable superpower. Tonight, let us head back to the studio and learn how to keep my memory sharp!"
+    }
+  },
+  "es": {
+    "hero": {
+      "ch6_fair": "¡Mira el Parque del Turia al atardecer! La feria de adopción está a rebosar, y Mia ya está saludando a medio barrio.",
+      "ch6_arrivals": "Acaban de llegar tres cachorros rescatados al puesto de Elena con fotos nuevas y revisión de la doctora Carmen: Bruno, Chispa y Naranjito, ¡ya son cuarenta y tres perros! Repetir el mismo prompt tres veces nos llevaría toda la tarde.",
+      "ch6_prompt_intro": "Esa skill rescue-card redactó las tres fichas en segundos. Vamos a añadir sus tarjetas de acogida bilingües a nuestra copia local de Huellas.",
+      "ch6_celebrate": "Bruno, Chispa y Naranjito ya están listos en nuestra copia local con tarjetas de acogida bilingües, y cualquier voluntario podrá reutilizar esta misma skill.",
+      "ch6_oops_fill": "Mmm, eso no va de Huellas. Pulsa Tab para mi idea, o prueba otra vez.",
+      "ch6_oops_fill@touch": "Mmm, eso no va de Huellas. Haz doble toque para mi idea, o prueba otra vez."
+    },
+    "aggy": {
+      "ch6_idea": "¡No te repitas! Convierte tu mejor flujo en una guía SKILL.md reutilizable dentro de tu carpeta de skills para que pueda ejecutarla cuando haga falta.",
+      "ch6_open_skills": "Abre /skills en el menú slash para cargar nuestra skill rescue-card y dar de alta a los tres cachorros en un solo lote.",
+      "ch6_runner": "Fíjate en la carga progresiva: primero leo solo la cabecera YAML ligera, y cargo las instrucciones completas de SKILL.md al lanzar el lote.",
+      "ch6_wire_prompt": "¡Tres fichas de rescate creadas de golpe! Ahora pídeme con tus palabras añadir a Bruno, Chispa y Naranjito con tarjetas de acogida a nuestra copia local de Huellas.",
+      "ch6_next": "Las skills convierten una buena idea en un superpoder repetible. ¡Esta noche volvemos al estudio para aprender a mantener mi memoria al día!"
+    }
+  }
+}

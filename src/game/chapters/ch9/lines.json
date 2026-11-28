@@ -1,0 +1,48 @@
+{
+  "en": {
+    "hero": {
+      "ch9_arrive": "Elena, we're here! Six hours until Valencia launch night, and Mia is ready to help.",
+      "ch9_plan": "No problem at all. One agent would take all day, so let's summon a multi-agent swarm.",
+      "ch9_slash": "Let's open the slash menu and select swarm so five specialist drones spin up in parallel.",
+      "ch9_prompt": "Now let's merge the verified map, micro-donations, and Valencian toggle right into our local preview.",
+      "ch9_oops": "Hold on, my fingers tangled on the keyboard! Let me type the swarm merge request, then press Enter.",
+      "ch9_oops@touch": "Hold on, my fingers tangled on the keyboard! Let me type the swarm merge request, then tap Enter.",
+      "ch9_oops_fill": "Hmm, that's not about Paws. Press Tab for my idea, or try again.",
+      "ch9_oops_fill@touch": "Hmm, that's not about Paws. Double-tap for my idea, or try again."
+    },
+    "elena": {
+      "ch9_pitch": "Welcome to the war room! Families need a Valencia rescue map, micro-donations, and Valencian language support ready for tonight.",
+      "ch9_wow": "Wait, look at that rescue map, the donation bar, and the Valencian toggle! Once we launch tonight, Valencia is going to fall in love with all forty-three dogs!"
+    },
+    "aggy": {
+      "ch9_launch": "Meet the specialist squad! Press Enter to launch the swarm and watch our shared message board light up.",
+      "ch9_launch@touch": "Meet the specialist squad! Tap Launch to start the swarm and watch our shared message board light up.",
+      "ch9_bug": "Whoa! Our fresh verifier just caught a real neighborhood filter bug before it ever reached the shelter!",
+      "ch9_fixed": "Patch verified and every test is green! That is why fresh verification beats checking your own homework.",
+      "ch9_next": "Everything is built and verified locally. Next stop: Sunset Launch Night at Ciutat de les Arts!"
+    }
+  },
+  "es": {
+    "hero": {
+      "ch9_arrive": "¡Elena, ya llegamos! Quedan seis horas para la noche de estreno en Valencia y Mia viene a ayudar.",
+      "ch9_plan": "Sin problema. Un solo agente tardaría todo el día, así que vamos a lanzar un enjambre multi-agente.",
+      "ch9_slash": "Abramos el menú de comandos y elijamos swarm para activar cinco drones especialistas en paralelo.",
+      "ch9_prompt": "Ahora integremos el mapa verificado, las microdonaciones y el selector de valenciano en nuestra vista previa local.",
+      "ch9_oops": "¡Espera, se me liaron los dedos! Déjame escribir bien la integración del enjambre y tú pulsa Enter.",
+      "ch9_oops@touch": "¡Espera, se me liaron los dedos! Déjame escribir bien la integración del enjambre y tú toca Enter.",
+      "ch9_oops_fill": "Mmm, eso no va de Huellas. Pulsa Tab para mi idea, o prueba otra vez.",
+      "ch9_oops_fill@touch": "Mmm, eso no va de Huellas. Haz doble toque para mi idea, o prueba otra vez."
+    },
+    "elena": {
+      "ch9_pitch": "¡Bienvenidos a la sala de mando! Las familias necesitan un mapa de rescate de Valencia, microdonaciones y soporte en valenciano listos para esta noche.",
+      "ch9_wow": "¡Mira ese mapa de rescate, la barra de donaciones y el botón de valenciano! ¡Cuando publiquemos esta noche, toda Valencia se enamorará de los cuarenta y tres perros!"
+    },
+    "aggy": {
+      "ch9_launch": "¡Conoce al equipo especialista! Pulsa Enter para lanzar el enjambre y ver cómo trabaja nuestro tablón compartido.",
+      "ch9_launch@touch": "¡Conoce al equipo especialista! Toca Lanzar para poner en marcha el enjambre y ver cómo trabaja nuestro tablón compartido.",
+      "ch9_bug": "¡Ojo! Nuestro verificador fresco acaba de cazar un fallo real en el filtro de barrios antes de llegar al refugio.",
+      "ch9_fixed": "¡Parche verificado y todas las pruebas en verde! Por eso un verificador independiente siempre marca la diferencia.",
+      "ch9_next": "Todo está construido y verificado en local. Próxima parada: ¡Noche de estreno al atardecer en la Ciudad de las Artes!"
+    }
+  }
+}

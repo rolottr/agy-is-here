@@ -1,0 +1,71 @@
+{
+  "$comment": "Canonical voice casting for AGY IS HERE. Preserved across all chapters so characters always keep the exact same voices in both English and Spanish.",
+  "model": "gemini-3.8-flash-lite-tts",
+  "speakers": {
+    "alex": {
+      "voice": "Achird",
+      "pitch": 1.0,
+      "style": {
+        "en": "A warm, laid-back software developer in his late twenties, talking to himself and to a small lost puppy on a quiet night. Natural, understated, cinematic acting, like a line read in an animated film.",
+        "es": "Un desarrollador de software cálido y relajado de veintipocos años de Valencia, España, hablando consigo mismo y con una perrita perdida en una noche tranquila. Español de España (castellano natural), actuación cinematográfica cercana y expresiva como en una película de animación."
+      }
+    },
+    "lu": {
+      "voice": "Aoede",
+      "pitch": 1.0,
+      "style": {
+        "en": "A confident, quick-witted software developer in her late twenties, talking to herself and to a small lost puppy on a quiet night. Natural, warm, cinematic acting, like a line read in an animated film.",
+        "es": "Una desarrolladora de software segura, ingeniosa y cercana de veintipocos años de Valencia, España, hablando consigo misma y con una perrita perdida en una noche tranquila. Español de España (castellano natural), actuación cinematográfica cálida y natural como en una película de animación."
+      }
+    },
+    "aggy": {
+      "voice": "Puck",
+      "pitch": 1.14,
+      "tag": "[excited]",
+      "style": {
+        "en": "A tiny, bright, playful cartoon sidekick: a cheerful AI mascot who just popped out of a computer. High energy, friendly, quick but clear, a smile in every word.",
+        "es": "Una mascotita de dibujos animados alegre, brillante y juguetona: un pequeño agente de IA que acaba de salir de un ordenador. Español de España natural, mucha energía, simpático, ágil y claro, con una sonrisa en cada palabra."
+      }
+    },
+    "announcer": {
+      "voice": "Algenib",
+      "pitch": 1.0,
+      "style": {
+        "en": "A booming arcade fighting-game announcer: huge, hyped, dramatic, every word hits hard.",
+        "es": "Un locutor épico de máquina recreativa arcade: potente, emocionante y dramático, en español de España."
+      }
+    },
+    "titleAnnouncer": {
+      "voice": "Fenrir",
+      "pitch": 1.04,
+      "style": {
+        "en": "An electrifying, bright, joyful retro-console and anime adventure game title announcer: crisp, cosmic, full of wonder and excitement, delivering the game title with sparkling energy.",
+        "es": "Un locutor vibrante, luminoso y lleno de emoción de juego de aventuras retro y anime en español de España: enérgico, mágico y chispeante anunciando el título del juego."
+      }
+    },
+    "finaleAnnouncer": {
+      "voice": "Fenrir",
+      "pitch": 1.0,
+      "style": {
+        "en": "A relaxed, warm, gentle, heartfelt sunset storyteller narrating the happy ending of a cozy animated film: calm, unhurried, smiling, proud, soft cinematic warmth—never loud, never shouting, never arcade-booming.",
+        "es": "Un narrador sereno, cálido, cercano y emotivo cerrando el final feliz de una película de animación al atardecer en español de España (castellano natural): relajado, pausado, con una sonrisa orgullosa y calidez cinematográfica, nunca gritando ni con tono de locutor arcade."
+      }
+    },
+    "elena": {
+      "voice": "Kore",
+      "pitch": 1.0,
+      "style": {
+        "en": "Speaking clear, natural fluent English. A warm, energetic dog shelter director in her thirties, passionate about finding homes for every rescued dog. Friendly, organized, expressive animated-film acting.",
+        "es": "Una directora de protectora de animales valenciana de unos treinta años, cálida, enérgica y apasionada por encontrar hogar a cada perro rescatado. Español de España (castellano natural), expresiva y cercana como en una película de animación."
+      }
+    },
+    "carmen": {
+      "voice": "Leda",
+      "pitch": 1.0,
+      "style": {
+        "en": "Speaking clear, natural fluent English. A calm, caring neighborhood veterinarian in her forties, gentle with puppies and clear and reassuring with people. Warm, natural animated-film voice acting.",
+        "es": "Una veterinaria de barrio en Valencia de unos cuarenta años, serena, cariñosa con los cachorros y clara y tranquilizadora al hablar. Español de España (castellano natural), voz cálida y natural de película de animación."
+      }
+    }
+  }
+}

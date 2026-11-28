@@ -1,0 +1,50 @@
+{
+  "en": {
+    "elena": {
+      "ch3_welcome": "Welcome to the Valencia shelter office! Thank you for bringing your laptop, I cannot wait to see the Paws prototype you are building for our dogs.",
+      "ch3_rules": "Before we build any more screens, we have strict house rules: warm cream and terracotta colors, clear fonts, and both English and Spanish on every card.",
+      "ch3_react_broken": "Whoa, hold everything! Flashing neon lime and shouting comic fonts? That looks nothing like our Valencia shelter!",
+      "ch3_healed": "Now that feels like home! Warm terracotta, clean bilingual cards, and every future screen will follow AGENTS.md automatically."
+    },
+    "hero": {
+      "ch3_explain_fix": "Good catch, Elena. Agy did not know our shelter brand yet. Let us correct it and save the rules so it remembers forever.",
+      "ch3_oops": "Oops, that did not mention our shelter rules! Let me write the exact brand instructions and you just press Enter.",
+      "ch3_oops@touch": "Oops, that did not mention our shelter rules! Let me write the exact brand instructions and you just tap Enter.",
+      "ch3_oops_fill": "Hmm, that's not about Paws. Press Tab for my idea, or try again.",
+      "ch3_oops_fill@touch": "Hmm, that's not about Paws. Double-tap for my idea, or try again."
+    },
+    "aggy": {
+      "ch3_oops_neon": "Leave it to me! I already generated a loud new shelter gallery on the laptop, take a look right now!",
+      "ch3_correct_prompt": "My bad! Tell me the exact shelter palette and bilingual rules you want, or press Tab and Enter to send them.",
+      "ch3_correct_prompt@touch": "My bad! Tell me the exact shelter palette and bilingual rules you want, or double-tap and tap Enter to send them.",
+      "ch3_slash_learn": "Got it! Now open the slash menu and pick /learn so I turn your feedback into persistent house rules.",
+      "ch3_apply_rules": "Press Tab and Enter to write AGENTS.md, sync GEMINI.md, and auto-heal the entire Shelter Gallery.",
+      "ch3_apply_rules@touch": "Double-tap and tap Enter to write AGENTS.md, sync GEMINI.md, and auto-heal the entire Shelter Gallery.",
+      "ch3_next": "House rules locked in AGENTS.md! Next, we head back to the studio to protect our app with safe permissions and hooks."
+    }
+  },
+  "es": {
+    "elena": {
+      "ch3_welcome": "¡Bienvenidos a la oficina del refugio de Valencia! Gracias por traer el portátil, qué ganas de ver el prototipo de Huellas que estáis creando para nuestros perros.",
+      "ch3_rules": "Antes de diseñar más pantallas, tenemos reglas claras: tonos crema y terracota cálidos, tipografía legible y cada ficha en español e inglés.",
+      "ch3_react_broken": "¡Alto ahí, qué es esto! ¿Verde neón chillón y letras de cómic gritando? ¡Eso no se parece nada a nuestro refugio de Valencia!",
+      "ch3_healed": "¡Ahora sí que parece nuestro hogar! Terracota cálido, fichas bilingües impecables y cada pantalla nueva seguirá AGENTS.md."
+    },
+    "hero": {
+      "ch3_explain_fix": "Bien visto, Elena. Agy todavía no conocía nuestra identidad. Vamos a corregirlo y guardar las reglas para que nunca las olvide.",
+      "ch3_oops": "¡Ups, eso no incluía las reglas del refugio! Te escribo las normas de marca exactas y tú solo pulsa Enter.",
+      "ch3_oops@touch": "¡Ups, eso no incluía las reglas del refugio! Te escribo las normas de marca exactas y tú solo toca Enter.",
+      "ch3_oops_fill": "Mmm, eso no va de Huellas. Pulsa Tab para mi idea, o prueba otra vez.",
+      "ch3_oops_fill@touch": "Mmm, eso no va de Huellas. Haz doble toque para mi idea, o prueba otra vez."
+    },
+    "aggy": {
+      "ch3_oops_neon": "¡Déjamelo a mí! Ya he generado una nueva galería del refugio en el portátil, ¡echadle un vistazo ahora mismo!",
+      "ch3_correct_prompt": "¡Culpa mía! Dime los colores del refugio y las reglas bilingües que quieres, o pulsa Tab y Enter para enviarlas.",
+      "ch3_correct_prompt@touch": "¡Culpa mía! Dime los colores del refugio y las reglas bilingües que quieres, o haz doble toque y toca Enter para enviarlas.",
+      "ch3_slash_learn": "¡Entendido! Ahora abre el menú de comandos y elige /learn para convertir tus correcciones en reglas permanentes.",
+      "ch3_apply_rules": "Pulsa Tab y Enter para escribir AGENTS.md, sincronizar GEMINI.md y sanar toda la galería del refugio.",
+      "ch3_apply_rules@touch": "Haz doble toque y toca Enter para escribir AGENTS.md, sincronizar GEMINI.md y sanar toda la galería del refugio.",
+      "ch3_next": "¡Reglas guardadas en AGENTS.md! Próxima parada: el estudio para proteger el proyecto con permisos seguros y hooks."
+    }
+  }
+}

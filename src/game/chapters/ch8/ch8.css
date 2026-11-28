@@ -1,0 +1,816 @@
+/* Chapter 8: Overnight Polish (/goal + /schedule) */
+
+.ch8-preview {
+  height: min(68vh, 660px);
+}
+
+.ch8-bar {
+  gap: 8px;
+}
+
+.ch8-vp-switch {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 999px;
+  background: #d8c8b3;
+  gap: 2px;
+}
+
+.ch8-vp-switch button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #5c4534;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.ch8-vp-switch button.active {
+  background: #3b2a1d;
+  color: #fffaf3;
+}
+
+.ch8-vp-switch button:focus-visible {
+  outline: 2px solid #6366f1;
+  outline-offset: 1px;
+}
+
+.ch8-page {
+  gap: 8px;
+  padding: 10px 14px;
+  overflow-y: auto;
+}
+
+.ch8-status-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ch8-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.ch8-badge.green {
+  background: #dcfce7;
+  color: #14532d;
+  border: 1px solid #86efac;
+}
+
+.ch8-badge.violet {
+  background: #ede9fe;
+  color: #4c1d95;
+  border: 1px solid #c4b5fd;
+}
+
+/* ---------------------------------------------- Mobile 375px 2-Column Split */
+
+.ch8-mobile-split {
+  display: grid;
+  flex: 1;
+  min-height: 0;
+  grid-template-columns: minmax(238px, 276px) 1fr;
+  gap: 12px;
+  align-items: stretch;
+}
+
+.ch8-phone-bezel {
+  display: flex;
+  flex-direction: column;
+  border: 3px solid #1e1915;
+  border-radius: 26px;
+  background: #f8f1e6;
+  box-shadow:
+    0 14px 32px rgb(30 25 21 / 0.22),
+    inset 0 0 0 2px rgb(255 255 255 / 0.55);
+  overflow: hidden;
+}
+
+.ch8-phone-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 14px 4px;
+  background: #f3e9db;
+  color: #291c13;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.ch8-dynamic-island {
+  width: 56px;
+  height: 11px;
+  border-radius: 999px;
+  background: #14110f;
+}
+
+.ch8-phone-icons {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ch8-phone-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 7px;
+  padding: 7px 9px 8px;
+}
+
+.preview-page .ch8-phone-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.ch8-phone-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #c2410c;
+  font-size: 12.5px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.ch8-phone-brand .paws-brand-icon {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+}
+
+.ch8-phone-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.ch8-vp-pill.lang {
+  background: #fff7ed;
+  border-color: #fdba74;
+  color: #9a3412;
+}
+
+.ch8-phone-tab-toast {
+  padding: 4px 7px;
+  border: 1px solid #99f6e4;
+  border-radius: 8px;
+  background: #f0fdfa;
+  color: #115e59;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.ch8-m-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.ch8-m-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.ch8-m-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 7px;
+  border: 1.5px solid #e4d4c0;
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 4px 12px rgb(120 70 20 / 0.08);
+}
+
+.ch8-m-top {
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  gap: 8px;
+  align-items: center;
+}
+
+.ch8-m-photo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  padding: 4px;
+  border: 2px solid rgb(180 145 115 / 0.55);
+  border-radius: 11px;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.72);
+  overflow: hidden;
+}
+
+.ch8-dog-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 3px 5px rgb(15 23 42 / 0.16));
+}
+
+.ch8-m-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ch8-m-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.ch8-m-title-row h3 {
+  margin: 0;
+  color: #291c13;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.ch8-barrio-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  color: #9a3412;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ch8-m-breed {
+  margin: 0;
+  color: #6b5444;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ch8-tag-aa-mini {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 3px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #14532d;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.ch8-m-adopt {
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 12px;
+  font-size: 12px;
+}
+
+.preview-page .ch8-phone-nav {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0;
+  padding: 5px 4px 3px;
+  border-top: 1px solid #e4d4c0;
+  background: #fffaf3;
+}
+
+.preview-page .ch8-phone-nav button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 30px;
+  padding: 2px 1px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #6b5444;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.preview-page .ch8-phone-nav button:focus-visible {
+  outline: 2px solid #c2410c;
+  outline-offset: -1px;
+}
+
+.preview-page .ch8-phone-nav button.active {
+  color: #c2410c;
+  font-weight: 800;
+}
+
+.ch8-home-bar {
+  width: 68px;
+  height: 4px;
+  margin: 2px auto 5px;
+  border-radius: 999px;
+  background: #2b211a;
+  opacity: 0.45;
+}
+
+/* ------------------------------------------- Live Mobile & WCAG Scorecard */
+
+.ch8-audit-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 13px;
+  border: 1.5px solid #e2d3be;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #ffffff 0%, #faf3e8 100%);
+  box-shadow: 0 8px 22px rgb(120 70 20 / 0.08);
+}
+
+.ch8-audit-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid #eadfce;
+}
+
+.ch8-audit-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #291c13;
+  font-size: 12.5px;
+  font-weight: 800;
+}
+
+.ch8-audit-pass {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #14532d;
+  color: #dcfce7;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.ch8-audit-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ch8-audit-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 9px;
+  border: 1px solid #e7d8c5;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.ch8-audit-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #291c13;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.ch8-audit-label svg {
+  flex: none;
+  color: #16a34a;
+}
+
+.ch8-audit-val {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #dcfce7;
+  color: #14532d;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.ch8-tap-status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: auto;
+  padding: 9px 10px;
+  border: 1px dashed #d97706;
+  border-radius: 11px;
+  background: #fffbeb;
+  color: #92400e;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.3;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.ch8-tap-status.verified {
+  border-style: solid;
+  border-color: #16a34a;
+  background: #dcfce7;
+  color: #14532d;
+}
+
+/* --------------------------------------------- Desktop 2-Card Adoption Grid */
+
+.ch8-desktop-shell {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 9px;
+  padding: 11px 13px;
+  border: 1.5px solid #e2d3be;
+  border-radius: 16px;
+  background: #f5ede0;
+}
+
+.ch8-desktop-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.ch8-vp-pill {
+  padding: 2px 8px;
+  border: 1px solid #e2d3be;
+  border-radius: 999px;
+  background: #fff;
+  color: #6b5444;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.ch8-headline {
+  margin: 0;
+  font-size: clamp(14px, 1.35vw, 18.5px) !important;
+  color: #2b1d13;
+}
+
+.ch8-desktop-grid {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px;
+}
+
+.ch8-d-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border: 1.5px solid #e6d6c3;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 6px 20px rgb(120 70 20 / 0.1);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.ch8-d-card:hover {
+  transform: translateY(-2px);
+  border-color: rgb(234 88 12 / 0.45);
+  box-shadow: 0 12px 26px rgb(120 70 20 / 0.15);
+}
+
+.ch8-d-photo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 112px;
+  padding: 6px;
+  border: 2px solid rgb(180 145 115 / 0.55);
+  border-radius: 12px;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.72), 0 3px 10px rgb(120 70 20 / 0.08);
+  overflow: hidden;
+}
+
+.ch8-d-barrio {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgb(255 250 243 / 0.92);
+  border: 1px solid rgb(180 145 115 / 0.42);
+  color: #7c2d12;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.ch8-d-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ch8-d-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.ch8-d-head h3 {
+  margin: 0;
+  color: #291c13;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.ch8-d-sub {
+  color: #7c624d;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.ch8-d-note {
+  margin: 0;
+  color: #6b5444;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.ch8-d-adopt {
+  width: 100%;
+  margin-top: auto;
+}
+
+.ch8-tag-aa {
+  background: #14532d !important;
+  border-color: #14532d !important;
+  color: #ffffff !important;
+}
+
+.ch8-adopt-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 48px;
+  min-height: 48px;
+  padding: 9px 14px;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #c2410c, #9a3412);
+  box-shadow: 0 4px 12px rgb(194 65 12 / 0.25);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.14s, background 0.15s, box-shadow 0.15s;
+}
+
+.ch8-adopt-btn:hover,
+.ch8-adopt-btn:focus-visible {
+  background: #9a3412;
+  outline: 3px solid #6366f1;
+  outline-offset: 2px;
+  transform: translateY(-1px);
+}
+
+.ch8-adopt-btn.tested {
+  background: #15803d;
+  box-shadow: 0 4px 12px rgb(21 128 61 / 0.28);
+}
+
+.ch8-footer-row {
+  position: sticky;
+  bottom: 0;
+  flex-shrink: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+  padding: 7px 0 2px;
+  background: #fffaf3;
+  border-top: 1px solid #eadfce;
+}
+
+.ch8-cron-foot {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #6b5444;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ch8-continue-btn {
+  padding: 7px 14px;
+  border: 0;
+  border-radius: 8px;
+  background: #4f46e5;
+  color: #fff;
+  font-family: var(--font-pixel);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #312e81;
+}
+
+.ch8-continue-btn:hover,
+.ch8-continue-btn:focus-visible {
+  filter: brightness(1.12);
+  outline: 2px solid #fde047;
+  outline-offset: 1px;
+}
+
+@media (max-width: 899px), (max-aspect-ratio: 115/100) {
+  .ch8-preview {
+    height: 60vh;
+  }
+}
+
+@media (max-width: 680px) {
+  .ch8-mobile-split,
+  .ch8-desktop-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ch8-desktop-nav {
+    display: none;
+  }
+}
+
+/* Desktop-view badges: the pill style (.dog-info .tag in globals.css) does not reach .ch8-d-body. */
+.ch8-d-body .dog-badges .tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border: 1px solid #bbf7d0;
+  border-radius: 999px;
+  background: #dcfce7;
+  color: #166534;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.ch8-d-body .dog-badges .tag.vet {
+  border-color: #bfdbfe;
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+@media (pointer: coarse) {
+  .ch8-d-body .dog-badges .tag,
+  .ch8-cron-foot {
+    font-size: 12px;
+  }
+
+  .ch8-vp-switch button {
+    min-height: 34px;
+    padding: 4px 11px;
+    font-size: 12px;
+  }
+}
+
+/* Phones: the sticky footer keeps just the button; the cron note is in the status pills above. */
+@media (orientation: portrait) and (max-width: 600px), (orientation: landscape) and (max-height: 500px) {
+  .ch8-footer-row .ch8-cron-foot {
+    display: none;
+  }
+}
+
+/* Touch: no text under 12px. Same selectors as the compact desktop sizes above, so these win. */
+@media (pointer: coarse) {
+  .ch8-vp-switch button,
+  .ch8-badge,
+  .ch8-phone-status,
+  .ch8-phone-tab-toast,
+  .ch8-barrio-pill,
+  .ch8-m-breed,
+  .ch8-tag-aa-mini,
+  .preview-page .ch8-phone-nav button,
+  .ch8-audit-pass,
+  .ch8-audit-label,
+  .ch8-audit-val,
+  .ch8-tap-status,
+  .ch8-vp-pill,
+  .ch8-d-barrio,
+  .ch8-d-sub,
+  .ch8-d-note,
+  .ch8-cron-foot,
+  .ch8-continue-btn,
+  .ch8-d-body .dog-badges .tag {
+    font-size: 12px;
+  }
+}
+
+/* Touch: the viewport switch and the phone mock's tab bar are full 44px tap targets. */
+@media (pointer: coarse) {
+  .ch8-vp-switch button,
+  .preview-page .ch8-phone-nav button {
+    min-height: 44px;
+  }
+}
+
+/* Phones: the mock phone's tab bar sticks to the bottom of the window's scroll area (just above
+   the CTA footer), as on a real phone. overflow: clip (not hidden) keeps the bezel's rounded crop
+   without trapping the sticky bar. */
+@media (orientation: portrait) and (max-width: 600px), (orientation: landscape) and (max-height: 500px) {
+  .ch8-phone-bezel {
+    overflow: clip;
+  }
+
+  .preview-page .ch8-phone-nav {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+  }
+}
+
+/* Phones (narrow portrait and short landscape): the viewport switch shows its icons only (the
+   label stays for screen readers) so the URL pill has room for the whole address. */
+@media (max-width: 480px), (orientation: landscape) and (max-height: 500px) {
+  .ch8-vp-switch button {
+    position: relative;
+    justify-content: center;
+    min-width: 44px;
+  }
+
+  .ch8-vp-switch button > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .ch8-vp-switch button > svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .ch8-bar .paws-url-pill {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+}
+
+/* A narrow window (the Pro Max / Android landscape window, phones): the phone mock and the audit
+   card stack, so neither is cut off at the window's right edge. */
+@container paws-window (max-width: 620px) {
+  .ch8-mobile-split,
+  .ch8-desktop-grid {
+    grid-template-columns: 1fr;
+  }
+}

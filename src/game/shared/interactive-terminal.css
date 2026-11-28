@@ -1,0 +1,1996 @@
+/* Shared InteractiveTerminal & CLI Widgets (Chapters 2–10)
+ * Scoped with .iterm-* classes so src/app/globals.css stays untouched and zero conflicts occur.
+ */
+
+/* Prevent mobile browsers from hijacking double-tap for viewport zoom */
+.term,
+.term-body,
+.term-input,
+.term-hint,
+.iterm-card,
+.iterm-btw-compose {
+  touch-action: manipulation;
+}
+
+button.inline-tab-badge {
+  font-family: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button.inline-tab-badge:hover {
+  background: rgb(250 204 21 / 0.34);
+  color: #fff;
+}
+
+button.inline-tab-badge:active {
+  transform: scale(0.96);
+}
+
+button.inline-tab-badge.enter-badge {
+  border-color: #4ade80;
+  background: rgb(34 197 94 / 0.24);
+  color: #dcfce7;
+}
+
+button.inline-tab-badge.enter-badge:hover {
+  background: rgb(34 197 94 / 0.38);
+  color: #fff;
+}
+
+.term-input .mode.tappable-mode,
+.term-input .shift-callout.tappable-mode {
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.term-input .mode.tappable-mode:active,
+.term-input .shift-callout.tappable-mode:active {
+  transform: scale(0.97);
+}
+
+.iterm-code-box.iterm-tappable {
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.iterm-code-box.iterm-tappable:hover {
+  border-color: #38bdf8;
+  background: #080e1e;
+}
+
+.iterm-btw-badge {
+  margin-left: 0;
+  flex-shrink: 0;
+}
+
+.iterm-logo-compact {
+  width: 42px;
+  height: 35px;
+}
+
+.iterm-banner-compact {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0.25em 0 0.65em;
+  padding-bottom: 0.5em;
+  border-bottom: 1px solid #1b2233;
+}
+
+.iterm-log-row {
+  margin: 0.22em 0;
+  line-height: 1.45;
+}
+
+.iterm-log-row.info {
+  color: #93c5fd;
+}
+
+/* Base card container inside .term-body */
+.iterm-card {
+  margin: 0.45em 0 0.65em;
+  padding: 0.72em 0.9em;
+  border: 1px solid #2b3854;
+  border-radius: 8px;
+  background: linear-gradient(180deg, rgb(17 24 44 / 0.88), rgb(9 13 24 / 0.92));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05);
+}
+
+.iterm-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 0.55em;
+  padding-bottom: 0.42em;
+  border-bottom: 1px solid #1e2942;
+}
+
+.iterm-card-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #e2e8f0;
+  font-weight: 700;
+  font-size: 0.96em;
+}
+
+.iterm-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border: 1px solid rgb(56 189 248 / 0.45);
+  border-radius: 999px;
+  background: rgb(56 189 248 / 0.14);
+  color: #7dd3fc;
+  font-size: 0.78em;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.iterm-pill.ok {
+  border-color: rgb(74 222 128 / 0.55);
+  background: rgb(34 197 94 / 0.16);
+  color: #86efac;
+}
+
+.iterm-pill.warn {
+  border-color: rgb(250 204 21 / 0.55);
+  background: rgb(250 204 21 / 0.16);
+  color: #fde047;
+}
+
+.iterm-pill.danger {
+  border-color: rgb(248 113 113 / 0.7);
+  background: rgb(239 68 68 / 0.22);
+  color: #fca5a5;
+}
+
+.iterm-pill.violet {
+  border-color: rgb(192 132 252 / 0.55);
+  background: rgb(168 85 247 / 0.18);
+  color: #d8b4fe;
+}
+
+.iterm-pill.sandbox {
+  border-color: rgb(45 212 191 / 0.7);
+  background: rgb(20 184 166 / 0.2);
+  color: #5eead4;
+  box-shadow: 0 0 12px rgb(45 212 191 / 0.25);
+}
+
+.iterm-kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.45em;
+  padding: 0 5px;
+  border: 1px solid #3c4c6e;
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background: #141b2e;
+  color: #fde047;
+  font-size: 0.76em;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.iterm-subhint {
+  margin-top: 0.55em;
+  color: #7c8fb0;
+  font-size: 0.8em;
+}
+
+/* Mode badges (all 4 modes including default) */
+.term-input .mode.default {
+  background: #94a3b8;
+  color: #02030a;
+}
+
+/* -------------------------------------------------- Slash Menu */
+
+.iterm-slash-list {
+  display: grid;
+  gap: 3px;
+  max-height: 14.5em;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.iterm-slash-row {
+  display: grid;
+  grid-template-columns: auto minmax(6.5em, auto) 1fr auto;
+  align-items: center;
+  gap: 8px;
+  padding: 0.34em 0.55em;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: #9fb0cc;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.12s, border-color 0.12s, color 0.12s;
+}
+
+.iterm-slash-row:hover {
+  background: rgb(56 189 248 / 0.08);
+  color: #e2e8f0;
+}
+
+.iterm-slash-row.active {
+  border-color: rgb(56 189 248 / 0.65);
+  background: rgb(56 189 248 / 0.16);
+  color: #fff;
+}
+
+.iterm-slash-row.target:not(.active) {
+  border-color: rgb(250 204 21 / 0.35);
+}
+
+.iterm-slash-cmd {
+  color: #38bdf8;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.iterm-slash-row.active .iterm-slash-cmd {
+  color: #fde047;
+}
+
+.iterm-slash-desc {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.88em;
+}
+
+.iterm-slash-cat {
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgb(148 163 184 / 0.14);
+  color: #94a3b8;
+  font-size: max(12px, 0.72em);
+  text-transform: uppercase;
+}
+
+/* -------------------------------------------------- Model & Effort Picker */
+
+.iterm-vibe-pill.turbo {
+  border-color: rgb(34 211 238 / 0.72);
+  background: rgb(6 182 212 / 0.22);
+  color: #67e8f9;
+  box-shadow: 0 0 12px rgb(34 211 238 / 0.28);
+}
+
+.iterm-vibe-pill.deep {
+  border-color: rgb(192 132 252 / 0.75);
+  background: rgb(147 51 234 / 0.24);
+  color: #f5d0fe;
+  box-shadow: 0 0 12px rgb(192 132 252 / 0.3);
+}
+
+.iterm-vibe-pill.balanced {
+  border-color: rgb(45 212 191 / 0.72);
+  background: rgb(20 184 166 / 0.22);
+  color: #99f6e4;
+  box-shadow: 0 0 12px rgb(45 212 191 / 0.26);
+}
+
+.iterm-testdrive {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+  margin-bottom: 0.55em;
+}
+
+.iterm-td-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0.32em 0.5em;
+  border: 1px solid #263452;
+  border-radius: 6px;
+  background: rgb(10 16 30 / 0.82);
+  color: #94a3b8;
+  font: inherit;
+  font-size: 0.76em;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.16s, background 0.16s, color 0.16s, box-shadow 0.16s;
+}
+
+.iterm-td-step:hover {
+  border-color: #38bdf8;
+  color: #e2e8f0;
+}
+
+.iterm-td-step.next {
+  border-color: rgb(250 204 21 / 0.55);
+  background: rgb(250 204 21 / 0.12);
+  color: #fef08a;
+}
+
+.iterm-td-step.done {
+  border-color: rgb(74 222 128 / 0.62);
+  background: rgb(34 197 94 / 0.16);
+  color: #bbf7d0;
+}
+
+.iterm-td-step.ready {
+  border-color: #4ade80;
+  background: linear-gradient(90deg, rgb(22 163 74 / 0.34), rgb(14 116 144 / 0.32));
+  color: #ecfdf5;
+  box-shadow: 0 0 14px rgb(74 222 128 / 0.32);
+}
+
+.iterm-td-step.pulse {
+  border-color: #facc15;
+  background: rgb(250 204 21 / 0.22);
+  color: #fff;
+  box-shadow: 0 0 14px rgb(250 204 21 / 0.42);
+}
+
+.iterm-td-num {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.35em;
+  height: 1.35em;
+  border-radius: 999px;
+  background: rgb(15 23 42 / 0.9);
+  color: inherit;
+  font-size: 0.88em;
+  flex-shrink: 0;
+}
+
+.iterm-td-nudge {
+  margin: -0.2em 0 0.48em;
+  padding: 0.3em 0.58em;
+  border-left: 3px solid #facc15;
+  border-radius: 0 5px 5px 0;
+  background: rgb(250 204 21 / 0.12);
+  color: #fef08a;
+  font-size: 0.78em;
+  font-weight: 600;
+}
+
+.iterm-lock-btn {
+  margin-left: auto;
+  padding: 3px 10px;
+  border: 1px solid #33415e;
+  border-radius: 6px;
+  background: #0d1324;
+  color: #94a3b8;
+  font: inherit;
+  font-size: 0.8em;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s;
+}
+
+.iterm-lock-btn.ready {
+  border-color: #4ade80;
+  background: rgb(34 197 94 / 0.24);
+  color: #dcfce7;
+  box-shadow: 0 0 12px rgb(74 222 128 / 0.36);
+}
+
+.iterm-model-grid {
+  display: grid;
+  gap: 5px;
+}
+
+.iterm-model-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 8px;
+  padding: 0.38em 0.6em;
+  border: 1px solid #222e48;
+  border-radius: 6px;
+  background: rgb(12 18 33 / 0.7);
+  color: #cbd5e1;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.iterm-model-row.active {
+  border-color: var(--model-accent, #38bdf8);
+  background: color-mix(in srgb, var(--model-accent, #38bdf8) 14%, #0b1120);
+  color: #fff;
+  box-shadow: 0 0 14px color-mix(in srgb, var(--model-accent, #38bdf8) 25%, transparent);
+}
+
+.iterm-model-name {
+  font-weight: 700;
+}
+
+.iterm-model-tag {
+  display: block;
+  color: #8fa0bd;
+  font-size: 0.8em;
+}
+
+.iterm-effort-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 0.65em;
+  padding-top: 0.55em;
+  border-top: 1px solid #1e2942;
+}
+
+.iterm-effort-btn {
+  padding: 3px 10px;
+  border: 1px solid #33415e;
+  border-radius: 6px;
+  background: #0d1324;
+  color: #94a3b8;
+  font: inherit;
+  font-size: 0.84em;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.iterm-effort-btn.active {
+  border-color: #fde047;
+  background: rgb(250 204 21 / 0.22);
+  color: #fef08a;
+  box-shadow: 0 0 10px rgb(250 204 21 / 0.3);
+}
+
+.iterm-bench {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 0.65em;
+  padding: 0.55em 0.7em;
+  border-radius: 6px;
+  background: rgb(4 8 18 / 0.75);
+}
+
+.iterm-meter-label {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 4px;
+  color: #b7c5dc;
+  font-size: 0.78em;
+}
+
+.iterm-meter-track {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #1b243b;
+}
+
+.iterm-meter-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.38s cubic-bezier(0.2, 0.9, 0.2, 1), background-color 0.35s ease;
+}
+
+/* -------------------------------------------------- Grill-Me Q&A */
+
+.iterm-grill-q {
+  margin: 0 0 0.5em;
+  color: #fff;
+  font-weight: 700;
+}
+
+.iterm-grill-options {
+  display: grid;
+  gap: 5px;
+}
+
+.iterm-grill-opt {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0.42em 0.62em;
+  border: 1px solid #24304b;
+  border-radius: 6px;
+  background: rgb(11 16 30 / 0.75);
+  color: #cbd5e1;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.iterm-grill-opt.active {
+  border-color: #38bdf8;
+  background: rgb(56 189 248 / 0.16);
+  color: #fff;
+}
+
+.iterm-grill-impact {
+  margin-left: auto;
+  color: #7dd3fc;
+  font-size: 0.78em;
+}
+
+.iterm-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 0.5em;
+}
+
+/* -------------------------------------------------- Permission & Hook Guard */
+
+.iterm-mode-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 0.6em;
+}
+
+.iterm-mode-chip {
+  padding: 2px 9px;
+  border: 1px solid #2a3754;
+  border-radius: 5px;
+  background: #0d1324;
+  color: #7c8aa5;
+  font-size: 0.8em;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.iterm-mode-chip.active {
+  border-color: #fde047;
+  background: #facc15;
+  color: #02030a;
+  box-shadow: 0 0 12px rgb(250 204 21 / 0.4);
+}
+
+.iterm-code-box {
+  margin: 0.4em 0;
+  padding: 0.5em 0.7em;
+  border: 1px solid #22304c;
+  border-radius: 6px;
+  background: #050811;
+  color: #cbd5e1;
+  font-size: 0.84em;
+  line-height: 1.45;
+  overflow-x: auto;
+}
+
+.iterm-hook-alert {
+  margin-top: 0.55em;
+  padding: 0.55em 0.75em;
+  border: 1.5px solid #ef4444;
+  border-radius: 7px;
+  background: rgb(127 29 29 / 0.34);
+  box-shadow: 0 0 18px rgb(239 68 68 / 0.25);
+}
+
+.iterm-hook-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: #dc2626;
+  color: #fff;
+  font-size: 0.78em;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.iterm-decision-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 0.55em;
+}
+
+.iterm-decision-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0.45em 0.8em;
+  border: 1.5px solid #33415e;
+  border-radius: 6px;
+  background: #0d1324;
+  color: #cbd5e1;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.iterm-decision-btn.allow.active {
+  border-color: #4ade80;
+  background: rgb(34 197 94 / 0.22);
+  color: #bbf7d0;
+  box-shadow: 0 0 14px rgb(74 222 128 / 0.3);
+}
+
+.iterm-decision-btn.deny.active {
+  border-color: #f87171;
+  background: rgb(239 68 68 / 0.22);
+  color: #fecaca;
+}
+
+/* -------------------------------------------------- MCP Inspector */
+
+.iterm-json {
+  margin: 0.45em 0 0;
+  padding: 0.55em 0.75em;
+  border: 1px solid #1f324d;
+  border-radius: 6px;
+  background: #050914;
+  font-size: 0.82em;
+  line-height: 1.42;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+.iterm-json-key {
+  color: #7dd3fc;
+}
+
+.iterm-json-str {
+  color: #86efac;
+}
+
+.iterm-json-num {
+  color: #fcd34d;
+}
+
+.iterm-json-bool {
+  color: #f472b6;
+}
+
+/* -------------------------------------------------- Skill Runner */
+
+.iterm-skill-layer {
+  margin-top: 0.45em;
+  padding: 0.5em 0.7em;
+  border: 1px dashed #38bdf8;
+  border-radius: 6px;
+  background: rgb(56 189 248 / 0.07);
+  font-size: 0.84em;
+}
+
+.iterm-checklist {
+  display: grid;
+  gap: 5px;
+  margin-top: 0.5em;
+}
+
+.iterm-check-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.34em 0.55em;
+  border-radius: 5px;
+  background: rgb(15 23 42 / 0.65);
+  font-size: 0.88em;
+}
+
+.iterm-check-row.done {
+  color: #dcfce7;
+}
+
+.iterm-check-row.fail {
+  background: rgb(127 29 29 / 0.32);
+  color: #fecaca;
+}
+
+.iterm-check-row.busy {
+  background: rgb(250 204 21 / 0.14);
+  color: #fef08a;
+}
+
+.iterm-check-file {
+  margin-left: auto;
+  color: #4ade80;
+  font-size: 0.82em;
+}
+
+/* -------------------------------------------------- Context Meter & Diff */
+
+.iterm-ctx-bar-wrap {
+  margin: 0.35em 0 0.6em;
+}
+
+.iterm-btw-compose {
+  margin: 0.45em 0;
+  padding: 0.5em 0.65em;
+  border: 1px solid #263654;
+  border-radius: 6px;
+  background: rgb(6 10 22 / 0.85);
+}
+
+.iterm-btw-input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.iterm-btw-input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.3em 0.5em;
+  border: 1px solid #2e4063;
+  border-radius: 5px;
+  background: #040711;
+  color: #f8fafc;
+  font: inherit;
+  font-size: 0.86em;
+  outline: none;
+}
+
+.iterm-btw-input:focus {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 2px rgb(56 189 248 / 0.22);
+}
+
+.iterm-btw-input::placeholder {
+  color: #64748b;
+}
+
+.iterm-btw-box {
+  margin: 0.45em 0;
+  padding: 0.5em 0.72em;
+  border-left: 3px solid #38bdf8;
+  border-radius: 0 6px 6px 0;
+  background: rgb(56 189 248 / 0.1);
+  font-size: 0.86em;
+}
+
+.iterm-diff-box {
+  max-height: 11.5em;
+  overflow-y: auto;
+  margin: 0.45em 0;
+  border: 1px solid #24304b;
+  border-radius: 6px;
+  background: #050811;
+  font-size: 0.82em;
+  line-height: 1.42;
+}
+
+.iterm-diff-line {
+  display: grid;
+  grid-template-columns: 2.3em 2.3em 1.1em 1fr;
+  padding: 1px 8px;
+  white-space: pre;
+}
+
+.iterm-diff-line.hunk {
+  background: rgb(56 189 248 / 0.12);
+  color: #7dd3fc;
+}
+
+.iterm-diff-line.add {
+  background: rgb(34 197 94 / 0.16);
+  color: #bbf7d0;
+}
+
+.iterm-diff-line.del {
+  background: rgb(239 68 68 / 0.18);
+  color: #fecaca;
+}
+
+.iterm-diff-ln {
+  color: #52627e;
+  text-align: right;
+  padding-right: 6px;
+  user-select: none;
+}
+
+/* -------------------------------------------------- Goal & Schedule */
+
+.iterm-cron-card {
+  margin-top: 0.6em;
+  padding: 0.55em 0.75em;
+  border: 1px solid rgb(168 85 247 / 0.5);
+  border-radius: 7px;
+  background: rgb(88 28 135 / 0.22);
+}
+
+.iterm-cron-card.ready {
+  border: 1.5px solid #c084fc;
+  background: linear-gradient(180deg, rgb(88 28 135 / 0.36), rgb(20 83 45 / 0.22));
+  box-shadow: 0 0 18px rgb(192 132 252 / 0.28);
+}
+
+/* -------------------------------------------------- Swarm Board */
+
+.iterm-roster {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 0.55em;
+}
+
+.iterm-agent-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border: 1px solid color-mix(in srgb, var(--agent-color, #38bdf8) 55%, #1e293b);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--agent-color, #38bdf8) 14%, #090e1c);
+  color: #e2e8f0;
+  font-size: 0.76em;
+}
+
+.iterm-agent-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--agent-color, #38bdf8);
+}
+
+.iterm-agent-chip.working .iterm-agent-dot {
+  box-shadow: 0 0 8px var(--agent-color, #38bdf8);
+  animation: iterm-pulse 0.9s ease-in-out infinite;
+}
+
+.iterm-board-feed {
+  display: grid;
+  gap: 5px;
+  max-height: 11.5em;
+  overflow-y: auto;
+}
+
+.iterm-post {
+  padding: 0.38em 0.6em;
+  border-left: 3px solid #38bdf8;
+  border-radius: 0 5px 5px 0;
+  background: rgb(15 23 42 / 0.75);
+  font-size: 0.84em;
+  line-height: 1.4;
+}
+
+.iterm-post.bug {
+  border-left-color: #f87171;
+  background: rgb(127 29 29 / 0.34);
+}
+
+.iterm-post.fix {
+  border-left-color: #4ade80;
+  background: rgb(20 83 45 / 0.34);
+}
+
+.iterm-post.done {
+  border-left-color: #facc15;
+  background: rgb(113 63 18 / 0.28);
+}
+
+.iterm-mention {
+  color: #7dd3fc;
+  font-weight: 700;
+}
+
+/* -------------------------------------------------- Preflight & Usage */
+
+.iterm-usage-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 0.6em;
+}
+
+.iterm-usage-tile {
+  padding: 0.45em 0.6em;
+  border: 1px solid #22304c;
+  border-radius: 6px;
+  background: rgb(5 9 20 / 0.78);
+}
+
+.iterm-drop-ready {
+  margin-top: 0.55em;
+  padding: 0.58em 0.8em;
+  border: 1.5px solid #4ade80;
+  border-radius: 7px;
+  background: linear-gradient(90deg, rgb(20 83 45 / 0.45), rgb(14 116 144 / 0.35));
+  color: #dcfce7;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.88em;
+}
+
+@keyframes iterm-pulse {
+  50% {
+    opacity: 0.35;
+    transform: scale(0.8);
+  }
+}
+
+@media (max-width: 720px) {
+  .iterm-testdrive,
+  .iterm-bench,
+  .iterm-usage-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .iterm-slash-row {
+    grid-template-columns: auto auto 1fr;
+  }
+
+  .iterm-slash-cat {
+    display: none;
+  }
+
+  .term-input .status {
+    flex-wrap: wrap;
+    gap: 0.45em 0.7em;
+  }
+
+  .term-hint {
+    gap: 8px;
+    padding: 9px 12px;
+  }
+
+  .term-hint > .hint-text {
+    flex: 1 1 100%;
+    line-height: 1.65;
+  }
+
+  .iterm-btw-input-row {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .iterm-decision-row {
+    flex-wrap: wrap;
+  }
+
+  .inline-tab-badge,
+  .term-input .mode.tappable-mode,
+  .term-input .shift-callout.tappable-mode {
+    min-height: 26px;
+    padding-top: 3px;
+    padding-bottom: 3px;
+  }
+}
+
+.mobile-kbd-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 28px;
+  padding: 4px 10px;
+  border: 1px solid #33415e;
+  border-radius: 7px;
+  background: #0d1527;
+  color: #cbd5e1;
+  font-family: var(--font-mono);
+  font-size: 0.8em;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.mobile-kbd-btn:active {
+  background: #172540;
+  color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iterm-agent-chip.working .iterm-agent-dot {
+    animation: none;
+  }
+  .iterm-meter-fill {
+    transition: none;
+  }
+}
+
+/* -------------------------------------------------- Not-ready primary key */
+
+/* Still tappable (it nudges), but clearly not the thing to press yet. */
+.keycap.pending,
+.keycap.pending:hover {
+  border-style: dashed;
+  border-color: rgb(250 204 21 / 0.42);
+  background: rgb(20 24 38 / 0.9);
+  color: rgb(254 240 138 / 0.62);
+  box-shadow: none;
+  animation: none;
+}
+
+/* The hidden keystroke field sits at the top of the terminal: when it takes focus, iOS has
+   nothing to scroll into view above the keyboard, so the page (and the HUD) stay put. */
+.term > .term-capture {
+  top: 0;
+  bottom: auto;
+}
+
+/* -------------------------------------------------- Touch: readable text, real tap targets */
+
+.term[data-touch] .term-bar,
+.term[data-touch] .term-input .status,
+.term[data-touch] .iterm-pill,
+.term[data-touch] .iterm-kbd,
+.term[data-touch] .iterm-slash-desc,
+.term[data-touch] .iterm-slash-cat,
+.term[data-touch] .iterm-td-step,
+.term[data-touch] .iterm-td-num,
+.term[data-touch] .iterm-td-nudge,
+.term[data-touch] .iterm-lock-btn,
+.term[data-touch] .iterm-model-tag,
+.term[data-touch] .iterm-effort-btn,
+.term[data-touch] .iterm-meter-label,
+.term[data-touch] .iterm-grill-impact,
+.term[data-touch] .iterm-mode-chip,
+.term[data-touch] .iterm-code-box,
+.term[data-touch] .iterm-hook-stamp,
+.term[data-touch] .iterm-json,
+.term[data-touch] .iterm-skill-layer,
+.term[data-touch] .iterm-check-row,
+.term[data-touch] .iterm-check-file,
+.term[data-touch] .iterm-btw-input,
+.term[data-touch] .iterm-btw-box,
+.term[data-touch] .iterm-diff-box,
+.term[data-touch] .iterm-agent-chip,
+.term[data-touch] .iterm-post,
+.term[data-touch] .iterm-drop-ready,
+.term[data-touch] .inline-key,
+.term[data-touch] .inline-tab-badge,
+.term[data-touch] .keys,
+.term[data-touch] .plan li em,
+.term[data-touch] .mobile-kbd-btn,
+.term[data-touch] .validating-pill {
+  font-size: max(12px, 0.84em);
+}
+
+.term[data-touch] .iterm-card-title,
+.term[data-touch] .keycap {
+  font-size: max(12.5px, 0.92em);
+}
+
+/* Widgets size a few labels inline; keep those readable too. */
+.term[data-touch] .iterm-card [style*="font-size"] {
+  font-size: max(12px, 0.84em) !important;
+}
+
+.term[data-touch] .term-bar i {
+  flex: none;
+}
+
+/* The keyboard legends under each widget repeat the hint bar on touch. */
+.term[data-touch] .iterm-subhint {
+  display: none;
+}
+
+.term[data-touch] .iterm-slash-row,
+.term[data-touch] .iterm-td-step,
+.term[data-touch] .iterm-model-row,
+.term[data-touch] .iterm-grill-opt,
+.term[data-touch] .iterm-decision-btn,
+.term[data-touch] .term-hint .keycap,
+.term[data-touch] .mobile-kbd-btn {
+  min-height: 44px;
+}
+
+.term[data-touch] .iterm-effort-btn,
+.term[data-touch] .iterm-lock-btn,
+.term[data-touch] .iterm-mode-chip {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.term[data-touch] .inline-tab-badge,
+.term[data-touch] .term-input .mode.tappable-mode,
+.term[data-touch] .term-input .shift-callout.tappable-mode {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 2px 10px;
+}
+
+.term[data-touch] .term-hint .keycap {
+  padding: 6px 16px;
+}
+
+/* In the prompt box the Double-tap / Enter cue gets its own line under the suggestion, so it
+   never sits on top of the ghost text (it used to cover "...Mia. Call it Paws."). */
+.term[data-touch] .term-input .inline-tab-badge {
+  display: flex;
+  width: fit-content;
+  min-height: 44px;
+  margin: 8px 0 2px;
+}
+
+/* Short screens have no line to spare: the cue goes beside the end of the text. */
+@media (orientation: landscape) and (max-height: 500px), (orientation: portrait) and (max-height: 620px) {
+  .term[data-touch] .term-input .inline-tab-badge {
+    display: inline-flex;
+    margin: 0 0 0 8px;
+    vertical-align: middle;
+  }
+}
+
+/* Chapter 1 trust / plan choices are whole-row buttons on touch. */
+.term[data-touch] .choice.clickable {
+  min-height: 44px;
+  margin: 4px 0;
+  padding: 4px 10px;
+  border: 1px solid #263452;
+  border-radius: 7px;
+  background: rgb(10 16 30 / 0.6);
+}
+
+.term[data-touch] .choice.clickable.on {
+  border-color: rgb(56 189 248 / 0.65);
+  background: rgb(56 189 248 / 0.12);
+}
+
+/* The slash list scrolls with the log (one scroller), so no row hides behind its footer. */
+.term[data-touch] .iterm-slash-list {
+  max-height: none;
+  overflow: visible;
+}
+
+/* Descriptions wrap to a second line instead of being cut off. */
+.term[data-touch] .iterm-slash-desc {
+  display: -webkit-box;
+  white-space: normal;
+  line-height: 1.3;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+/* /model on a phone: three test-drive steps across, two meters side by side, no taglines.
+   Slash rows: command on the first line, its description under it. */
+@media (max-width: 720px) {
+  .term[data-touch] .iterm-slash-row {
+    grid-template-columns: auto minmax(0, 1fr);
+    row-gap: 2px;
+  }
+
+  .term[data-touch] .iterm-slash-desc {
+    grid-column: 2;
+  }
+
+  .term[data-touch] .iterm-testdrive {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .term[data-touch] .iterm-td-step {
+    justify-content: center;
+    padding: 0.3em 0.4em;
+    line-height: 1.2;
+    text-align: center;
+  }
+
+  .term[data-touch] .iterm-bench {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .term[data-touch] .iterm-model-tag {
+    display: none;
+  }
+}
+
+/* /model on a short landscape screen: every control in one view, no scrolling. Four model
+   chips across (name only), the effort row under them; the speed/depth meters step aside. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .term[data-touch] .iterm-model-card {
+    margin-top: 0.15em;
+    padding: 0.4em 0.55em;
+  }
+
+  /* The dialogue and the hint row already name /model; the number keys mean nothing to a finger. */
+  .term[data-touch] .iterm-model-card .iterm-card-head,
+  .term[data-touch] .iterm-model-row > .iterm-kbd {
+    display: none;
+  }
+
+  .term[data-touch] .iterm-model-card .iterm-testdrive {
+    margin-bottom: 0.35em;
+  }
+
+  .term[data-touch] .iterm-model-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .term[data-touch] .iterm-model-row {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0.2em 0.45em;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+  }
+
+  .term[data-touch] .iterm-model-row > .iterm-pill,
+  .term[data-touch] .iterm-model-tag,
+  .term[data-touch] .iterm-model-card .iterm-bench {
+    display: none;
+  }
+
+  .term[data-touch] .iterm-model-name {
+    font-size: max(12px, 0.84em);
+  }
+
+  .term[data-touch] .iterm-model-card .iterm-effort-bar {
+    flex-wrap: nowrap;
+    margin-top: 0.35em;
+    padding-top: 0.35em;
+  }
+
+  .term[data-touch] .iterm-model-card .iterm-lock-btn {
+    margin-left: auto;
+  }
+}
+
+/* Permissions: the hook rule name wraps inside the red card instead of running past it. */
+.iterm-hook-alert > div:first-child {
+  flex-wrap: wrap;
+}
+
+.iterm-hook-rule {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Phones: the rule name repeats the hooks.json line above it; the card keeps its room for the
+   command, the reason and the decision. */
+@media (max-width: 720px) {
+  .term[data-touch] .iterm-hook-alert .iterm-hook-rule {
+    display: none;
+  }
+}
+
+/* Permissions on a short landscape screen: the mode chips and the decision fit in one view. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .term[data-touch] .iterm-mode-strip {
+    margin-bottom: 0.3em;
+  }
+
+  .term[data-touch] .iterm-hook-alert {
+    margin-top: 0.35em;
+    padding: 0.4em 0.6em;
+  }
+
+  .term[data-touch] .iterm-hook-alert .iterm-hook-rule {
+    display: none;
+  }
+
+  .term[data-touch] .iterm-hook-alert .iterm-decision-row {
+    margin-top: 0.35em;
+  }
+}
+
+/* Plan steps on a phone: number, then the step; the file name goes under the step (same column)
+   instead of widening the log or pushing the number onto a line of its own. */
+.term[data-touch] .plan li {
+  display: grid;
+  grid-template-columns: 1.3em minmax(0, 1fr);
+  column-gap: 0.7em;
+  align-items: baseline;
+}
+
+.term[data-touch] .plan li > span:not(.mark) {
+  min-width: 0;
+}
+
+.term[data-touch] .plan li em {
+  grid-column: 2;
+  min-width: 0;
+  margin-left: 0;
+  padding-left: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* -------------------------------------------------- Narrow cards never run past their edge */
+
+/* Tool / answer rows: one column as wide as the card; the long tool name wraps, the pill stays. */
+.iterm-grill-options {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.iterm-grill-opt {
+  min-width: 0;
+}
+
+.iterm-grill-opt > svg,
+.iterm-grill-opt > .iterm-kbd,
+.iterm-grill-opt > .iterm-pill {
+  flex: none;
+}
+
+.iterm-grill-opt > span:not(.iterm-kbd, .iterm-pill) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.iterm-check-row > * {
+  min-width: 0;
+}
+
+/* On a phone the tool summary goes under the tool name (they are one unbroken run of text). */
+@media (max-width: 720px) {
+  .term[data-touch] .iterm-grill-opt strong + .dim {
+    display: block;
+    margin-left: 0 !important;
+  }
+}
+
+@media (max-width: 720px) {
+  /* The wrench says nothing a finger needs; its room goes to the tool name. */
+  .term[data-touch] .iterm-grill-opt > svg {
+    display: none;
+  }
+
+  /* Batch rows: mark, name and breed on the first line, the generated file under them. */
+  .term[data-touch] .iterm-check-row {
+    flex-wrap: wrap;
+    row-gap: 2px;
+  }
+
+  .term[data-touch] .iterm-check-file {
+    flex: 1 1 100%;
+    margin-left: calc(14px + 8px);
+    overflow-wrap: anywhere;
+  }
+}
+
+/* JSON and code wrap on touch: nothing scrolls sideways out of sight. */
+.term[data-touch] .iterm-json,
+.term[data-touch] .iterm-code-box {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* /diff on touch: lines wrap under their own text (indentation kept), narrower gutters. */
+.term[data-touch] .iterm-diff-line {
+  grid-template-columns: 1.9em 1.9em 1em minmax(0, 1fr);
+  padding: 1px 6px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.term[data-touch] .iterm-diff-box {
+  max-height: none;
+}
+
+/* -------------------------------------------------- /btw on touch */
+
+/* The field gets the row (after "/btw"), the fill cue its own line under it. 16px text so iOS
+   does not zoom into the field when it takes focus. */
+.term[data-touch] .iterm-btw-input-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+}
+
+.term[data-touch] .iterm-btw-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.35em 0.6em;
+  font-size: 16px;
+  text-overflow: ellipsis;
+}
+
+.term[data-touch] .iterm-btw-badge {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+
+/* Short phones: the Ask button already sends the suggested question (and double-tap still
+   fills it), so the fill cue gives its line back and the field and the button both fit. */
+@media (orientation: portrait) and (max-height: 620px) {
+  .term[data-touch] .iterm-btw-badge {
+    display: none;
+  }
+}
+
+/* -------------------------------------------------- A finished step */
+
+/* Stays readable as a record of what happened, but no longer looks like it waits for input:
+   dimmed, a check in the corner, its action buttons gone; taps fall through to the scene. */
+.term[data-done] .term-body .iterm-card {
+  position: relative;
+  pointer-events: none;
+}
+
+.term[data-done] .term-body .iterm-card > * {
+  opacity: 0.55;
+  filter: saturate(0.5);
+}
+
+.term[data-done] .term-body .iterm-card::after {
+  content: "✓";
+  position: absolute;
+  right: -5px;
+  bottom: -9px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #16a34a;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+  box-shadow: 0 0 12px rgb(74 222 128 / 0.45);
+}
+
+.term[data-done] .term-body .iterm-decision-row,
+.term[data-done] .term-body .iterm-card .inline-key,
+.term[data-done] .term-body .iterm-card .inline-tab-badge {
+  display: none;
+}
+
+/* Not the player's turn yet (the story is talking): the widget is shown, but quieter and inert. */
+.term[data-idle] .term-body .iterm-card {
+  pointer-events: none;
+}
+
+.term[data-idle] .term-body .iterm-card > * {
+  opacity: 0.7;
+}
+
+.term[data-idle] .inline-tab-badge {
+  display: none;
+}
+
+.term[data-done] .iterm-subhint {
+  display: none;
+}
+
+.term .iterm-done-cmd .ok {
+  margin-left: 0.4em;
+}
+
+/* A preview window is up over the laptop and the terminal has nothing left to ask: its hint row
+   ("Done! Tap anywhere to continue") sits cut off under the window and points the wrong way. The
+   preview's own button and the dialogue say what to do next, so the row steps aside. */
+.game:has(.preview) .laptop .term:is([data-done], [data-idle]) .term-hint {
+  display: none;
+}
+
+/* -------------------------------------------------- Big screens */
+
+/* On 1900px+ screens the laptop is 1100-2000px wide: the terminal text grows with it instead of
+   staying at 17px in a sea of empty log. */
+@media (min-width: 1900px) {
+  .laptop-screen {
+    container-type: inline-size;
+  }
+
+  .laptop-screen > .term {
+    font-size: clamp(17px, 1.5cqi, 26px);
+  }
+
+  .laptop-screen > .term .term-hint {
+    font-size: clamp(14px, 1.15cqi, 21px);
+  }
+}
+
+/* -------------------------------------------------- Title bar under the HUD */
+
+/* useHudReserve() sets --hud-reserve where the HUD buttons sit over the title bar. */
+.term-bar > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.term-bar[style*="--hud-reserve"],
+.game.view-desk .term-bar[style*="--hud-reserve"] {
+  padding-right: var(--hud-reserve);
+}
+
+/* -------------------------------------------------- Scrolling a widget into view */
+
+/* A widget's own scrollIntoView (the slash list, the /model nudge, /goal's cron row) stops a
+   little inside the log instead of flush against the title bar or the hint row. */
+.term-body {
+  scroll-padding-block: 8px;
+}
+
+/* Short landscape: the /grill-me answers lose their "impact" note (the part that wraps), so the
+   question and every answer fit between the title bar and the hint row. The Chapter 1 "Tap an
+   option or double-tap" line repeats the hint row. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .term[data-touch] .iterm-grill-q {
+    margin-bottom: 0.35em;
+  }
+
+  .term[data-touch] .iterm-grill-opt {
+    padding-top: 0.2em;
+    padding-bottom: 0.2em;
+    line-height: 1.28;
+  }
+
+  .term[data-touch] .iterm-grill-impact {
+    display: none;
+  }
+
+  .term[data-touch] .term-body .ask > .keys,
+  .term[data-touch] .term-body .plan > .keys {
+    display: none;
+  }
+}
+
+/* 900px and wider, the dialogue band under the laptop leaves the log ~150px: the answers stand
+   side by side as three cards. */
+@media (orientation: landscape) and (max-height: 500px) and (min-width: 900px) {
+  .term[data-touch] .iterm-grill-options {
+    grid-template-columns: none;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    gap: 6px;
+  }
+
+  .term[data-touch] .iterm-grill-opt {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    align-content: flex-start;
+    gap: 4px 8px;
+    padding: 0.35em 0.5em;
+  }
+
+  .term[data-touch] .iterm-grill-opt > span:not(.iterm-kbd, .iterm-pill, .inline-key) {
+    flex: 1 1 0;
+    overflow-wrap: break-word;
+  }
+
+  /* The lit border marks the answer Enter picks (the hint row has the Enter key); the 1-3 number
+     keys mean nothing to a finger. The words get the card's width. */
+  .term[data-touch] .iterm-grill-opt > .inline-key,
+  .term[data-touch] .iterm-grill-opt > .iterm-kbd {
+    display: none;
+  }
+}
+
+/* /model on the shortest landscape screens (a phone in Safari, toolbar shown): two rows of 44px
+   keys instead of three, so every control is in view at once. The four brains go on top; the
+   Turbo / Deep test drives, the effort levels and Lock In share the row under them (the third
+   test-drive step was a second Lock In). */
+@media (orientation: landscape) and (max-height: 400px) and (min-width: 900px) {
+  .term[data-touch] .iterm-model-card {
+    display: grid;
+    grid-template-columns: 1.7fr 1.7fr 1fr 1.15fr 1fr 1.45fr;
+    gap: 6px;
+  }
+
+  .term[data-touch] .iterm-model-card .iterm-testdrive,
+  .term[data-touch] .iterm-model-card .iterm-effort-bar {
+    display: contents;
+  }
+
+  .term[data-touch] .iterm-model-card .iterm-model-grid {
+    grid-column: 1 / -1;
+    order: -1;
+  }
+
+  .term[data-touch] .iterm-model-card .iterm-td-nudge {
+    grid-column: 1 / -1;
+    order: 1;
+    margin: 0;
+  }
+
+  .term[data-touch] .iterm-model-card .iterm-td-step:nth-child(3),
+  .term[data-touch] .iterm-model-card .iterm-td-step:not(.done) > .iterm-td-num,
+  .term[data-touch] .iterm-model-card .iterm-effort-bar > .dim {
+    display: none;
+  }
+
+  .term[data-touch] .iterm-model-card .iterm-td-step,
+  .term[data-touch] .iterm-model-card .iterm-effort-btn,
+  .term[data-touch] .iterm-model-card .iterm-lock-btn {
+    min-width: 0;
+    margin: 0;
+    padding: 0.2em 0.4em;
+    line-height: 1.2;
+  }
+
+  .term[data-touch] .iterm-model-card .iterm-lock-btn {
+    margin-left: 0;
+  }
+}
+
+/* Short portrait phones: the /grill-me "impact" column squeezes each answer to four lines; without
+   it the three answers fit in the log together. */
+@media (orientation: portrait) and (max-height: 700px) {
+  .term[data-touch] .iterm-grill-impact {
+    display: none;
+  }
+}
+
+/* Short desktop screens: the widget keyboard legends repeat the hint bar and get cut off. */
+@media (max-height: 640px) {
+  .iterm-subhint {
+    display: none;
+  }
+}
+
+
+/* -------------------------------------------------- Hint row entrance */
+
+/* The hint row used to come in like the dialogue, sliding up 12px: for its first ~0.3s each step
+   it sat under the laptop's bottom edge, cut off. It fades in where it stands instead. */
+@media (prefers-reduced-motion: no-preference) {
+  .term .term-hint {
+    animation-name: term-hint-in, hint-bar-glow;
+  }
+}
+
+@keyframes term-hint-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* -------------------------------------------------- Desktop: no terminal text under 12px */
+
+/* The terminal's type scales with the window (13.4px at 960px wide), and its labels are a
+   fraction of that: on a small laptop the title, pills, keycaps and status line fell to 9-11px.
+   Each keeps its own size and stops at 12px. (Touch has its own, larger floors above.) */
+.term:not([data-touch]) .term-bar {
+  font-size: max(12px, 0.8em);
+}
+
+.term:not([data-touch]) .inline-key,
+.term:not([data-touch]) .iterm-pill,
+.term:not([data-touch]) .iterm-td-nudge,
+.term:not([data-touch]) .iterm-meter-label,
+.term:not([data-touch]) .iterm-grill-impact,
+.term:not([data-touch]) .iterm-hook-stamp {
+  font-size: max(12px, 0.78em);
+}
+
+.term:not([data-touch]) .iterm-kbd,
+.term:not([data-touch]) .iterm-td-step,
+.term:not([data-touch]) .iterm-agent-chip {
+  font-size: max(12px, 0.76em);
+}
+
+.term:not([data-touch]) .inline-tab-badge,
+.term:not([data-touch]) .iterm-subhint,
+.term:not([data-touch]) .iterm-lock-btn,
+.term:not([data-touch]) .iterm-model-tag,
+.term:not([data-touch]) .iterm-mode-chip,
+.term:not([data-touch]) .mobile-kbd-btn {
+  font-size: max(12px, 0.8em);
+}
+
+.term:not([data-touch]) .iterm-json,
+.term:not([data-touch]) .iterm-check-file,
+.term:not([data-touch]) .iterm-diff-box {
+  font-size: max(12px, 0.82em);
+}
+
+.term:not([data-touch]) .term-input .status,
+.term:not([data-touch]) .iterm-effort-btn,
+.term:not([data-touch]) .iterm-code-box,
+.term:not([data-touch]) .iterm-skill-layer,
+.term:not([data-touch]) .iterm-post {
+  font-size: max(12px, 0.84em);
+}
+
+.term:not([data-touch]) .keys,
+.term:not([data-touch]) .plan li em,
+.term:not([data-touch]) .iterm-btw-input,
+.term:not([data-touch]) .iterm-btw-box {
+  font-size: max(12px, 0.86em);
+}
+
+.term:not([data-touch]) .iterm-td-num,
+.term:not([data-touch]) .iterm-slash-desc,
+.term:not([data-touch]) .iterm-check-row,
+.term:not([data-touch]) .iterm-drop-ready {
+  font-size: max(12px, 0.88em);
+}
+
+.term:not([data-touch]) .keycap,
+.term:not([data-touch]) .validating-pill {
+  font-size: max(12px, 0.92em);
+}
+
+/* Widgets size a few labels inline (React writes "font-size: 0.78em" on the client and
+   "font-size:0.78em" in server HTML). */
+.term:not([data-touch]) [style*="font-size: 0.78em"],
+.term:not([data-touch]) [style*="font-size:0.78em"] {
+  font-size: max(12px, 0.78em) !important;
+}
+
+.term:not([data-touch]) [style*="font-size: 0.8em"],
+.term:not([data-touch]) [style*="font-size:0.8em"] {
+  font-size: max(12px, 0.8em) !important;
+}
+
+.term:not([data-touch]) [style*="font-size: 0.82em"],
+.term:not([data-touch]) [style*="font-size:0.82em"] {
+  font-size: max(12px, 0.82em) !important;
+}
+
+.term:not([data-touch]) [style*="font-size: 0.84em"],
+.term:not([data-touch]) [style*="font-size:0.84em"] {
+  font-size: max(12px, 0.84em) !important;
+}
+
+.term:not([data-touch]) [style*="font-size: 0.86em"],
+.term:not([data-touch]) [style*="font-size:0.86em"] {
+  font-size: max(12px, 0.86em) !important;
+}
+
+/* -------------------------------------------------- Short laptop / tablet screens */
+
+/* 1280x600, 1440x700, 960x600, 1024x768: the lid leaves the log 140-210px under the input row.
+   On a widget step that row only repeats the command already echoed in the log (phones hide it
+   too), so the widget gets it. /model then folds to one view: the four brains side by side
+   (name and badge, no tagline), the speed/depth meters and the key legend step aside. */
+@media (min-width: 721px) and (min-height: 501px) and (max-height: 820px) {
+  .term[data-step-kind="widget"] .term-input {
+    display: none;
+  }
+}
+
+/* (Up to 1000px tall: at 1440x900 the full card still ran ~140px past the log, Carbon and the
+   effort row out of view.) */
+@media (min-width: 721px) and (min-height: 501px) and (max-height: 1000px) {
+  .iterm-model-card .iterm-bench,
+  .iterm-model-card .iterm-subhint,
+  .iterm-model-card .iterm-model-tag {
+    display: none;
+  }
+
+  .iterm-model-card .iterm-testdrive {
+    margin-bottom: 0.4em;
+  }
+
+  .iterm-model-card .iterm-model-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .iterm-model-card .iterm-model-row {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-content: start;
+    row-gap: 4px;
+    padding: 0.3em 0.5em;
+    line-height: 1.25;
+  }
+
+  .iterm-model-card .iterm-model-row > .iterm-pill {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+
+  .iterm-model-card .iterm-effort-bar {
+    margin-top: 0.45em;
+    padding-top: 0.4em;
+  }
+
+  /* Tablets: the 1-4 key labels mean nothing to a finger; the name gets the whole cell. */
+  .term[data-touch] .iterm-model-card .iterm-model-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .term[data-touch] .iterm-model-card .iterm-model-row > .iterm-kbd {
+    display: none;
+  }
+}
+
+@media (min-width: 721px) and (min-height: 501px) and (max-height: 820px) {
+  /* Every widget's key legend repeats the hint row. */
+  .iterm-subhint {
+    display: none;
+  }
+
+  /* Permissions: the blocked command's reason repeats the BLOCKED BY HOOK stamp and the
+     hooks.json rule above it; the card's spacing tightens so the decision fits with the modes. */
+  .iterm-hook-alert > p.dim {
+    display: none;
+  }
+
+  .iterm-card:has(.iterm-mode-strip) {
+    padding-top: 0.5em;
+    padding-bottom: 0.5em;
+  }
+
+  .iterm-mode-strip {
+    margin-bottom: 0.35em;
+  }
+
+  .iterm-card:has(.iterm-mode-strip) .iterm-code-box {
+    margin: 0.3em 0;
+  }
+
+  .iterm-hook-alert {
+    margin-top: 0.35em;
+    padding: 0.4em 0.65em;
+  }
+
+  .iterm-hook-alert .iterm-decision-row {
+    margin-top: 0.35em;
+  }
+}
+
+/* Narrower: the 1-4 number keys still work, their labels give the brain's name the cell. */
+@media (min-width: 721px) and (max-width: 1099px) and (min-height: 501px) and (max-height: 1000px) {
+  .iterm-model-card .iterm-model-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .iterm-model-card .iterm-model-row > .iterm-kbd {
+    display: none;
+  }
+
+  .iterm-model-card .iterm-model-name {
+    font-size: max(12px, 0.88em);
+  }
+}
+
+/* Shortest (600px tall, and short phones): the /model card's title line repeats the "/model"
+   echoed just above it; the permission card's mode note goes too (the chip names the mode). */
+@media (max-height: 640px) {
+  .iterm-model-card .iterm-card-head {
+    display: none;
+  }
+}
+
+@media (min-width: 721px) and (min-height: 501px) and (max-height: 640px) {
+  .iterm-mode-strip .iterm-mode-desc {
+    display: none;
+  }
+}
+
+/* -------------------------------------------------- Words stay whole */
+
+/* Buttons and answers wrap between words: a word too long for the rest of a line moves down
+   whole instead of splitting ("PERM/ITIR", "onboardi/ng"). They inherited "break anywhere" from
+   the code box and the log lines, which is for paths and code, not for labels. Without it each
+   label is at least as wide as its longest word, so a row that cannot hold two buttons wraps. */
+.term .iterm-decision-btn,
+.term .iterm-grill-opt,
+.term .iterm-grill-opt > span:not(.iterm-kbd, .iterm-pill),
+.term .iterm-model-card .iterm-model-row,
+.term .iterm-td-step,
+.term .iterm-effort-btn,
+.term .iterm-lock-btn,
+.term .iterm-mode-chip,
+.term .iterm-slash-row,
+.term .choice.clickable,
+.term .banner-info p {
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.term .iterm-grill-opt > span:not(.iterm-kbd, .iterm-pill) {
+  min-width: auto;
+}
+
+/* Permissions: the tool pill and "Approval required" share a line when both fit; otherwise the
+   note goes under the pill (it was squeezed into a one-letter column beside it). */
+.term .iterm-code-box > div:first-child:has(> .iterm-pill) {
+  flex-wrap: wrap;
+}
+
+.term .iterm-code-box > div:first-child:has(> .iterm-pill) > * {
+  overflow-wrap: break-word;
+}
+
+/* Narrow phones: ALLOW / DENY (PERMITIR / DENEGAR) stay side by side once the 1/2 key labels,
+   which mean nothing to a finger, give their room to the words. */
+@media (max-width: 400px) {
+  .term[data-touch] .iterm-decision-btn > .iterm-kbd {
+    display: none;
+  }
+
+  .term[data-touch] .iterm-decision-btn {
+    padding-right: 0.5em;
+    padding-left: 0.5em;
+  }
+}
+
+/* -------------------------------------------------- /model on a phone held upright */
+
+/* The four brains in two rows of two (name over badge), so Hydrogen and Carbon are in view
+   together with the test-drive steps. On shorter phones the title line (it repeats the /model
+   echoed just above) and the speed/depth meters step aside too. */
+@media (orientation: portrait) and (max-width: 720px) {
+  .term[data-touch] .iterm-model-card .iterm-model-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .term[data-touch] .iterm-model-card .iterm-model-row {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-content: center;
+    row-gap: 4px;
+  }
+
+  .term[data-touch] .iterm-model-card .iterm-model-row > .iterm-pill {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+}
+
+/* 320-400px wide: the 1-4 key labels give the name the cell ("Orchestrator" stays whole). */
+@media (orientation: portrait) and (max-width: 400px) {
+  .term[data-touch] .iterm-model-card .iterm-model-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .term[data-touch] .iterm-model-card .iterm-model-row > .iterm-kbd {
+    display: none;
+  }
+}
+
+@media (orientation: portrait) and (max-width: 720px) and (max-height: 760px) {
+  .term[data-touch] .iterm-model-card .iterm-card-head,
+  .term[data-touch] .iterm-model-card .iterm-bench {
+    display: none;
+  }
+}
+
+/* Short landscape phones under 740px wide (667x375): four brains across left "Orchestrator" a
+   cell narrower than the word; two rows of two fit in the log with room to spare. */
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 740px) {
+  .term[data-touch] .iterm-model-card .iterm-model-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* -------------------------------------------------- Permissions: ALLOW locked until the mode is on */
+
+/* Until the step's mode (auto) is on, ALLOW / DENY look locked: dashed, dimmed, no Enter glyph.
+   A tap still answers, with the deny sound and a pulse of the note that says what to do. */
+.term .iterm-decision-btn.locked {
+  border-style: dashed;
+  border-color: #3a4766;
+  background: rgb(13 19 36 / 0.6);
+  color: #7c8aa5;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .term .iterm-mode-note.nudged {
+    animation: iterm-note-nudge 0.45s ease-out;
+  }
+}
+
+@keyframes iterm-note-nudge {
+  20%,
+  60% {
+    transform: translateX(-4px);
+  }
+
+  40%,
+  80% {
+    transform: translateX(4px);
+  }
+}
+
+/* A hint chip and the punctuation touching it wrap as one (RichHint wraps them in .hint-glue). */
+.term-hint .hint-glue {
+  white-space: nowrap;
+}
+
+/* Touch: the inline Double-tap / Enter badges and the hint row's keys are 44px tall whatever the
+   font (Android's mono runs a pixel shorter); the glow animation only moves them. */
+.term[data-touch] .inline-tab-badge,
+.term[data-touch] .term-hint .keycap {
+  box-sizing: border-box;
+  min-height: 44px;
+}

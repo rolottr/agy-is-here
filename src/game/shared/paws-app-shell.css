@@ -1,0 +1,1321 @@
+/* Unified Paws / Huellas v0.1 → v1.0 Cumulative App Shell */
+
+.paws-shell {
+  transition:
+    background 0.45s ease,
+    border-color 0.45s ease,
+    box-shadow 0.45s ease;
+}
+
+/* Smooth high-quality downscaling for all 750x850+ dog portraits inside preview cards */
+.paws-shell img[src*="/game/dog-"],
+.paws-shell .dog-portrait-img {
+  image-rendering: auto !important;
+}
+
+/* --------------------------------------------------- Browser Bar & Version Pill */
+
+.paws-browser-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 11px;
+  flex-shrink: 0;
+}
+
+.paws-browser-bar > .paws-url-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: 1;
+  min-width: 0;
+  margin-left: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  overflow: hidden;
+}
+
+.paws-url-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.paws-browser-bar > .paws-ver-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+  margin-left: 0;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------- App Chrome & Navbar */
+
+.paws-app-chrome {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  border-bottom: 1px solid #e7d8c5;
+}
+
+.paws-app-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 8px;
+  padding: 7px 13px;
+}
+
+.paws-app-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.paws-brand-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  flex: none;
+}
+
+.paws-app-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.paws-nav-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 26px;
+  padding: 3px 7px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background 0.14s ease,
+    border-color 0.14s ease,
+    color 0.14s ease,
+    transform 0.12s ease;
+}
+
+.paws-nav-tab:hover {
+  transform: translateY(-1px);
+}
+
+.paws-nav-tab:focus-visible,
+.paws-lang-chip:focus-visible,
+.paws-locale-pill button:focus-visible,
+.paws-popover-close:focus-visible {
+  outline: 2px solid #c2410c;
+  outline-offset: 2px;
+}
+
+.paws-new-tag {
+  padding: 1px 4px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-style: normal;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  line-height: 1.1;
+}
+
+.paws-lang-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 7px;
+  border: 1px solid #dfd0bc;
+  border-radius: 999px;
+  background: #fffaf3;
+  color: #7c624d;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 800;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+
+.paws-lang-chip i {
+  font-style: normal;
+  opacity: 0.35;
+}
+
+.paws-lang-chip span.on {
+  color: #c2410c;
+}
+
+.paws-locale-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 4px 2px 6px;
+  border: 1px solid #d6c5b3;
+  border-radius: 999px;
+  background: #f5eadb;
+  color: #6b5444;
+}
+
+.paws-locale-pill button {
+  padding: 2px 5px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #5c4534;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.paws-locale-pill button.active {
+  background: #c2410c;
+  color: #fff;
+}
+
+.paws-tab-popover {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 13px 7px;
+  padding: 5px 9px;
+  border-radius: 8px;
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  animation: paws-pop-in 0.16s ease-out both;
+}
+
+.paws-popover-close {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.08);
+  color: inherit;
+  cursor: pointer;
+}
+
+.paws-status-slot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 0 13px 7px;
+}
+
+.paws-shell-page {
+  flex: 1;
+  min-height: 0;
+  padding: 11px 15px 12px;
+  gap: 9px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+/* ------------------------------------------- Shared Emerald Vet Verified Badge */
+
+.paws-vet-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 7px;
+  border: 1px solid #6ee7b7;
+  border-radius: 999px;
+  background: #d1fae5;
+  color: #065f46;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.paws-vet-badge.compact {
+  padding: 1px 6px;
+  font-size: 9px;
+}
+
+/* =================================================== THEME 1: STARTER (Ch 1–2) */
+
+.paws-theme-starter {
+  background: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  color: #1e293b;
+  box-shadow: 0 32px 86px rgb(0 0 0 / 0.62), 0 0 0 1px rgb(255 255 255 / 0.14);
+}
+
+.paws-theme-starter .paws-browser-bar {
+  background: linear-gradient(180deg, #e2e8f0, #d8e1ec);
+  border-bottom: 1px solid #cbd5e1;
+}
+
+.paws-theme-starter .paws-url-pill {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #475569;
+}
+
+.paws-theme-starter .paws-ver-pill {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1d4ed8;
+}
+
+.paws-theme-starter .paws-app-chrome {
+  background: #ffffff;
+  border-bottom-color: #e2e8f0;
+}
+
+.paws-theme-starter .paws-app-brand {
+  color: #1e293b;
+}
+
+.paws-theme-starter .paws-brand-icon {
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  color: #ffffff;
+}
+
+.paws-theme-starter .paws-nav-tab {
+  color: #475569;
+  border-color: #e2e8f0;
+  background: #f8fafc;
+}
+
+.paws-theme-starter .paws-nav-tab:hover {
+  border-color: #93c5fd;
+  color: #1d4ed8;
+}
+
+.paws-theme-starter .paws-nav-tab.active {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgb(37 99 235 / 0.25);
+}
+
+.paws-theme-starter .paws-nav-tab.is-new .paws-new-tag {
+  background: #fef08a;
+  color: #854d0e;
+}
+
+.paws-theme-starter .paws-tab-popover {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1e40af;
+}
+
+/* =================================================== THEME 2: BROKEN (Ch 3 pre) */
+
+.paws-theme-broken {
+  border: 3px dashed #39ff14;
+  background: linear-gradient(135deg, #2e0249, #ff00cc 55%, #00f5d4);
+  box-shadow: 0 28px 80px rgb(255 0 204 / 0.55);
+  color: #ffff00;
+}
+
+.paws-theme-broken .paws-browser-bar {
+  background: #14002b;
+  border-bottom: 2px solid #39ff14;
+}
+
+.paws-theme-broken .paws-url-pill {
+  background: #39ff14;
+  border: 1px solid #ffff00;
+  color: #14002b;
+  font-weight: 800;
+}
+
+.paws-theme-broken .paws-ver-pill.broken {
+  background: #dc2626;
+  border: 1px solid #ffff00;
+  color: #ffffff;
+}
+
+.paws-theme-broken .paws-app-chrome {
+  background: rgb(20 0 43 / 0.72);
+  border-bottom: 2px dashed #ffff00;
+}
+
+.paws-theme-broken .paws-app-brand {
+  color: #39ff14;
+  font-family: "Comic Sans MS", "Chalkboard SE", cursive, sans-serif;
+  text-shadow: 2px 2px 0 #ff007f;
+  transform: rotate(-1.5deg);
+}
+
+.paws-theme-broken .paws-brand-icon {
+  background: #ff007f;
+  color: #ffff00;
+}
+
+.paws-broken-nav {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.paws-broken-nav span {
+  padding: 2px 8px;
+  border: 2px solid #ffff00;
+  background: #ff0055;
+  color: #ffff00;
+  font-family: "Comic Sans MS", "Chalkboard SE", cursive, sans-serif;
+  font-size: 10px;
+  font-weight: 900;
+  transform: rotate(2deg);
+}
+
+.paws-theme-broken .paws-shell-page {
+  font-family: "Comic Sans MS", "Chalkboard SE", cursive, sans-serif;
+}
+
+/* ======================================= THEME 3: BRANDED (Ch 3 healed → Ch 9) */
+
+.paws-theme-branded,
+.paws-theme-live {
+  background: #fffaf3;
+  border: 2px solid rgb(234 88 12 / 0.42);
+  color: #3b2a1d;
+  box-shadow: 0 36px 94px rgb(0 0 0 / 0.65), 0 0 40px rgb(234 88 12 / 0.18);
+}
+
+.paws-theme-live {
+  border-color: #22c55e;
+  box-shadow: 0 38px 98px rgb(0 0 0 / 0.7), 0 0 0 1px #4ade80, 0 0 64px rgb(74 222 128 / 0.28);
+}
+
+.paws-theme-branded .paws-browser-bar,
+.paws-theme-live .paws-browser-bar {
+  background: linear-gradient(180deg, #efe4d4, #e7d9c6);
+  border-bottom: 1px solid #dfd0bc;
+}
+
+.paws-theme-branded .paws-url-pill {
+  background: #fffaf3;
+  border: 1px solid rgb(180 145 115 / 0.32);
+  color: #7c624c;
+}
+
+.paws-theme-live .paws-url-pill {
+  background: #dcfce7;
+  border: 1px solid #86efac;
+  color: #14532d;
+  font-weight: 800;
+}
+
+.paws-theme-branded .paws-ver-pill {
+  background: #fff7ed;
+  border: 1px solid #fdba74;
+  color: #9a3412;
+}
+
+.paws-theme-live .paws-ver-pill.live {
+  background: linear-gradient(135deg, #15803d, #0d9488);
+  border: 1px solid #86efac;
+  color: #ffffff;
+}
+
+.paws-theme-branded .paws-app-chrome,
+.paws-theme-live .paws-app-chrome {
+  background: linear-gradient(180deg, #ffffff, #fffaf3);
+  border-bottom-color: #e7d8c5;
+}
+
+.paws-theme-branded .paws-app-brand,
+.paws-theme-live .paws-app-brand {
+  color: #c2410c;
+}
+
+.paws-theme-branded .paws-brand-icon,
+.paws-theme-live .paws-brand-icon {
+  background: linear-gradient(135deg, #fb923c, #ea580c);
+  color: #fffaf3;
+  box-shadow: 0 2px 6px rgb(234 88 12 / 0.28);
+}
+
+.paws-theme-branded .paws-nav-tab,
+.paws-theme-live .paws-nav-tab {
+  color: #6b5444;
+  border-color: #eadfce;
+  background: #fffaf3;
+}
+
+.paws-theme-branded .paws-nav-tab:hover,
+.paws-theme-live .paws-nav-tab:hover {
+  border-color: #fb923c;
+  color: #c2410c;
+  background: #fff7ed;
+}
+
+.paws-theme-branded .paws-nav-tab.active,
+.paws-theme-live .paws-nav-tab.active {
+  background: #c2410c;
+  border-color: #c2410c;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgb(194 65 12 / 0.28);
+}
+
+.paws-theme-branded .paws-nav-tab.inspected:not(.active),
+.paws-theme-live .paws-nav-tab.inspected:not(.active),
+.paws-theme-branded .paws-lang-chip.inspected,
+.paws-theme-live .paws-lang-chip.inspected {
+  border-color: #0d9488;
+  background: #f0fdfa;
+  color: #0f766e;
+}
+
+.paws-theme-branded .paws-a11y-tab,
+.paws-theme-live .paws-a11y-tab {
+  background: #dcfce7;
+  border-color: #86efac;
+  color: #14532d;
+}
+
+.paws-theme-branded .paws-new-tag,
+.paws-theme-live .paws-new-tag {
+  background: #fef08a;
+  color: #854d0e;
+}
+
+.paws-theme-branded .paws-tab-popover,
+.paws-theme-live .paws-tab-popover {
+  background: linear-gradient(90deg, #f0fdfa, #fff7ed);
+  border: 1px solid #99f6e4;
+  color: #115e59;
+}
+
+/* ========================================= THEME 4: DARK DEPLOY (Ch 10 pre-drop) */
+
+.paws-theme-deploy {
+  background: #090b12;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  color: #f8fafc;
+  box-shadow: 0 40px 100px rgb(0 0 0 / 0.72), 0 0 60px rgb(251 146 60 / 0.22);
+}
+
+.paws-theme-deploy .paws-browser-bar {
+  background: #111624;
+  border-bottom: 1px solid rgb(255 255 255 / 0.08);
+}
+
+.paws-theme-deploy .paws-url-pill {
+  background: #1b2234;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  color: #e2e8f0;
+}
+
+.paws-theme-deploy .paws-ver-pill {
+  background: rgb(56 189 248 / 0.16);
+  border: 1px solid rgb(56 189 248 / 0.35);
+  color: #7dd3fc;
+}
+
+@keyframes paws-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@media (max-width: 680px) {
+  .paws-app-header {
+    padding: 6px 10px;
+  }
+
+  .paws-nav-tab {
+    padding: 2px 8px;
+  }
+
+  .paws-browser-bar > .paws-ver-pill {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paws-tab-popover {
+    animation: none;
+  }
+}
+
+.paws-choices-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 12px;
+  border-top: 1px dashed rgb(194 65 12 / 0.2);
+  background: rgb(255 247 237 / 0.72);
+  font-size: 10px;
+}
+
+.paws-choices-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: #9a3412;
+  font-weight: 800;
+}
+
+.paws-choice-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 999px;
+  border: 1px solid #fed7aa;
+  background: #ffffff;
+  color: #7c2d12;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+}
+
+.paws-choice-chip.priority {
+  border-color: #86efac;
+  background: #dcfce7;
+  color: #14532d;
+}
+
+.paws-choice-chip.prompt {
+  font-family: var(--font-sans);
+  font-style: italic;
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ======================================================= Preview sizing in the scene
+ *
+ * The preview window must never sit under the bottom dialogue, and on phones and tablets it
+ * should use the height it has instead of a fixed 54vh. The rules below override the base
+ * .preview box (globals.css) and the per-chapter heights (.ch9-preview { height }, ...).
+ * On phones they reuse the desk layout vars from desk-layout.css so the preview covers the
+ * laptop exactly: under the HUD, above the dialogue band.
+ */
+
+/* The dialogue band: bottom padding, speaker tag and up to four lines of subtitle. */
+.game .preview.paws-shell {
+  --paws-dlg-band: calc(max(2.6vh, env(safe-area-inset-bottom)) + 52px + 5.28 * clamp(18px, 2.05vw, 30px));
+
+  max-height: calc(91vh - var(--paws-dlg-band));
+}
+
+/* Tablets and narrow windows: from under the HUD down to the dialogue band, clear of the
+   dog standing in the bottom ~20% of the scene. */
+@media (max-width: 899px), (max-aspect-ratio: 115/100) {
+  .game .preview.paws-shell {
+    top: 12vh;
+    bottom: max(var(--paws-dlg-band), 21vh);
+    height: auto;
+    max-height: none;
+  }
+}
+
+/* Phones, portrait: the laptop's box (desk-layout.css). */
+@media (orientation: portrait) and (max-width: 600px) {
+  .game .preview.paws-shell {
+    top: calc(var(--desk-hud-bottom, 58px) + 6px);
+    right: max(8px, env(safe-area-inset-right));
+    /* At least room for a five-line subtitle, and above a longer one (--desk-dlg-clear, set by
+       the chapter scenes: chapters/deskPocket.ts). */
+    bottom: max(
+      var(--desk-dialogue, 18dvh),
+      calc(148px + env(safe-area-inset-bottom)),
+      var(--dialogue-reserve, 0px),
+      var(--desk-dlg-clear, 0px)
+    );
+    left: max(8px, env(safe-area-inset-left));
+    width: auto;
+    height: auto;
+    max-height: none;
+  }
+}
+
+/* Short landscape: under the HUD strip, down to the bottom edge (or the dialogue band). */
+@media (orientation: landscape) and (max-height: 500px) {
+  .game .preview.paws-shell {
+    top: calc(var(--desk-hud-bottom, 58px) + 4px);
+    bottom: max(4px, env(safe-area-inset-bottom));
+    height: auto;
+    max-height: none;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 899.98px) {
+  /* The dialogue lives in the right column; the preview takes the laptop column. */
+  .game .preview.paws-shell {
+    right: calc(var(--desk-side, clamp(190px, 31vw, 290px)) + max(10px, env(safe-area-inset-right)));
+    left: max(6px, env(safe-area-inset-left));
+    width: auto;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 500px) and (min-width: 900px) {
+  .game .preview.paws-shell {
+    bottom: max(calc(92px + env(safe-area-inset-bottom)), var(--dialogue-reserve, 0px));
+  }
+}
+
+/* Landscape tablets and short laptop windows (iPad mini 1158x670 and with the toolbar 1158x600,
+   iPad 1180x820, 1024x768, 1280x600): the window runs from under the HUD down to the dialogue band
+   while a line is showing, and to the bottom edge when none is (the band would otherwise sit empty
+   under it). The header and nav scroll away with the content, as on phones (below). */
+@media (orientation: landscape) and (min-width: 900px) and (min-height: 501px) and (max-height: 820px) and (min-aspect-ratio: 116/100) {
+  .game .preview.paws-shell {
+    top: max(9vh, 62px);
+    bottom: calc(max(var(--paws-dlg-band), var(--dialogue-reserve, 0px)) + 6px);
+    height: auto;
+    max-height: none;
+    transition: bottom 0.25s ease;
+  }
+
+  /* Grows only once no line has shown for a moment, so the gap between two lines does not bounce it. */
+  .game:not(:has(.dialogue)) .preview.paws-shell {
+    bottom: max(14px, env(safe-area-inset-bottom));
+    transition: bottom 0.35s ease 0.45s;
+  }
+}
+
+/* ====================================================== Phones: one scrolling page
+ *
+ * On a phone the whole preview scrolls like a mobile web page: the app header and nav scroll
+ * away with the content instead of pinning 50-60% of the window, and the chapter's footer
+ * CTA (.paws-cta-bar) stays pinned to the bottom.
+ */
+@media (orientation: portrait) and (max-width: 600px), (orientation: landscape) and (max-height: 500px),
+  (orientation: landscape) and (min-width: 900px) and (min-height: 501px) and (max-height: 820px) and (min-aspect-ratio: 116/100) {
+  .game .preview.paws-shell {
+    overflow: hidden;
+  }
+
+  .game .preview.paws-shell > .paws-shell-scroll {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .game .preview.paws-shell > .paws-shell-scroll::-webkit-scrollbar {
+    display: none;
+  }
+
+  .paws-shell-scroll > .paws-browser-bar,
+  .paws-shell-scroll > .paws-app-chrome {
+    flex-shrink: 0;
+  }
+
+  .game .preview.paws-shell .paws-shell-scroll > .paws-shell-page {
+    flex: 1 0 auto;
+    min-height: auto;
+    overflow: visible;
+  }
+
+  /* Compact header: brand and nav on one row, the nav scrolls sideways. */
+  .paws-app-header {
+    flex-wrap: nowrap;
+    gap: 8px;
+    padding: 6px 10px;
+  }
+
+  .paws-app-nav {
+    flex: 1 1 auto;
+    flex-wrap: nowrap;
+    min-width: 0;
+    padding: 2px 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .paws-app-nav::-webkit-scrollbar,
+  .paws-choices-strip::-webkit-scrollbar,
+  .paws-status-slot::-webkit-scrollbar {
+    display: none;
+  }
+
+  .paws-app-nav > * {
+    flex: none;
+  }
+
+  .paws-app-brand {
+    font-size: 15px;
+  }
+
+  .paws-status-slot {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    padding: 0 10px 6px;
+    scrollbar-width: none;
+  }
+
+  .paws-status-slot > * {
+    flex: none;
+  }
+
+  .paws-choices-strip {
+    flex-wrap: nowrap;
+    padding: 5px 10px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    white-space: nowrap;
+  }
+
+  .paws-choices-strip > * {
+    flex: none;
+  }
+
+  .paws-shell .paws-shell-page {
+    padding: 10px 12px 12px;
+  }
+}
+
+/* ================================================ Sticky chapter CTA footer
+ *
+ * The button that finishes a chapter's preview beat stays pinned to the bottom of the
+ * preview's scroll area, so it is always visible without scrolling.
+ */
+.paws-shell .paws-cta-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 10;
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+  margin: auto -14px -12px;
+  padding: 8px 14px 10px;
+  border-top: 1px solid #eadfce;
+  background: rgb(255 250 243 / 0.97);
+  box-shadow: 0 -10px 18px -12px rgb(60 30 10 / 0.35);
+}
+
+.paws-theme-starter .paws-cta-bar {
+  border-top-color: #e2e8f0;
+  background: rgb(248 250 252 / 0.97);
+}
+
+.paws-theme-deploy .paws-cta-bar {
+  border-top-color: rgb(255 255 255 / 0.1);
+  background: rgb(9 11 18 / 0.96);
+}
+
+.paws-cta-bar > button:last-child {
+  margin-left: auto;
+}
+
+@media (orientation: portrait) and (max-width: 600px), (orientation: landscape) and (max-height: 500px) {
+  /* The button says what it does; the "then press Finish" hint is dropped. */
+  .paws-shell .paws-cta-bar > p {
+    display: none;
+  }
+
+  .paws-shell .paws-cta-bar {
+    margin: auto -12px -12px;
+    padding: 8px 12px max(10px, env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* ===================================================== Touch: readable text, real taps */
+@media (pointer: coarse) {
+  .paws-nav-tab {
+    min-height: 36px;
+    padding: 4px 11px;
+    font-size: 12px;
+  }
+
+  .paws-new-tag {
+    padding: 2px 5px;
+    font-size: 10px;
+  }
+
+  .paws-lang-chip {
+    min-height: 36px;
+    padding: 4px 11px;
+    font-size: 12px;
+  }
+
+  .paws-locale-pill {
+    padding: 2px 4px 2px 9px;
+  }
+
+  .paws-locale-pill button {
+    min-width: 36px;
+    min-height: 32px;
+    padding: 4px 8px;
+    font-size: 12px;
+  }
+
+  .paws-choices-strip {
+    font-size: 12px;
+  }
+
+  .paws-choice-chip {
+    padding: 2px 9px;
+    font-size: 12px;
+  }
+
+  .paws-browser-bar > .paws-url-pill {
+    font-size: 12px;
+  }
+
+  .paws-popover-close {
+    width: 32px;
+    height: 32px;
+  }
+
+  .paws-tab-popover {
+    font-size: 12px;
+  }
+
+  .paws-vet-badge {
+    font-size: 11px;
+  }
+
+  .paws-vet-badge.compact {
+    font-size: 10.5px;
+  }
+
+  .paws-cta-bar button {
+    min-height: 44px;
+  }
+}
+
+/* No text under 12px, on every screen. Same selectors as the compact sizes above, so these win. */
+.paws-browser-bar > .paws-url-pill,
+.paws-browser-bar > .paws-ver-pill,
+.paws-nav-tab,
+.paws-new-tag,
+.paws-lang-chip,
+.paws-locale-pill button,
+.paws-tab-popover,
+.paws-vet-badge,
+.paws-vet-badge.compact,
+.paws-broken-nav span,
+.paws-choices-strip,
+.paws-choice-chip {
+  font-size: 12px;
+}
+
+/* Touch: every control in the mock app is a full 44px tap target. */
+@media (pointer: coarse) {
+  .paws-nav-tab,
+  .paws-lang-chip,
+  .paws-locale-pill button {
+    min-height: 44px;
+  }
+
+  .paws-locale-pill button {
+    min-width: 44px;
+  }
+
+  /* The close cross stays small; an invisible ring around it takes the tap. */
+  .paws-popover-close {
+    position: relative;
+  }
+
+  .paws-popover-close::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border-radius: 999px;
+  }
+}
+
+/* ============================================ Typing in the mock app (keyboard up)
+ *
+ * PawsAppShell sets [data-typing] and --paws-vvh / --paws-vv-top (the part of the screen the
+ * on-screen keyboard leaves) while a text field in the preview is focused. The preview fills
+ * that part, above the scene characters; the sticky footer, the subtitle and the HUD step
+ * aside so nothing covers the field.
+ */
+@media (pointer: coarse) {
+  .game .preview.paws-shell[data-typing] {
+    position: fixed;
+    z-index: 45;
+    top: calc(var(--paws-vv-top, 0px) + 6px);
+    bottom: auto;
+    height: calc(var(--paws-vvh, 100dvh) - 12px);
+    max-height: none;
+    animation: none;
+  }
+
+  .paws-shell[data-typing] .paws-cta-bar,
+  html[data-kb] .paws-shell .paws-cta-bar {
+    display: none;
+  }
+
+  html[data-paws-typing] .game .dialogue,
+  html[data-paws-typing] .hud-bar,
+  html[data-paws-typing] .attribution-badge {
+    visibility: hidden;
+  }
+}
+
+/* Phones, portrait: the laptop ends above the subtitle too, however many lines it wraps to
+   (--desk-dlg-clear, set by the chapter scenes; 0 when there is none). */
+@media (orientation: portrait) and (max-width: 600px) {
+  /* Doubled class: wins over the desk-layout.css rule whatever the stylesheet order. */
+  .game.view-desk.view-desk .laptop {
+    bottom: max(var(--desk-dialogue, 18dvh), var(--dialogue-reserve, 0px), var(--desk-dlg-clear, 0px));
+  }
+
+  /* The subtitle's dark band stops where its text column does, so the dog beside it (in the
+     --desk-dog-clear strip) is not dimmed. */
+  .game.view-desk .dialogue {
+    -webkit-mask-image: linear-gradient(to left, transparent var(--desk-dog-clear, 0px), #000 calc(var(--desk-dog-clear, 0px) + 18px));
+    mask-image: linear-gradient(to left, transparent var(--desk-dog-clear, 0px), #000 calc(var(--desk-dog-clear, 0px) + 18px));
+  }
+}
+
+/* useHudReserve() (PawsAppShell) sets --hud-reserve where the HUD buttons sit over the browser bar
+   (short landscape): the URL and version pills end before them. */
+.paws-shell-scroll > .paws-browser-bar[style*="--hud-reserve"] {
+  padding-right: var(--hud-reserve);
+}
+
+/* While typing the HUD is hidden, so the browser bar needs no room for it. */
+.paws-shell[data-typing] .paws-shell-scroll > .paws-browser-bar[style*="--hud-reserve"] {
+  padding-right: 13px;
+}
+
+/* ===================================================== Window layout: scroller + footer
+ *
+ * PawsAppShell wraps the bar, the app chrome and the page in .paws-shell-scroll and renders the
+ * chapter's CTA bar after it, as the window's last flex row: always in view, never covering the
+ * content (no position: sticky, which iOS Safari mis-places after the window animates in). On
+ * desktop and tablets the wrapper is layout-neutral (the page scrolls on its own, as before);
+ * on phones it is the scroller (above).
+ */
+.paws-shell-scroll {
+  display: contents;
+}
+
+.paws-shell > .paws-cta-bar {
+  position: relative;
+  bottom: auto;
+  flex: none;
+  margin: 0;
+}
+
+/* ============================================ Rows that scroll sideways: edge fades
+ *
+ * useScrollHints (PawsAppShell) sets data-fade on the nav, the status pills and the choices strip
+ * when they overflow: the edge with more to show fades out, so a clipped pill reads as "swipe".
+ */
+.paws-shell [data-fade="end"] {
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 22px), transparent);
+  mask-image: linear-gradient(90deg, #000 calc(100% - 22px), transparent);
+}
+
+.paws-shell [data-fade="start"] {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 22px);
+  mask-image: linear-gradient(90deg, transparent, #000 22px);
+}
+
+.paws-shell [data-fade="both"] {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 22px, #000 calc(100% - 22px), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 22px, #000 calc(100% - 22px), transparent);
+}
+
+/* ================================================ "More below" hint above the footer
+ *
+ * data-more (useScrollHints) is set while the window's content continues below the fold: the
+ * bottom of the scroller fades out and a small chevron bobs there. It sits in a 0px-tall row
+ * between the scroller and the footer, so it never takes room or a tap.
+ */
+.paws-more-hint {
+  --paws-more-bg: rgb(255 250 243 / 0.96);
+  --paws-more-ink: #c2410c;
+
+  position: relative;
+  z-index: 11;
+  flex: none;
+  height: 0;
+  pointer-events: none;
+}
+
+.paws-theme-starter .paws-more-hint {
+  --paws-more-bg: rgb(248 250 252 / 0.96);
+  --paws-more-ink: #2563eb;
+}
+
+.paws-theme-broken .paws-more-hint {
+  --paws-more-bg: rgb(20 0 43 / 0.7);
+  --paws-more-ink: #ffff00;
+}
+
+.paws-theme-deploy .paws-more-hint {
+  --paws-more-bg: rgb(9 11 18 / 0.94);
+  --paws-more-ink: #7dd3fc;
+}
+
+.paws-more-hint::before,
+.paws-more-hint::after {
+  content: "";
+  position: absolute;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.paws-more-hint::before {
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 30px;
+  background: linear-gradient(to bottom, transparent, var(--paws-more-bg));
+}
+
+.paws-more-hint::after {
+  bottom: 9px;
+  left: calc(50% - 6px);
+  width: 9px;
+  height: 9px;
+  border-right: 2.5px solid var(--paws-more-ink);
+  border-bottom: 2.5px solid var(--paws-more-ink);
+  transform: rotate(45deg);
+}
+
+.paws-shell[data-more] .paws-more-hint::before,
+.paws-shell[data-more] .paws-more-hint::after {
+  opacity: 1;
+}
+
+.paws-shell[data-more] .paws-more-hint::after {
+  animation: paws-more-bob 1.4s ease-in-out infinite;
+}
+
+.paws-shell[data-typing] .paws-more-hint {
+  display: none;
+}
+
+@keyframes paws-more-bob {
+  50% {
+    translate: 0 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paws-shell[data-more] .paws-more-hint::after {
+    animation: none;
+  }
+}
+
+/* ======================================================== URL pill always shows the URL
+ *
+ * The window is a size container: when it is narrow (a phone, the short-landscape column, an
+ * iPhone Pro Max landscape window with Ch 8's viewport switch) the version pill steps aside so
+ * the URL pill keeps its text instead of collapsing to "lo…".
+ */
+.game .preview.paws-shell {
+  container: paws-window / inline-size;
+}
+
+.paws-browser-bar > .paws-url-pill {
+  flex: 1 1 auto;
+  min-width: min(150px, 42%);
+}
+
+/* When the bar is short of room the version pill gives way (ellipsis) long before the URL does. */
+.paws-browser-bar > .paws-ver-pill {
+  flex: 0 1000 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.paws-browser-bar > .paws-ver-pill > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* A chapter's control on the right of the bar keeps its size. */
+.paws-browser-bar > :not(i, .paws-url-pill, .paws-ver-pill) {
+  flex-shrink: 0;
+}
+
+@container paws-window (max-width: 600px) {
+  .paws-browser-bar > .paws-ver-pill {
+    display: none;
+  }
+}
+
+/* Where the version pill shows (a window over 600px wide) it gives up its room to the whole URL:
+   with Ch 8's viewport switch on the right of an iPad window it used to cut "localhost:3000/pa…". */
+@container paws-window (min-width: 601px) {
+  .paws-browser-bar > .paws-url-pill {
+    min-width: max-content;
+  }
+}
+
+/* On the smallest phones a control on the right of the bar (Ch 8's viewport switch) leaves the
+   URL too little room: the three window dots step aside. */
+@container paws-window (max-width: 360px) {
+  .paws-browser-bar:has(> .paws-ver-pill + *) > i {
+    display: none;
+  }
+
+  .paws-browser-bar:has(> .paws-ver-pill + *) > .paws-url-pill {
+    margin-left: 0;
+  }
+}
+
+/* Phones: the window always opens below the HUD, so the browser bar needs no room for it. The
+   reserve useHudReserve measures there is spurious: taken while the window animates in, or while
+   the bar has scrolled up out of view (under the HUD) with the rest of the window. */
+@media (orientation: portrait) and (max-width: 600px), (orientation: landscape) and (max-height: 500px),
+  (orientation: landscape) and (min-width: 900px) and (min-height: 501px) and (max-height: 820px) and (min-aspect-ratio: 116/100) {
+  .paws-shell-scroll > .paws-browser-bar[style*="--hud-reserve"] {
+    padding-right: 11px;
+  }
+}
+
+/* ======================================== Short screens: the built feature gets the room
+ *
+ * Phones in landscape, small portrait phones (iPhone SE) and short desktop windows (1280x600):
+ * the "Shaped by your choices" strip goes (the chapters already show the choices in the scene),
+ * the footer's "then press Finish" hint goes, and the status pills and the footer slim down, so
+ * the content the chapter just built fits above the fold.
+ */
+@media (max-height: 700px) {
+  .paws-shell .paws-cta-bar > p {
+    display: none;
+  }
+}
+
+@media (max-height: 700px) {
+  .paws-shell .paws-choices-strip {
+    display: none;
+  }
+
+  .paws-shell .paws-status-slot {
+    padding-bottom: 4px;
+  }
+
+  .paws-shell .paws-app-header {
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
+
+  /* Chip rows a chapter marks [data-paws-row] (filters) stay one line and scroll sideways. */
+  .paws-shell [data-paws-row] {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  .paws-shell [data-paws-row]::-webkit-scrollbar {
+    display: none;
+  }
+
+  .paws-shell [data-paws-row] > * {
+    flex: none;
+  }
+
+  .game .preview.paws-shell > .paws-cta-bar {
+    padding-top: 6px;
+    padding-bottom: max(6px, env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* Wide short landscape (iPhone Pro Max, Android 915x412): the 92px dialogue band under the window
+   is only reserved while a line is showing. */
+@media (orientation: landscape) and (max-height: 500px) and (min-width: 900px) {
+  .game:not(:has(.dialogue)) .preview.paws-shell {
+    bottom: max(6px, env(safe-area-inset-bottom));
+  }
+}
+
+/* Phones, portrait: with no subtitle showing, the window covers the laptop exactly (its 148px floor
+   only guards a subtitle that is about to appear), and while it is open the laptop under it is
+   hidden, so no terminal line peeks out below the window. */
+@media (orientation: portrait) and (max-width: 600px) {
+  .game.view-desk:not(:has(.dialogue)) .preview.paws-shell {
+    bottom: max(var(--desk-dialogue, 18dvh), var(--dialogue-reserve, 0px), var(--desk-dlg-clear, 0px));
+  }
+
+  .game.view-desk:has(.preview.paws-shell) .laptop {
+    visibility: hidden;
+    /* Hidden once the window has animated in over it (globals.css .preview, 0.7s). */
+    transition: visibility 0s linear 0.6s;
+  }
+}
+
+/* ================================================== Big screens: a bigger window
+ *
+ * On 1440p and ultrawide screens a 640px window is a small card in a lot of empty scene. The
+ * window grows (about 28vw) and its content is zoomed by the same factor, so text, pills and
+ * pictures keep their proportions.
+ */
+@media (min-width: 2200px) and (min-height: 1150px) {
+  .game .preview.paws-shell {
+    --paws-zoom: 1.15;
+  }
+}
+
+@media (min-width: 2500px) and (min-height: 1300px) {
+  .game .preview.paws-shell {
+    --paws-zoom: 1.25;
+  }
+}
+
+@media (min-width: 3000px) and (min-height: 1350px) {
+  .game .preview.paws-shell {
+    --paws-zoom: 1.5;
+  }
+}
+
+@media (min-width: 2200px) and (min-height: 1150px) {
+  .game .preview.paws-shell {
+    width: min(46vw, calc(640px * var(--paws-zoom)));
+    height: min(74vh, calc(668px * var(--paws-zoom)));
+  }
+
+  .game .preview.paws-shell > * {
+    zoom: var(--paws-zoom);
+  }
+}

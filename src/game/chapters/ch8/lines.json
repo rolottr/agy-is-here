@@ -1,0 +1,42 @@
+{
+  "en": {
+    "hero": {
+      "ch8_dawn": "Dawn in Ruzafa already. One last local polish pass before launch day begins.",
+      "ch8_slash_hint": "Let's pull up the slash menu and pick the goal loop so Agy audits mobile and accessibility.",
+      "ch8_prompt_ask": "Awesome. Let's add a mobile viewport toggle and nightly health badge right inside our local preview.",
+      "ch8_oops": "Whoa, my morning brain slipped! Let me type the accessibility and mobile polish request, then press Enter.",
+      "ch8_oops@touch": "Whoa, my morning brain slipped! Let me type the accessibility and mobile polish request, then tap Enter.",
+      "ch8_proud": "Six out of six green, and our nightly cron is armed to watch the shelter links once we launch. Mia approves!",
+      "ch8_oops_fill": "Hmm, that's not about Paws. Press Tab for my idea, or try again.",
+      "ch8_oops_fill@touch": "Hmm, that's not about Paws. Double-tap for my idea, or try again."
+    },
+    "aggy": {
+      "ch8_goal_intro": "Good morning! Instead of fixing tests by hand, launch a goal loop and let me iterate until every check passes.",
+      "ch8_loop_start": "Press Enter to run the autonomous goal loop. Watch how I catch failures, patch the code, and verify again.",
+      "ch8_loop_start@touch": "Tap Launch to run the autonomous goal loop. Watch how I catch failures, patch the code, and verify again.",
+      "ch8_goal_green": "Six out of six passing! Mobile tap targets and contrast are crisp, and our pre-launch nightly monitor is armed.",
+      "ch8_preview_live": "Done! Try flipping between mobile and desktop views to test every tap target and focus ring.",
+      "ch8_next": "Next up, Elena needs us at the shelter war room. Time to unleash a full multi-agent swarm!"
+    }
+  },
+  "es": {
+    "hero": {
+      "ch8_dawn": "Ya amanece en Ruzafa. Un último repaso local de calidad antes de que empiece el día del estreno.",
+      "ch8_slash_hint": "Abramos el menú de comandos y elijamos el bucle goal para que Agy audite móvil y accesibilidad.",
+      "ch8_prompt_ask": "Genial. Añadamos un selector de vista móvil y la insignia del monitor nocturno a nuestra vista previa local.",
+      "ch8_oops": "¡Uy, qué sueño tengo! Déjame escribir bien la mejora móvil y de accesibilidad, y tú solo pulsa Enter.",
+      "ch8_oops@touch": "¡Uy, qué sueño tengo! Déjame escribir bien la mejora móvil y de accesibilidad, y tú solo toca Enter.",
+      "ch8_proud": "Seis de seis en verde y el cron nocturno queda listo para vigilar los enlaces cuando lancemos. ¡Mia lo aprueba!",
+      "ch8_oops_fill": "Mmm, eso no va de Huellas. Pulsa Tab para mi idea, o prueba otra vez.",
+      "ch8_oops_fill@touch": "Mmm, eso no va de Huellas. Haz doble toque para mi idea, o prueba otra vez."
+    },
+    "aggy": {
+      "ch8_goal_intro": "¡Buenos días! En vez de arreglar pruebas a mano, lanza un bucle goal y déjame iterar hasta que todo esté en verde.",
+      "ch8_loop_start": "Pulsa Enter para ejecutar el bucle autónomo de objetivo. Mira cómo detecto fallos, parcheo el código y vuelvo a verificar.",
+      "ch8_loop_start@touch": "Toca Lanzar para ejecutar el bucle autónomo de objetivo. Mira cómo detecto fallos, parcheo el código y vuelvo a verificar.",
+      "ch8_goal_green": "¡Seis de seis en verde! Los botones móviles y el contraste están impecables, y el monitor nocturno pre-estreno ya está listo.",
+      "ch8_preview_live": "¡Listo! Prueba a alternar entre vista móvil y escritorio para comprobar cada botón y su anillo de foco.",
+      "ch8_next": "Lo siguiente: Elena nos espera en la sala de mando del refugio. ¡Es hora de lanzar un enjambre multi-agente!"
+    }
+  }
+}

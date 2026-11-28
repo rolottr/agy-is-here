@@ -1,0 +1,358 @@
+/* Chapter 5 — Vet Records via MCP (unified Paws Brand Shell + emerald Vet Verified seals) */
+
+.ch5-preview-page {
+  gap: 9px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.ch5-mcp-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #d1fae5;
+  border: 1px solid #6ee7b7;
+  color: #065f46;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.ch5-tagline-inline {
+  color: #7c624d;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.ch5-dog-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.ch5-dog-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 7px 9px;
+  border: 1.5px solid #e7d8c5;
+  border-radius: 11px;
+  background: #fff;
+  color: #3b2a1d;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.16s, background 0.16s, transform 0.14s, box-shadow 0.16s;
+}
+
+.ch5-dog-tab:hover,
+.ch5-dog-tab:focus-visible {
+  border-color: #14b8a6;
+  outline: none;
+  transform: translateY(-1px);
+}
+
+.ch5-dog-tab.active {
+  border-color: #0d9488;
+  background: linear-gradient(180deg, #f0fdfa, #ffffff);
+  box-shadow: 0 4px 14px rgb(13 148 136 / 0.18);
+}
+
+.ch5-dog-tab-inner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ch5-dog-tab-thumb {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 2px;
+  border: 1.5px solid rgb(180 145 115 / 0.55);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.ch5-dog-tab-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  image-rendering: pixelated;
+}
+
+.ch5-dog-tab-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  flex: 1;
+}
+
+.ch5-dog-tab-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  font-size: 12.5px;
+  font-weight: 800;
+}
+
+.ch5-dog-tab-breed {
+  color: #7c624e;
+  font-size: 12px;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ch5-passport-card {
+  display: grid;
+  grid-template-columns: 118px 1fr;
+  gap: 13px;
+  padding: 13px;
+  border: 1.5px solid #99f6e4;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #ffffff 55%, #f0fdfa);
+  box-shadow: 0 8px 24px rgb(15 118 110 / 0.12);
+}
+
+.ch5-avatar {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 128px;
+  padding: 8px 8px 26px;
+  border: 2px solid rgb(180 145 115 / 0.55);
+  border-radius: 12px;
+  background: linear-gradient(160deg, #e0f2fe, #ccfbf1 65%, #99f6e4);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.72), 0 4px 12px rgb(15 118 110 / 0.12);
+  overflow: hidden;
+}
+
+.ch5-avatar-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: 94px;
+  object-fit: contain;
+  object-position: center bottom;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 3px 5px rgb(15 23 42 / 0.16));
+}
+
+.ch5-avatar-age {
+  position: absolute;
+  bottom: 5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgb(15 23 42 / 0.78);
+  color: #f0fdfa;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.ch5-passport-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.ch5-passport-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.ch5-passport-head h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  color: #134e4a;
+}
+
+.ch5-verified-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #0d9488;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.ch5-meta-loc {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  color: #6b5344;
+  font-size: 12px;
+}
+
+.ch5-badge-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.ch5-badge-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 8px;
+  border: 1px solid #d1fae5;
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+.ch5-badge-cell span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #0f766e;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.ch5-badge-cell strong {
+  color: #0f172a;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ch5-seal-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 11px;
+  border: 1px dashed #14b8a6;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #f0fdfa, #ecfeff);
+  color: #115e59;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.ch5-seal-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.ch5-registry-foot {
+  margin: 0;
+  color: #7c624e;
+  font-size: 12px;
+  text-align: center;
+}
+
+@media (max-width: 720px) {
+  .ch5-passport-card {
+    grid-template-columns: 84px 1fr;
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .ch5-passport-head {
+    flex-wrap: wrap;
+  }
+
+  .ch5-verified-pill {
+    white-space: normal;
+  }
+
+  .ch5-badge-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Phones: three dog tabs side by side get a stacked layout so the breed is readable. */
+@media (max-width: 600px) {
+  .ch5-dog-tabs {
+    gap: 6px;
+  }
+
+  .ch5-dog-tab {
+    padding: 7px 5px;
+  }
+
+  .ch5-dog-tab-inner {
+    flex-direction: column;
+    gap: 4px;
+    text-align: center;
+  }
+
+  .ch5-dog-tab-thumb {
+    width: 40px;
+    height: 40px;
+  }
+
+  .ch5-dog-tab-top {
+    justify-content: center;
+    gap: 4px;
+  }
+
+  .ch5-dog-tab-breed {
+    font-size: 12px;
+    white-space: normal;
+  }
+}
+
+@media (orientation: portrait) and (max-width: 600px), (orientation: landscape) and (max-height: 500px), (max-height: 700px) {
+  .ch5-tagline-inline {
+    display: none;
+  }
+}
+
+@media (pointer: coarse) {
+  .ch5-dog-tab-breed {
+    font-size: 12px;
+  }
+}
+
+/* Touch: no text under 12px. Same selectors as the compact desktop sizes above, so these win. */
+@media (pointer: coarse) {
+  .ch5-mcp-pill,
+  .ch5-tagline-inline,
+  .ch5-dog-tab-breed,
+  .ch5-avatar-age,
+  .ch5-verified-pill,
+  .ch5-badge-cell span,
+  .ch5-badge-cell strong,
+  .ch5-seal-bar,
+  .ch5-registry-foot {
+    font-size: 12px;
+  }
+}
+
+/* Full breed name in the dog tabs: it wraps instead of being cut. */
+.ch5-dog-tab-breed {
+  overflow: visible;
+  text-overflow: clip;
+  white-space: normal;
+}

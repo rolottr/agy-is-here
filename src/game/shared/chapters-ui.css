@@ -1,0 +1,1223 @@
+/* ============================================================================
+   Wave 0 Multi-Chapter UI: HUD Chapters Button, Chapter Map Modal,
+   Chapter Complete Multi-Action Layout, and Wave 0 Placeholder Stage
+   ============================================================================ */
+
+/* ---------------------------------------------------------- HUD Chapters pill */
+
+.hud-button.chapters {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: auto;
+  padding: 0 12px;
+  font-family: var(--font-pixel);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hud-button.chapters.open {
+  border-color: rgb(56 189 248 / 0.75);
+  background: rgb(14 26 48 / 0.9);
+  color: #e0f2fe;
+}
+
+.hud-button.chapters .hud-chapters-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgb(250 204 21 / 0.16);
+  color: #fde047;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+@media (max-width: 520px) {
+  .hud-button.chapters .hud-chapters-label {
+    display: none;
+  }
+
+  .hud-button.chapters {
+    padding: 0 10px;
+  }
+}
+
+/* ------------------------------------------------- Chapter Complete (multi CTA) */
+
+.complete-card.complete-card-multi {
+  width: min(620px, 100%);
+}
+
+.complete-card .actions-multi {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.complete-card button.complete-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 14px 18px 13px;
+  font-size: 13.5px;
+}
+
+/* The primary button's short label ("Next", "Siguiente") stands in on narrow phones only. */
+.complete-card .complete-primary-btn .label-short {
+  display: none;
+}
+
+@media (max-width: 430px) {
+  html[lang="es"] .complete-card .complete-primary-btn .label-full {
+    display: none;
+  }
+
+  html[lang="es"] .complete-card .complete-primary-btn .label-short {
+    display: inline;
+  }
+}
+
+@media (max-width: 359.98px) {
+  .complete-card .complete-primary-btn .label-full {
+    display: none;
+  }
+
+  .complete-card .complete-primary-btn .label-short {
+    display: inline;
+  }
+}
+
+.complete-card .actions-secondary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 8px;
+}
+
+.complete-card .actions-secondary button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 10px 9px;
+  font-size: 12px;
+  letter-spacing: 0.07em;
+}
+
+.complete-card button:focus-visible {
+  outline: 2px solid #fde047;
+  outline-offset: 2px;
+}
+
+/* Touch: the card focuses its primary button programmatically on open; don't paint a keyboard ring for that. */
+@media (hover: none) and (pointer: coarse) {
+  .complete-card button:focus-visible {
+    outline: none;
+  }
+}
+
+/* The finale focuses the card itself (not a button), so a stray Enter can't leave it. */
+.complete-card.complete-card-multi:focus {
+  outline: none;
+}
+
+/* Desktops and tablets: when a card is taller than the screen (the finale's share area, long ES
+   copy), its actions stay pinned to the bottom edge while the rest scrolls under them. */
+@media (min-width: 720px) and (min-height: 541px) {
+  .complete-card .actions-multi {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    margin: 0 -14px;
+    padding: 10px 14px 12px;
+    background: linear-gradient(180deg, rgb(8 11 23 / 0), #080b17 12px);
+  }
+
+  .complete-card .actions-multi + .modal-shortcuts {
+    margin-top: 4px;
+  }
+
+  /* The primary button is a flex item of the row, as before the phone wrapper existed. */
+  .complete-card .complete-primary-row {
+    display: contents;
+  }
+
+  .complete-card[data-more] .actions-multi::before {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 100%;
+    left: 0;
+    height: 72px;
+    background: linear-gradient(180deg, rgb(8 11 23 / 0), rgb(8 11 23 / 0.75) 55%, #080b17);
+    pointer-events: none;
+  }
+}
+
+/* Phones (portrait and landscape): every action on one row pinned to the bottom edge, Next
+   chapter (the finale's Graduation) first and Map, Replay and Title as icon buttons after it, so
+   nothing waits below the fold. While more of the card waits below, the row turns solid and a
+   fade over the content scrolling under it says so. The row reaches past the overlay's bottom
+   padding to the screen edge, so no text shows under it. */
+@media (max-width: 719.98px), (max-height: 540.98px) {
+  .complete-card .actions-multi {
+    position: sticky;
+    bottom: calc(-1 * max(20px, env(safe-area-inset-bottom)));
+    z-index: 1;
+    flex-direction: row;
+    align-items: stretch;
+    margin: 0 -12px;
+    padding: 4px 12px max(14px, env(safe-area-inset-bottom));
+  }
+
+  .complete-card .complete-primary-row {
+    display: contents;
+  }
+
+  /* Solid only while it is pinned over content; at the end it sits on the card as it is. */
+  .complete-card[data-more] .actions-multi {
+    background: #080b17;
+  }
+
+  .complete-card[data-more] .actions-multi::before {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 100%;
+    left: 0;
+    height: 36px;
+    background: linear-gradient(180deg, rgb(8 11 23 / 0), #080b17);
+    pointer-events: none;
+  }
+
+  .complete-card button.complete-primary-btn {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+  }
+
+  .complete-card .actions-multi,
+  .complete-card .actions-secondary {
+    gap: 6px;
+  }
+
+  .complete-card .actions-secondary {
+    display: flex;
+    flex: none;
+  }
+
+  /* Icons only (each button keeps its name as aria-label and title). */
+  .complete-card .actions-secondary button {
+    flex: none;
+    width: 42px;
+    min-height: 44px;
+    padding: 0;
+  }
+
+  /* "Graduation & Chapter Map" never fits beside the icons: "Graduation". */
+  .complete-card .complete-primary-btn[data-cta="graduation"] .label-full {
+    display: none;
+  }
+
+  .complete-card .complete-primary-btn[data-cta="graduation"] .label-short {
+    display: inline;
+  }
+
+  .complete-card .actions-secondary button svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .complete-card .actions-secondary .action-label {
+    display: none;
+  }
+
+  .complete-card .next-up {
+    margin-bottom: 10px;
+  }
+}
+
+/* Phones in landscape: the headline and summary on the left above the action row, the moves
+   learnt on the right above the credit, so the card fits the short screen without scrolling.
+   (What comes next is the Next chapter button's job here.) */
+@media (max-height: 540.98px) and (min-width: 600px) {
+  .complete-card.complete-card-multi {
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    grid-template-rows: auto auto auto 1fr auto;
+    align-items: start;
+    column-gap: 22px;
+    width: min(940px, 100%);
+    padding: 14px 20px 0;
+  }
+
+  .complete-card.complete-card-multi > * {
+    grid-column: 1;
+  }
+
+  .complete-card.complete-card-multi > .kicker {
+    grid-row: 1;
+  }
+
+  .complete-card.complete-card-multi > h2 {
+    grid-row: 2;
+    margin: 6px 0 4px;
+    font-size: 17px;
+    line-height: 1.22;
+  }
+
+  .complete-card.complete-card-multi > .sub {
+    grid-row: 3;
+    margin-bottom: 8px;
+    font-size: 13.5px;
+    line-height: 1.4;
+  }
+
+  .complete-card.complete-card-multi > .next-up {
+    display: none;
+  }
+
+  /* Chip left, explanation right; the chips share one column so the explanations line up. */
+  .complete-card.complete-card-multi > ul {
+    grid-row: 1 / 5;
+    grid-column: 2;
+    grid-template-columns: fit-content(42%) minmax(0, 1fr);
+    align-self: center;
+    gap: 8px 10px;
+    margin: 0;
+  }
+
+  .complete-card.complete-card-multi li {
+    grid-column: 1 / -1;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-columns: subgrid;
+    gap: 10px;
+    font-size: 13px;
+    line-height: 1.3;
+  }
+
+  .complete-card.complete-card-multi kbd.learn-kbd {
+    justify-self: start;
+    gap: 5px;
+    padding: 4px 8px;
+    font-size: 12px;
+  }
+
+  .complete-card.complete-card-multi > .actions-multi {
+    grid-row: 5;
+    grid-column: 1;
+  }
+
+  .complete-card.complete-card-multi > .attribution-badge.in-modal {
+    grid-row: 5;
+    grid-column: 2;
+    align-self: center;
+    justify-self: center;
+    margin: 0 0 max(14px, env(safe-area-inset-bottom) - 6px);
+  }
+}
+
+/* Short portrait phones (an iPhone SE): a little less air under the action row. */
+@media (max-width: 560px) and (max-height: 680px) {
+  .complete {
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+  }
+
+  .complete-card .actions-multi {
+    bottom: calc(-1 * max(12px, env(safe-area-inset-bottom)));
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
+  }
+}
+
+/* Safari's landscape toolbars leave about 340px: a little less air around the card. */
+@media (max-height: 360px) and (min-width: 600px) {
+  .complete {
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+  }
+
+  .complete-card .actions-multi {
+    bottom: calc(-1 * max(12px, env(safe-area-inset-bottom)));
+  }
+
+  .complete-card.complete-card-multi {
+    padding-top: 8px;
+  }
+
+  .complete-card.complete-card-multi > h2 {
+    margin: 4px 0 2px;
+  }
+
+  .complete-card.complete-card-multi > .sub {
+    margin-bottom: 6px;
+  }
+}
+
+/* Short laptop screens (1280x600 up to 1366x768 and 1440x800): a compact card, so the headline, the moves and
+   every action fit without scrolling. Phones in landscape keep their own layout (globals.css). */
+@media (min-height: 541px) and (max-height: 800px) {
+  .complete-card.complete-card-multi {
+    padding: 18px 26px 14px;
+  }
+
+  .complete-card.complete-card-multi .kicker {
+    font-size: 12px;
+  }
+
+  .complete-card.complete-card-multi h2 {
+    gap: 10px;
+    margin: 6px 0 4px;
+    font-size: clamp(18px, 2vw, 24px);
+    line-height: 1.25;
+  }
+
+  .complete-card.complete-card-multi .paws-logo-badge {
+    width: 34px;
+    height: 34px;
+  }
+
+  .complete-card.complete-card-multi .sub {
+    margin-bottom: 10px;
+    font-size: 14.5px;
+    line-height: 1.4;
+  }
+
+  .complete-card.complete-card-multi ul {
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .complete-card.complete-card-multi li {
+    font-size: 14px;
+    line-height: 1.32;
+  }
+
+  .complete-card.complete-card-multi kbd.learn-kbd {
+    padding: 4px 8px;
+  }
+
+  .complete-card.complete-card-multi .next-up {
+    margin-bottom: 8px;
+    font-size: 13.5px;
+  }
+
+  .complete-card.complete-card-multi .modal-shortcuts {
+    margin-top: 4px;
+  }
+
+  .complete-card.complete-card-multi .attribution-badge.in-modal {
+    margin-top: 8px;
+  }
+
+  /* The finale's share banner is a thumbnail here (as on landscape phones), so less of it runs
+     under the pinned action row and its share buttons follow close below. */
+  .complete-card.complete-card-multi .ch10-og-preview {
+    max-width: min(100%, 340px);
+    margin-inline: auto;
+  }
+}
+
+/* ...and the actions on one row: Next chapter first, then Map, Replay and Title. */
+@media (min-width: 720px) and (min-height: 541px) and (max-height: 800px) {
+  .complete-card.complete-card-multi {
+    width: min(880px, 100%);
+  }
+
+  .complete-card.complete-card-multi .actions-multi {
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .complete-card.complete-card-multi button.complete-primary-btn {
+    flex: 1.15 1 0;
+    width: auto;
+    min-width: 0;
+  }
+
+  .complete-card.complete-card-multi .actions-secondary {
+    display: flex;
+    flex: 3.3 1 0;
+    min-width: 0;
+  }
+
+  .complete-card.complete-card-multi .actions-secondary button {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-inline: 6px;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+
+  .complete-card.complete-card-multi .actions-secondary .key-hint {
+    display: none;
+  }
+}
+
+/* ----------------------------------------------------------- Chapter Map Modal */
+
+.chapter-map-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 68;
+  display: grid;
+  place-items: center;
+  padding: max(62px, calc(env(safe-area-inset-top) + 52px)) 16px max(18px, env(safe-area-inset-bottom));
+  overflow-y: auto;
+  background: rgb(2 4 14 / 0.8);
+  backdrop-filter: blur(8px);
+  animation: fade-in 0.22s ease-out both;
+}
+
+.chapter-map-dialog {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(980px, 100%);
+  max-height: min(86vh, 820px);
+  padding: 22px 24px 18px;
+  border: 2px solid color-mix(in srgb, var(--tone, #38bdf8) 72%, #ffffff 10%);
+  border-radius: 16px;
+  background: linear-gradient(180deg, #10162c 0%, #070b17 100%);
+  box-shadow: 0 24px 70px rgb(0 0 0 / 0.72), 0 0 60px color-mix(in srgb, var(--tone, #38bdf8) 26%, transparent);
+  animation: card-pop 0.28s cubic-bezier(0.2, 1.3, 0.4, 1) both;
+}
+
+.chapter-map-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgb(148 163 184 / 0.16);
+}
+
+.chapter-map-kicker {
+  display: block;
+  color: #facc15;
+  font-family: var(--font-pixel);
+  font-size: 12px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.chapter-map-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.chapter-map-title-row h2 {
+  margin: 0;
+  color: #fff;
+  font-family: var(--font-arcade);
+  font-size: clamp(18px, 2.3vw, 26px);
+  line-height: 1.2;
+}
+
+.paws-logo-badge.small {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #fb923c, #ea580c);
+  box-shadow: 0 4px 14px rgb(234 88 12 / 0.42), inset 0 1px 0 rgb(255 255 255 / 0.35);
+  color: #fffaf3;
+}
+
+.chapter-map-count {
+  padding: 4px 10px;
+  border: 1px solid rgb(56 189 248 / 0.35);
+  border-radius: 999px;
+  background: rgb(56 189 248 / 0.12);
+  color: #bae6fd;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.chapter-map-sub {
+  margin: 6px 0 0;
+  color: #9fb0cc;
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+
+/* The kicker and the title keep clear of the close button in the dialog's top-right corner. */
+.chapter-map-kicker,
+.chapter-map-title-row {
+  padding-right: 52px;
+}
+
+/* Unlock All's short label stands in on narrow phones, so it stays beside the count. */
+.chapter-map-toggle .label-short {
+  display: none;
+}
+
+@media (max-width: 430px) {
+  .chapter-map-overlay {
+    padding-right: max(12px, env(safe-area-inset-right));
+    padding-left: max(12px, env(safe-area-inset-left));
+  }
+
+  .chapter-map-toggle .label-full {
+    display: none;
+  }
+
+  .chapter-map-toggle .label-short {
+    display: inline;
+  }
+
+  .chapter-map-progress-row {
+    gap: 8px;
+  }
+
+  .chapter-map-progress-row .chapter-map-toggle {
+    gap: 5px;
+    padding-inline: 10px;
+  }
+}
+
+/* Phones in landscape: one header line (title, count, Unlock All), so the chapters get the
+   screen; the kicker and the subtitle only repeat what the map shows. */
+@media (max-height: 540px) and (min-width: 601px) {
+  .chapter-map-dialog {
+    padding: 12px 18px 12px;
+  }
+
+  .chapter-map-kicker,
+  .chapter-map-sub {
+    display: none;
+  }
+
+  .chapter-map-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 16px;
+    min-height: 44px;
+    padding-right: 52px;
+  }
+
+  .chapter-map-title-row {
+    margin-top: 0;
+    padding-right: 0;
+  }
+
+  .chapter-map-progress-row {
+    margin-top: 0;
+  }
+
+  .chapter-map-close {
+    top: 12px;
+    right: 12px;
+  }
+
+  .chapter-map-header {
+    padding-bottom: 10px;
+  }
+
+  .chapter-map-grid {
+    margin-top: 10px;
+  }
+}
+
+/* "4 / 10 completed" with Unlock All right beside it. */
+.chapter-map-progress-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin-top: 10px;
+}
+
+.chapter-map-progress-row > * {
+  white-space: nowrap;
+}
+
+.chapter-map-progress-row + .chapter-map-sub {
+  margin-top: 8px;
+}
+
+.chapter-map-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  border: 1px solid rgb(148 163 184 / 0.32);
+  border-radius: 999px;
+  background: rgb(15 23 42 / 0.85);
+  color: #cbd5e1;
+  font-family: var(--font-pixel);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.16s, background 0.16s, color 0.16s;
+}
+
+.chapter-map-toggle kbd {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgb(255 255 255 / 0.1);
+  color: #fde047;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.chapter-map-toggle.active {
+  border-color: #facc15;
+  background: rgb(250 204 21 / 0.16);
+  color: #fef08a;
+}
+
+.chapter-map-toggle:hover,
+.chapter-map-toggle:focus-visible {
+  border-color: #fde047;
+  color: #fff;
+  outline: 2px solid #fde047;
+  outline-offset: 2px;
+}
+
+.chapter-map-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgb(148 163 184 / 0.3);
+  border-radius: 999px;
+  background: rgb(15 23 42 / 0.85);
+  color: #cbd5e1;
+  cursor: pointer;
+  transition: border-color 0.16s, color 0.16s, background 0.16s;
+}
+
+.chapter-map-close:hover,
+.chapter-map-close:focus-visible {
+  border-color: #f8fafc;
+  background: rgb(30 41 59 / 0.95);
+  color: #fff;
+  outline: 2px solid #fde047;
+  outline-offset: 2px;
+}
+
+.chapter-map-notice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 9px 12px;
+  border: 1px solid rgb(250 204 21 / 0.45);
+  border-radius: 9px;
+  background: rgb(250 204 21 / 0.12);
+  color: #fef08a;
+  font-size: 12.5px;
+  animation: dialogue-in 0.16s ease-out both;
+}
+
+.chapter-map-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px;
+  margin-top: 14px;
+  padding: 2px 4px 4px 2px;
+  overflow-y: auto;
+}
+
+.chapter-map-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 13px 15px;
+  border: 1px solid rgb(148 163 184 / 0.22);
+  border-left: 4px solid var(--ch-accent, #38bdf8);
+  border-radius: 11px;
+  background: linear-gradient(180deg, rgb(20 27 48 / 0.88), rgb(11 16 32 / 0.92));
+  color: #f1f5f9;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.14s, border-color 0.16s, box-shadow 0.16s, background 0.16s;
+}
+
+.chapter-map-card.locked {
+  opacity: 0.56;
+  border-left-color: #475569;
+  background: rgb(11 15 28 / 0.72);
+  cursor: not-allowed;
+}
+
+.chapter-map-card.unlocked:hover,
+.chapter-map-card.focused {
+  border-color: color-mix(in srgb, var(--ch-accent, #38bdf8) 80%, #fff 15%);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ch-accent, #38bdf8) 45%, transparent), 0 10px 24px rgb(0 0 0 / 0.42);
+  transform: translateY(-1px);
+}
+
+.chapter-map-card:focus-visible {
+  outline: 2px solid #fde047;
+  outline-offset: 2px;
+}
+
+.chapter-map-card.current {
+  border-color: var(--ch-accent, #38bdf8);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--ch-accent, #38bdf8) 16%, #141b30),
+    rgb(11 16 32 / 0.96)
+  );
+}
+
+.chapter-map-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.chapter-map-num {
+  display: inline-grid;
+  place-items: center;
+  min-width: 30px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--ch-accent, #38bdf8) 20%, #090e1c);
+  color: var(--ch-accent, #38bdf8);
+  font-family: var(--font-pixel);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+
+.chapter-map-card.locked .chapter-map-num {
+  background: rgb(51 65 85 / 0.35);
+  color: #94a3b8;
+}
+
+.chapter-map-badges {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chapter-map-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-family: var(--font-pixel);
+  font-size: 12px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.chapter-map-badge.done {
+  background: rgb(34 197 94 / 0.18);
+  color: #86efac;
+}
+
+.chapter-map-badge.playing {
+  background: rgb(56 189 248 / 0.22);
+  color: #bae6fd;
+}
+
+.chapter-map-badge.ready {
+  background: rgb(148 163 184 / 0.15);
+  color: #cbd5e1;
+}
+
+.chapter-map-badge.locked {
+  background: rgb(51 65 85 / 0.45);
+  color: #94a3b8;
+}
+
+.chapter-map-badge.preview {
+  background: rgb(250 204 21 / 0.14);
+  color: #fde68a;
+}
+
+.chapter-map-card-body h3 {
+  margin: 0;
+  color: #f8fafc;
+  font-family: var(--font-sans);
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.chapter-map-setting {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 4px 0 0;
+  color: #94a3b8;
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.chapter-map-concepts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: auto;
+  padding-top: 2px;
+}
+
+.chapter-map-pill {
+  padding: 2px 7px;
+  border: 1px solid rgb(148 163 184 / 0.24);
+  border-radius: 5px;
+  background: rgb(15 23 42 / 0.85);
+  color: #dbeafe;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.chapter-map-footer {
+  margin: 12px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid rgb(148 163 184 / 0.14);
+  color: #7c8eaa;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-align: center;
+}
+
+/* ------------------------------------------- Wave 0 Placeholder Chapter Stage */
+
+.chapter-placeholder {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  overflow-y: auto;
+  background:
+    radial-gradient(circle at 50% 25%, color-mix(in srgb, var(--ch-accent, #38bdf8) 20%, #0f172a), #03040c 72%);
+}
+
+.chapter-placeholder-card {
+  width: min(600px, 100%);
+  padding: 30px 32px;
+  border: 2px solid var(--ch-accent, #38bdf8);
+  border-radius: 16px;
+  background: linear-gradient(180deg, #10162b, #080b17);
+  box-shadow: 10px 10px 0 rgb(0 0 0 / 0.55), 0 0 60px color-mix(in srgb, var(--ch-accent, #38bdf8) 28%, transparent);
+  animation: card-pop 0.35s cubic-bezier(0.2, 1.35, 0.4, 1) both;
+}
+
+.chapter-placeholder-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.chapter-placeholder-kicker {
+  color: #facc15;
+  font-family: var(--font-pixel);
+  font-size: 12px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.chapter-placeholder-badge {
+  padding: 3px 9px;
+  border: 1px solid color-mix(in srgb, var(--ch-accent, #38bdf8) 55%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ch-accent, #38bdf8) 14%, #090e1c);
+  color: #e0f2fe;
+  font-family: var(--font-pixel);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.chapter-placeholder-card h1 {
+  margin: 12px 0 8px;
+  color: #fff;
+  font-family: var(--font-arcade);
+  font-size: clamp(22px, 3.2vw, 34px);
+  line-height: 1.25;
+}
+
+.chapter-placeholder-sub {
+  margin: 0 0 12px;
+  color: #dbe4f3;
+  font-size: 15.5px;
+  line-height: 1.45;
+}
+
+.chapter-placeholder-setting {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 18px;
+  color: #94a3b8;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+}
+
+.chapter-placeholder-section-label {
+  margin: 0 0 8px;
+  color: #94a3b8;
+  font-family: var(--font-pixel);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.chapter-placeholder-concepts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 18px;
+}
+
+.chapter-placeholder-concepts span {
+  padding: 5px 10px;
+  border: 1px solid color-mix(in srgb, var(--ch-accent, #38bdf8) 45%, #334155);
+  border-radius: 7px;
+  background: #121a30;
+  color: #f8fafc;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.chapter-placeholder-deploy {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 18px;
+  padding: 10px 14px;
+  border: 1px solid rgb(251 146 60 / 0.45);
+  border-radius: 10px;
+  background: rgb(251 146 60 / 0.12);
+  color: #fed7aa;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+}
+
+.chapter-placeholder-deploy a {
+  color: #fff;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.chapter-placeholder-desc {
+  margin: 0 0 22px;
+  color: #8fa0bd;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+.chapter-placeholder-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chapter-placeholder-actions button {
+  flex: 1 1 180px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 13px 16px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--ch-accent, #38bdf8);
+  box-shadow: 0 4px 0 rgb(0 0 0 / 0.45);
+  color: #02030a;
+  font-family: var(--font-pixel);
+  font-size: 12.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.chapter-placeholder-actions button.ghost {
+  background: transparent;
+  box-shadow: inset 0 0 0 2px #3a4763;
+  color: #dbe4f3;
+}
+
+.chapter-placeholder-actions button:hover,
+.chapter-placeholder-actions button:focus-visible {
+  filter: brightness(1.14);
+  outline: 2px solid #fde047;
+  outline-offset: 2px;
+}
+
+.chapter-placeholder-shortcuts {
+  margin: 16px 0 0;
+  color: #6b7c9c;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-align: center;
+}
+
+/* ---------------------------------------------------------------- Responsive */
+
+@media (max-width: 719px) {
+  .chapter-map-dialog {
+    padding: 16px 16px 14px;
+    max-height: 90vh;
+  }
+
+  .chapter-map-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .chapter-placeholder-card {
+    padding: 22px 20px;
+  }
+}
+
+/* Shared crisp 16-bit dog portrait framing guarantees across chapters */
+.dog-portrait-frame {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  border: 2px solid rgb(180 145 115 / 0.55);
+  border-radius: 12px;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.68), 0 3px 10px rgb(120 70 20 / 0.08);
+  overflow: hidden;
+}
+
+.dog-portrait-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 3px 5px rgb(15 23 42 / 0.16));
+}
+
+/* Phones and touch tablets: no text under 12px, and the map close button is a full 44px
+   target for fingers. */
+@media (max-width: 600px), (max-height: 500px), (pointer: coarse) {
+  .complete-card .actions-secondary button {
+    font-size: 12.5px;
+  }
+
+  .chapter-map-kicker,
+  .chapter-map-count,
+  .chapter-map-toggle,
+  .chapter-map-num,
+  .chapter-map-badge,
+  .chapter-map-pill,
+  .chapter-map-footer {
+    font-size: 12px;
+  }
+
+  .chapter-map-toggle kbd {
+    font-size: 12px;
+  }
+}
+
+@media (pointer: coarse) {
+  .chapter-map-close {
+    width: 44px;
+    height: 44px;
+  }
+
+  .chapter-map-toggle kbd {
+    display: none;
+  }
+}
+
+/* Phones: the kicker fits one line beside the close button, and the title wraps beside the paw
+   badge ("Mapa de / capítulos") instead of dropping under it. */
+@media (max-width: 600px) {
+  .chapter-map-dialog {
+    padding: 18px 16px 14px;
+  }
+
+  .chapter-map-close {
+    top: 10px;
+    right: 10px;
+  }
+
+  /* "Valencia · 10-Chapter Journey" only repeats the count and the subtitle: phones skip it,
+     and the close button sits beside the title. */
+  .chapter-map-kicker {
+    display: none;
+  }
+
+  .chapter-map-title-row {
+    min-height: 44px;
+    margin-top: 0;
+  }
+
+  .chapter-map-title-row h2 {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .chapter-map-toggle {
+    position: relative;
+    min-height: 36px;
+    padding: 6px 11px;
+    letter-spacing: 0.05em;
+  }
+
+  /* 44px touch target around the slimmer pill. */
+  .chapter-map-toggle::after {
+    content: "";
+    position: absolute;
+    inset: -4px -2px;
+  }
+}
+
+/* A place line ("Ruzafa Studio · 22:47 · Night") never leaves one word alone on its last line. */
+.chapter-map-setting,
+.chapter-map-sub,
+.complete-card .sub,
+.complete-card .next-up,
+.complete-card li {
+  text-wrap: pretty;
+}
+
+/* "10 / 10" in a completion kicker stays on one line. */
+.complete-card .kicker-nowrap {
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chapter-map-overlay,
+  .chapter-map-dialog,
+  .chapter-map-notice,
+  .chapter-placeholder-card {
+    animation: none;
+  }
+}

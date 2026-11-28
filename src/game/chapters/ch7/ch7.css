@@ -1,0 +1,369 @@
+/* Chapter 7 — Keep Memory Sharp (unified Paws Brand Shell + Adoption Application Form) */
+
+.ch7-preview-page {
+  gap: 8px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.ch7-form-pills {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+
+.ch7-badges-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.ch7-perf-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #dcfce7;
+  color: #166534;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.ch7-diff-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #fef9c3;
+  color: #854d0e;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.ch7-tagline {
+  margin: 0;
+  color: #6b5344;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.ch7-memory-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 9px 11px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  background: linear-gradient(155deg, #0f172a, #1e293b);
+  color: #f8fafc;
+}
+
+.ch7-memory-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #94a3b8;
+}
+
+.ch7-memory-head strong {
+  color: #4ade80;
+  font-family: var(--font-mono);
+}
+
+.ch7-kept-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.ch7-kept-chips span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgb(74 222 128 / 0.14);
+  border: 1px solid rgb(74 222 128 / 0.35);
+  color: #bbf7d0;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.ch7-trimmed-note {
+  margin: 0;
+  color: #cbd5e1;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.ch7-form-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1.5px solid #e7d8c5;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 6px 18px rgb(120 70 20 / 0.08);
+}
+
+.ch7-form-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.ch7-form-head h3 {
+  margin: 0;
+  color: #291d14;
+  font-size: 13.5px;
+  font-weight: 800;
+}
+
+.ch7-dog-pill {
+  padding: 2px 8px;
+  border: 1px solid;
+  border-radius: 999px;
+  background: #fffaf3;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.ch7-form-layout {
+  display: grid;
+  grid-template-columns: 88px 1fr;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.ch7-dog-portrait {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 92px;
+  padding: 6px;
+  border: 2px solid rgb(180 145 115 / 0.55);
+  border-radius: 12px;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.72), 0 3px 10px rgb(120 70 20 / 0.08);
+  overflow: hidden;
+}
+
+.ch7-dog-portrait-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: 82px;
+  object-fit: contain;
+  object-position: center bottom;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 3px 5px rgb(15 23 42 / 0.16));
+}
+
+.ch7-field-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.ch7-field {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 8px;
+  border: 1px solid #eadfce;
+  border-radius: 8px;
+  background: #fffaf3;
+}
+
+.ch7-field-wide {
+  grid-column: 1 / -1;
+}
+
+.ch7-field span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #8a6f58;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.ch7-field strong {
+  color: #291d14;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.ch7-field em {
+  margin-left: 4px;
+  color: #15803d;
+  font-style: normal;
+  font-weight: 800;
+}
+
+.ch7-submit-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: #c2410c;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.14s;
+}
+
+.ch7-submit-btn:hover,
+.ch7-submit-btn:focus-visible {
+  background: #9a3412;
+  outline: 2px solid #c2410c;
+  outline-offset: 2px;
+  transform: translateY(-1px);
+}
+
+.ch7-submit-btn.done {
+  background: #15803d;
+}
+
+.ch7-thumb-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.ch7-thumb {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 6px 9px;
+  border: 1.5px solid #e7d8c5;
+  border-radius: 10px;
+  background: #fff;
+  color: #3b2a1d;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, transform 0.14s, box-shadow 0.15s;
+}
+
+.ch7-thumb-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.ch7-thumb-avatar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 2px;
+  border: 1.5px solid rgb(180 145 115 / 0.55);
+  border-radius: 7px;
+  overflow: hidden;
+}
+
+.ch7-thumb-avatar-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  image-rendering: pixelated;
+}
+
+.ch7-thumb:hover,
+.ch7-thumb:focus-visible {
+  border-color: #eab308;
+  outline: none;
+  transform: translateY(-1px);
+}
+
+.ch7-thumb.active {
+  border-color: #ca8a04;
+  background: #fefce8;
+  box-shadow: 0 4px 12px rgb(202 138 4 / 0.16);
+}
+
+.ch7-thumb-kb {
+  color: #15803d;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.ch7-summary-foot {
+  margin: 0;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #475569;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-align: center;
+}
+
+@media (max-width: 720px) {
+  .ch7-form-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .ch7-dog-portrait {
+    min-height: 76px;
+  }
+
+  .ch7-field-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ch7-thumb-strip {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Touch: no text under 12px. Same selectors as the compact desktop sizes above, so these win. */
+@media (pointer: coarse) {
+  .ch7-perf-pill,
+  .ch7-diff-pill,
+  .ch7-memory-head,
+  .ch7-kept-chips span,
+  .ch7-trimmed-note,
+  .ch7-dog-pill,
+  .ch7-field span,
+  .ch7-field strong,
+  .ch7-submit-btn,
+  .ch7-thumb-kb,
+  .ch7-summary-foot {
+    font-size: 12px;
+  }
+}
+
+/* Touch: full 44px tap targets. */
+@media (pointer: coarse) {
+  .ch7-submit-btn,
+  .ch7-thumb {
+    min-height: 44px;
+  }
+}

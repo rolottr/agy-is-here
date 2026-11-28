@@ -1,0 +1,18 @@
+# Dependencies & build output
+node_modules
+.next
+out
+build
+coverage
+.vercel
+.env*
+!.env.example
+*.tsbuildinfo
+.DS_Store
+
+# Local-only source art & optional variant bundles
+/assets-src/
+/public/drop/variants/
+
+# GitHub README showcase media (not served by Next.js app)
+/.github/

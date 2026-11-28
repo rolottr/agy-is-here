@@ -1,0 +1,48 @@
+{
+  "en": {
+    "hero": {
+      "ch4_csv_arrived": "Back at the studio! Before we left the shelter, Elena shared the forty-dog waiting list, photo archive, and a volunteer's import script.",
+      "ch4_suspicious": "Wait a second, I did not write that script myself. What if something dangerous is hiding inside before we run it?",
+      "ch4_oops": "Oops, let me stay focused on safely importing the shelter roster! I will type it out and you just press Enter.",
+      "ch4_oops@touch": "Oops, let me stay focused on safely importing the shelter roster! I will type it out and you just tap Enter.",
+      "ch4_roster_live": "Forty Valencia shelter dogs safely imported and searchable in our local Paws build, and our laptop never lost a single file!",
+      "ch4_oops_fill": "Hmm, that's not about Paws. Press Tab for my idea, or try again.",
+      "ch4_oops_fill@touch": "Hmm, that's not about Paws. Double-tap for my idea, or try again."
+    },
+    "aggy": {
+      "ch4_shield_intro": "Smart catch! We can run inside --sandbox, switch permission modes with Shift Tab, and guard every tool call with hooks.json.",
+      "ch4_shield_intro@touch": "Smart catch! We can run inside --sandbox, switch permission modes with a tap, and guard every tool call with hooks.json.",
+      "ch4_launch_sandbox": "First, start me in an isolated workspace by typing agy --sandbox and pressing Enter.",
+      "ch4_launch_sandbox@touch": "First, start me in an isolated workspace: double-tap to fill agy --sandbox, then tap Enter.",
+      "ch4_hook_step": "Press Shift Tab to cycle all four permission modes, inspect the command blocked by hooks.json, and approve the safe CSV import.",
+      "ch4_hook_step@touch": "Tap each mode chip to cycle all four permission modes, inspect the command blocked by hooks.json, and approve the safe CSV import.",
+      "ch4_blocked_cheer": "Boom! Pre-tool hook caught that sneaky delete and secret read before a single byte moved.",
+      "ch4_prompt_roster": "With the threat blocked, ask me to load the verified forty-dog roster into our local Paws build, or press Tab and Enter.",
+      "ch4_prompt_roster@touch": "With the threat blocked, ask me to load the verified forty-dog roster into our local Paws build, or double-tap and tap Enter.",
+      "ch4_next": "Permissions mastered and forty shelter dogs imported locally! Next, we visit Doctor Carmen's vet clinic to wire medical records with MCP."
+    }
+  },
+  "es": {
+    "hero": {
+      "ch4_csv_arrived": "¡De vuelta en el estudio! Antes de salir del refugio, Elena nos pasó la lista de cuarenta perros, el archivo de fotos y el script de un voluntario.",
+      "ch4_suspicious": "Un momento, yo no he escrito ese script. ¿Y si esconde algún comando peligroso antes de ejecutarlo?",
+      "ch4_oops": "¡Ups, centrémonos en importar el listado del refugio con seguridad! Lo escribo por ti y tú solo pulsa Enter.",
+      "ch4_oops@touch": "¡Ups, centrémonos en importar el listado del refugio con seguridad! Lo escribo por ti y tú solo toca Enter.",
+      "ch4_roster_live": "¡Cuarenta perros del refugio de Valencia importados y buscables en nuestra copia local de Huellas, y nuestro portátil sigue intacto!",
+      "ch4_oops_fill": "Mmm, eso no va de Huellas. Pulsa Tab para mi idea, o prueba otra vez.",
+      "ch4_oops_fill@touch": "Mmm, eso no va de Huellas. Haz doble toque para mi idea, o prueba otra vez."
+    },
+    "aggy": {
+      "ch4_shield_intro": "¡Buen instinto! Podemos arrancar con --sandbox, cambiar los modos de permiso con Shift Tab y vigilar todo con hooks.json.",
+      "ch4_shield_intro@touch": "¡Buen instinto! Podemos arrancar con --sandbox, cambiar los modos de permiso con un toque y vigilar todo con hooks.json.",
+      "ch4_launch_sandbox": "Primero, arráncame en un entorno aislado escribiendo agy --sandbox y pulsando Enter.",
+      "ch4_launch_sandbox@touch": "Primero, arráncame en un entorno aislado: haz doble toque para escribir agy --sandbox y toca Enter.",
+      "ch4_hook_step": "Pulsa Shift Tab para probar los cuatro modos de permiso, revisa el bloqueo de hooks.json y aprueba la importación segura.",
+      "ch4_hook_step@touch": "Toca cada modo para probar los cuatro modos de permiso, revisa el bloqueo de hooks.json y aprueba la importación segura.",
+      "ch4_blocked_cheer": "¡Zas! El hook atrapó ese borrado oculto y el intento de leer claves antes de tocar un solo archivo.",
+      "ch4_prompt_roster": "Con la amenaza bloqueada, pídeme cargar el listado verificado de cuarenta perros en nuestra copia local de Huellas, o pulsa Tab y Enter.",
+      "ch4_prompt_roster@touch": "Con la amenaza bloqueada, pídeme cargar el listado verificado de cuarenta perros en nuestra copia local de Huellas, o haz doble toque y toca Enter.",
+      "ch4_next": "¡Permisos dominados y cuarenta perros importados en local! Próxima parada: la clínica de la doctora Carmen para conectar su historial con MCP."
+    }
+  }
+}

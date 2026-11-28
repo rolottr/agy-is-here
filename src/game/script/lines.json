@@ -1,0 +1,112 @@
+{
+  "en": {
+    "hero": {
+      "night": "Sprint's finally done. No meetings. No notifications. Just me and Valencia at night.",
+      "whoa": "Whoa! Hey, hey... easy. Easy, little one.",
+      "paw": "Her paw's cut. It's not deep... but she can't walk on it.",
+      "tag": "A bandana, but no tag. No phone number. Nobody's coming for her.",
+      "home": "I'll name you Mia. Come on, Mia, you're coming home with me.",
+      "bandage": "There you go, Mia. Good as new.",
+      "shelter": "I called the shelter. They're full. Forty dogs on the waiting list.",
+      "forty": "Forty dogs... and no easy way for anyone to find them.",
+      "somebody": "Somebody should build an app for that.",
+      "me": "Wait. I'm somebody.",
+      "folder": "Empty folder. One idea. Let's see what this agy thing can do.",
+      "trust": "It's asking if it can work in this folder. Fair enough. Yes.",
+      "hatch": "Did my terminal just... hatch?",
+      "idea": "A lost dog found me tonight. I want an app that helps dogs like her find a home.",
+      "oops": "Hmm, that's not about Paws. Press Tab for my idea, or try again.",
+      "oops@touch": "Hmm, that's not about Paws. Double-tap for my idea, or try again.",
+      "built": "We just built that. With one sentence.",
+      "famous": "Mia... you're about to be famous."
+    },
+    "heroOnly": {
+      "alex": {
+        "hover": "Let's build something.",
+        "pick": "Let's go."
+      },
+      "lu": {
+        "hover": "Ready when you are.",
+        "pick": "Let's do this."
+      }
+    },
+    "aggy": {
+      "hola": "¡Hola! I'm Agy, your Antigravity agent. I live right here, in your terminal.",
+      "words": "Tell me what you want to build. Plain words. No magic spells.",
+      "plan": "But first, a trick. Hold Shift and press Tab until you see the word plan. In Plan mode, I think first, and nothing changes until you say so.",
+      "plan@touch": "But first, a trick. Tap the mode badge until you see the word plan. In Plan mode, I think first, and nothing changes until you say so.",
+      "now": "Perfect! Now tell me your idea. Type it like you'd tell a friend.",
+      "think": "Ooh, I love it. Let me think.",
+      "review": "Here's my plan. I haven't touched a single file yet. If you like it, press Enter.",
+      "review@touch": "Here's my plan. I haven't touched a single file yet. If you like it, tap Approve.",
+      "refine": "Ooh, even better! I updated the plan with your extra ideas. Ready to build? Press Enter.",
+      "refine@touch": "Ooh, even better! I updated the plan with your extra ideas. Ready to build? Tap Approve.",
+      "go": "Approved! Watch this.",
+      "build": "Hmm-hmm-hmmm... bzzzt! Clack-clack-clack... zap! Boop!",
+      "yuju": "Yujuuu! Woohoo!",
+      "done": "Done! Say hello to Paws.",
+      "trick": "You described it. I built it. That's the whole trick.",
+      "next": "Next time, I'll show you how to pick my brain. Literally."
+    },
+    "announcer": {
+      "title": "Agy... is here!",
+      "alex": "Nick!",
+      "lu": "Lu!"
+    }
+  },
+  "es": {
+    "hero": {
+      "night": "Por fin terminó el sprint. Sin reuniones. Sin notificaciones. Solo Valencia de noche y yo.",
+      "whoa": "¡Ey, ey! Tranquila... tranquila, pequeña.",
+      "paw": "Tiene un corte en la patita. No es profundo... pero no puede apoyarla.",
+      "tag": "Lleva un pañuelo, pero sin chapa. Sin teléfono. Nadie viene a buscarla.",
+      "home": "Te llamaré Mia. Venga, Mia, te vienes a casa conmigo.",
+      "bandage": "Listo, Mia. Como nueva.",
+      "shelter": "He llamado a la protectora. Están llenos. Cuarenta perros en lista de espera.",
+      "forty": "Cuarenta perros... y ninguna forma fácil de que la gente los encuentre.",
+      "somebody": "Alguien debería crear una app para esto.",
+      "me": "Espera... yo soy alguien.",
+      "folder": "Carpeta vacía. Una idea. Veamos qué sabe hacer este tal agy.",
+      "trust": "Me pregunta si puede trabajar en esta carpeta. Tiene sentido. Sí.",
+      "hatch": "¿Mi terminal acaba de... salir del cascarón?",
+      "idea": "Esta noche me encontró una perrita perdida. Quiero una app que ayude a perritos como ella a encontrar hogar.",
+      "oops": "Mmm, eso no va de Huellas. Pulsa Tab para mi idea, o prueba otra vez.",
+      "oops@touch": "Mmm, eso no va de Huellas. Haz doble toque para mi idea, o prueba otra vez.",
+      "built": "Acabamos de construir eso. Con una sola frase.",
+      "famous": "Mia... vas a ser famosa."
+    },
+    "heroOnly": {
+      "alex": {
+        "hover": "Construyamos algo.",
+        "pick": "Vamos allá."
+      },
+      "lu": {
+        "hover": "Lista cuando tú quieras.",
+        "pick": "A por ello."
+      }
+    },
+    "aggy": {
+      "hola": "¡Hola! Soy Agy, tu agente de Antigravity. Vivo justo aquí, en tu terminal.",
+      "words": "Dime qué quieres crear. Con palabras normales. Sin hechizos mágicos.",
+      "plan": "Pero primero, un truco. Mantén pulsado Shift y pulsa Tab hasta ver la palabra plan. En modo Plan pienso primero, y nada cambia hasta que tú lo digas.",
+      "plan@touch": "Pero primero, un truco. Toca la etiqueta de modo hasta ver la palabra plan. En modo Plan pienso primero, y nada cambia hasta que tú lo digas.",
+      "now": "¡Perfecto! Ahora cuéntame tu idea. Escríbela como se la contarías a un amigo.",
+      "think": "¡Uy, me encanta! Déjame pensar.",
+      "review": "Aquí tienes mi plan. Todavía no he tocado ni un solo archivo. Si te gusta, pulsa Enter.",
+      "review@touch": "Aquí tienes mi plan. Todavía no he tocado ni un solo archivo. Si te gusta, toca Aprobar.",
+      "refine": "¡Uy, todavía mejor! He actualizado el plan con tus mejoras. ¿Listo para construir? Pulsa Enter.",
+      "refine@touch": "¡Uy, todavía mejor! He actualizado el plan con tus mejoras. ¿Listo para construir? Toca Aprobar.",
+      "go": "¡Aprobado! Mira esto.",
+      "build": "Mmm-mmm-mmm... ¡bzzzt! Clic-clac-clac... ¡zap! ¡Bup!",
+      "yuju": "¡Yujuuu! ¡Sííí!",
+      "done": "¡Hecho! Saluda a Huellas.",
+      "trick": "Tú lo describiste. Yo lo construí. Ese es todo el truco.",
+      "next": "La próxima vez te enseñaré a elegir mi cerebro. Literalmente."
+    },
+    "announcer": {
+      "title": "¡Agy... ya está aquí!",
+      "alex": "¡Nick!",
+      "lu": "¡Lu!"
+    }
+  }
+}

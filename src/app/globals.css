@@ -1,0 +1,2673 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "SF Mono", Menlo, monospace;
+  --font-pixel: var(--font-silkscreen), ui-monospace, monospace;
+  --font-display: var(--font-silkscreen), system-ui, sans-serif;
+  --font-arcade: var(--font-arcade), var(--font-silkscreen), ui-monospace, monospace;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  /* Clip, not hidden: nothing (scrollIntoView, focus) can scroll the page under the HUD. */
+  overflow: clip;
+  overscroll-behavior: none;
+  background: #03040c;
+  color: #f1f5f9;
+  font-family: var(--font-sans);
+}
+
+/* The HUD row's size, so layout below it (the laptop, the completion card) can clear it at any
+   zoom (big screens scale the HUD: see the end of this file) and on touch (44px controls). */
+:root {
+  --hud-zoom: 1;
+  --hud-btn: 38px;
+  --hud-bottom: calc(var(--hud-zoom) * (max(14px, env(safe-area-inset-top)) + var(--hud-btn)));
+}
+
+@media (pointer: coarse) {
+  :root {
+    --hud-btn: 44px;
+  }
+}
+
+/* ------------------------------------------------------------------ stage */
+
+.game {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  /* Clip, not hidden: the defocused (scaled) desk canvas overflows by a few px, and a hidden
+     box can still be scrolled by scrollIntoView, which would slide the scene under the HUD. */
+  overflow: clip;
+  background: #03040c;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+.game canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.layer-back {
+  z-index: 0;
+}
+
+/* Above the DOM interface, so Aggy can fly out in front of the terminal. */
+.layer-front {
+  z-index: 20;
+  pointer-events: none;
+}
+
+.hud-bar {
+  position: fixed;
+  top: max(14px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+  z-index: 72;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hud-button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  border-radius: 999px;
+  background: rgb(3 4 12 / 0.45);
+  color: rgb(255 255 255 / 0.72);
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+  transition: color 0.15s, background 0.15s, border-color 0.15s;
+}
+
+.hud-button:hover,
+.hud-button:focus-visible {
+  border-color: rgb(255 255 255 / 0.5);
+  background: rgb(3 4 12 / 0.75);
+  color: #fff;
+  outline: none;
+}
+
+.hud-button.lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  width: auto;
+  padding: 0 13px;
+  font-family: var(--font-pixel);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+
+/* Tucked far top-right, low-contrast, two-step confirmation so it's hard to hit by mistake */
+.reset-wrap {
+  position: relative;
+}
+
+.hud-button.reset {
+  width: 30px;
+  height: 30px;
+  opacity: 0.34;
+  border-color: rgb(255 255 255 / 0.12);
+  background: rgb(3 4 12 / 0.35);
+  transition: opacity 0.2s, border-color 0.2s, background 0.2s, color 0.2s;
+}
+
+.hud-button.reset:hover,
+.hud-button.reset:focus-visible,
+.hud-button.reset.open {
+  opacity: 1;
+  border-color: rgb(248 113 113 / 0.65);
+  background: rgb(15 23 42 / 0.9);
+  color: #fca5a5;
+}
+
+.reset-popover {
+  position: absolute;
+  top: 38px;
+  right: 0;
+  width: 230px;
+  padding: 12px 14px;
+  border: 1px solid rgb(248 113 113 / 0.45);
+  border-radius: 10px;
+  background: rgb(10 14 28 / 0.96);
+  box-shadow: 0 14px 36px rgb(0 0 0 / 0.65);
+  backdrop-filter: blur(8px);
+  animation: dialogue-in 0.16s ease-out both;
+}
+
+.reset-popover p {
+  margin: 0 0 10px;
+  color: #e2e8f0;
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+
+.reset-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.reset-actions button {
+  flex: 1;
+  padding: 6px 8px;
+  border: 1px solid #33415e;
+  border-radius: 6px;
+  background: #141a2c;
+  color: #cbd5e1;
+  font-family: var(--font-pixel);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.reset-actions button.danger {
+  border-color: #ef4444;
+  background: #dc2626;
+  color: #fff;
+}
+
+.reset-actions button:hover,
+.reset-actions button:focus-visible {
+  filter: brightness(1.15);
+  outline: 2px solid #fde047;
+  outline-offset: 1px;
+}
+
+.resume-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: calc(max(14px, env(safe-area-inset-top)) + 56px) max(16px, env(safe-area-inset-right))
+    max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  overflow-y: auto;
+  background: radial-gradient(circle at 50% 40%, #0f172a, #03040c 75%);
+  cursor: pointer;
+}
+
+.resume-card {
+  width: min(440px, 100%);
+  padding: 28px 30px;
+  border: 2px solid #38bdf8;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #10162b, #080b17);
+  box-shadow: 8px 8px 0 rgb(0 0 0 / 0.55), 0 0 60px rgb(56 189 248 / 0.3);
+  text-align: center;
+  animation: card-pop 0.35s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+
+.resume-icon {
+  display: block;
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 14px;
+  border: 2px solid rgb(56 189 248 / 0.55);
+  border-radius: 18px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.55), 0 0 26px rgb(56 189 248 / 0.35);
+  image-rendering: auto;
+}
+
+.resume-card .kicker {
+  color: #facc15;
+  font-family: var(--font-pixel);
+  font-size: 12px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+
+.resume-card h2 {
+  margin: 10px 0 8px;
+  color: #fff;
+  font-family: var(--font-arcade);
+  font-size: clamp(20px, 7vw, 28px);
+  line-height: 1.25;
+  overflow-wrap: break-word;
+}
+
+@media (max-width: 480px) {
+  .resume-card {
+    padding: 24px 18px;
+    box-shadow: 5px 5px 0 rgb(0 0 0 / 0.55), 0 0 40px rgb(56 189 248 / 0.25);
+  }
+}
+
+@media (max-height: 480px) {
+  .resume-card {
+    padding: 16px 22px;
+  }
+
+  .resume-icon {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 8px;
+    border-radius: 12px;
+  }
+
+  .resume-card p {
+    margin-bottom: 12px;
+  }
+}
+
+.resume-card p {
+  margin: 0 0 20px;
+  color: #b7c5dc;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.resume-card button {
+  padding: 12px 24px;
+  border: 0;
+  border-radius: 8px;
+  background: #38bdf8;
+  box-shadow: 0 4px 0 rgb(0 0 0 / 0.45);
+  color: #02030a;
+  font-family: var(--font-pixel);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.hud-button.lang span {
+  opacity: 0.45;
+  transition: opacity 0.15s, color 0.15s;
+}
+
+.hud-button.lang span.active {
+  opacity: 1;
+  color: #fde047;
+}
+
+.hud-button.lang .sep {
+  opacity: 0.25;
+}
+
+.hud-button.lang .pending-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #38bdf8;
+  box-shadow: 0 0 8px #38bdf8;
+  animation: ring-pulse 0.9s ease-in-out infinite;
+}
+
+/* Screen-to-screen cut: a slanted slab sweeps across, led by three colour stripes. */
+.wipe {
+  position: fixed;
+  top: -2px;
+  bottom: -2px;
+  left: -25%;
+  z-index: 80;
+  width: 150%;
+  pointer-events: none;
+  background: linear-gradient(90deg, #03040c 0 88%, #38bdf8 88% 90%, #e879f9 90% 92%, #facc15 92% 94%, transparent 94%);
+  transform: translateX(-112%) skewX(-12deg);
+}
+
+.wipe.cover {
+  pointer-events: auto;
+  animation: wipe-cover 0.5s cubic-bezier(0.7, 0, 0.3, 1) forwards;
+}
+
+.wipe.reveal {
+  animation: wipe-reveal 0.65s cubic-bezier(0.7, 0, 0.3, 1) forwards;
+}
+
+@keyframes wipe-cover {
+  from { transform: translateX(-112%) skewX(-12deg); }
+  to { transform: translateX(0) skewX(-12deg); }
+}
+
+@keyframes wipe-reveal {
+  from { transform: translateX(0) skewX(-12deg); }
+  to { transform: translateX(112%) skewX(-12deg); }
+}
+
+/* ------------------------------------------------------------------ title */
+
+/* Each half of the screen is one big button: the fighter standing in it. */
+.pick {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 30;
+  width: 50%;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pick:disabled {
+  cursor: default;
+}
+
+.pick.left {
+  left: 0;
+}
+
+.pick.right {
+  right: 0;
+}
+
+.pick:focus-visible::after {
+  position: absolute;
+  inset: 16px;
+  border: 3px dashed rgb(255 255 255 / 0.5);
+  content: "";
+}
+
+.nameplate {
+  position: absolute;
+  bottom: max(6vh, calc(max(14px, env(safe-area-inset-bottom)) + 42px));
+  z-index: 25;
+  opacity: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, #fff 25%, var(--hero) 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-family: var(--font-arcade);
+  font-size: clamp(34px, 7.2vw, 132px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  filter: drop-shadow(0 0.08em 0 var(--hero-deep)) drop-shadow(0 0 0.35em var(--hero));
+  transition: opacity 0.16s ease-out, transform 0.34s cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+
+.nameplate.left {
+  left: 3.2vw;
+  transform: translateX(-12%) skewX(-9deg);
+}
+
+.nameplate.right {
+  right: 3.2vw;
+  transform: translateX(12%) skewX(-9deg);
+}
+
+.nameplate.on {
+  opacity: 1;
+  transform: translateX(0) skewX(-9deg);
+}
+
+.nameplate.locked {
+  animation: nameplate-lock 0.5s steps(2, jump-none) 3;
+}
+
+@keyframes nameplate-lock {
+  50% { filter: drop-shadow(0 0.05em 0 #fff) drop-shadow(0 0 0.5em #fff); }
+}
+
+.title-shortcuts {
+  position: absolute;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  left: 50%;
+  z-index: 32;
+  padding: 6px 14px;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  border-radius: 999px;
+  background: rgb(3 4 12 / 0.62);
+  color: rgb(226 232 240 / 0.78);
+  font-family: var(--font-mono);
+  width: max-content;
+  max-width: calc(100vw - 24px);
+  font-size: 12px;
+  line-height: 1.45;
+  letter-spacing: 0.04em;
+  text-align: center;
+  text-wrap: balance;
+  backdrop-filter: blur(6px);
+  pointer-events: none;
+  transform: translateX(-50%);
+  animation: fade-in 0.5s ease-out both;
+}
+
+/* ---------------------------------------------------------------- chapter */
+
+/* Behind the laptop the room falls out of focus. */
+.layer-back.defocus {
+  filter: blur(7px) brightness(0.5) saturate(0.9);
+  transform: scale(1.04);
+}
+
+.letterbox {
+  position: absolute;
+  right: 0;
+  left: 0;
+  z-index: 26;
+  height: 8.5vh;
+  pointer-events: none;
+  background: #02030a;
+  transition: transform 0.7s cubic-bezier(0.6, 0, 0.2, 1);
+}
+
+.letterbox.top {
+  top: 0;
+  transform: translateY(-101%);
+}
+
+.letterbox.bottom {
+  bottom: 0;
+  transform: translateY(101%);
+}
+
+.letterbox.on {
+  transform: none;
+}
+
+/* The bars frame the cinematic beats (walk-ins, title cards) and retract while someone talks, so
+   neither the subtitle nor a character's head or feet ever sits under them. They return only after
+   a pause, so the gap between two lines doesn't flash them in. */
+.game:has(.dialogue) .letterbox.top.on {
+  transform: translateY(-101%);
+}
+
+.game:has(.dialogue) .letterbox.bottom.on {
+  transform: translateY(101%);
+}
+
+.game:not(:has(.dialogue)) .letterbox.on {
+  transition-delay: 0.9s;
+}
+
+/* Ultrawide screens are a cinema frame already: bars there only crop the scene. */
+@media (min-aspect-ratio: 2/1) {
+  .letterbox {
+    display: none;
+  }
+}
+
+/* Phones and portrait tablets: the scene fills the whole screen, no cinematic bars. */
+@media (orientation: portrait), (max-height: 500px) {
+  .letterbox {
+    display: none;
+  }
+}
+
+.caption {
+  position: absolute;
+  top: max(calc(8.5vh + 18px), calc(max(14px, env(safe-area-inset-top)) + 54px));
+  left: 4vw;
+  z-index: 31;
+  max-width: 92vw;
+  margin: 0;
+  color: #f8fafc;
+  font-family: var(--font-pixel);
+  font-size: clamp(12px, 1.05vw, 16px);
+  line-height: 1.6;
+  letter-spacing: 0.16em;
+  text-shadow:
+    0 2px 0 #02030a,
+    0 -1px 0 #02030a,
+    1px 0 0 #02030a,
+    -1px 0 0 #02030a,
+    0 3px 10px rgb(0 0 0 / 0.92);
+  text-transform: uppercase;
+  text-wrap: balance;
+  pointer-events: none;
+  animation: caption-type 1.5s steps(44) both;
+}
+
+.caption::before {
+  display: inline-block;
+  width: 0.7em;
+  height: 0.7em;
+  margin-right: 0.8em;
+  background: #facc15;
+  box-shadow: 0 2px 0 #02030a;
+  content: "";
+}
+
+@keyframes caption-type {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+.chapter-card {
+  position: absolute;
+  inset: 0;
+  z-index: 31;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  padding: 0 5vw;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 68% 52% at 50% 50%,
+    rgb(2 3 10 / 0.86) 0%,
+    rgb(2 3 10 / 0.58) 52%,
+    transparent 76%
+  );
+  text-align: center;
+  animation: card-in 0.9s ease-out both;
+}
+
+.chapter-card > span {
+  color: #facc15;
+  font-family: var(--font-pixel);
+  font-size: clamp(12px, 1.3vw, 20px);
+  letter-spacing: 0.4em;
+  text-shadow: 0 2px 0 #02030a, 0 2px 10px rgb(0 0 0 / 0.85);
+  text-transform: uppercase;
+}
+
+.chapter-card h2 {
+  margin: 0.3em 0 0.25em;
+  color: #fff;
+  font-family: var(--font-arcade);
+  max-width: 100%;
+  font-size: clamp(20px, 6.6vw, 124px);
+  line-height: 1.1;
+  overflow-wrap: break-word;
+  text-shadow: 0 0.08em 0 #0b4a7a, 0 0 0.7em rgb(56 189 248 / 0.6);
+  text-transform: uppercase;
+}
+
+.chapter-card p {
+  max-width: 56ch;
+  margin: 0 auto;
+  color: #ffffff;
+  font-size: clamp(14px, 1.5vw, 22px);
+  font-weight: 600;
+  line-height: 1.45;
+  text-shadow:
+    0 2px 0 #02030a,
+    0 -1px 0 #02030a,
+    1px 0 0 #02030a,
+    -1px 0 0 #02030a,
+    0 4px 16px rgb(0 0 0 / 0.95),
+    0 0 28px rgb(0 0 0 / 0.9);
+  text-wrap: balance;
+}
+
+.chapter-card-start {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: clamp(20px, 3.2vh, 34px);
+  padding: 12px 18px 12px 24px;
+  border: 2px solid #fde047;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+  box-shadow:
+    0 5px 0 #082f49,
+    0 0 0 3px rgb(2 6 23 / 0.72),
+    0 0 28px rgb(56 189 248 / 0.62),
+    0 0 48px rgb(250 204 21 / 0.28);
+  color: #ffffff;
+  font-family: var(--font-pixel);
+  font-size: clamp(13px, 1.2vw, 17px);
+  letter-spacing: 0.14em;
+  text-shadow: 0 2px 0 rgb(2 6 23 / 0.75);
+  text-transform: uppercase;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: transform 0.14s ease, filter 0.14s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+  animation: chapter-start-pulse 2.2s ease-in-out infinite;
+}
+
+.chapter-card-start:hover,
+.chapter-card-start:focus-visible {
+  border-color: #fef08a;
+  filter: brightness(1.1);
+  transform: translateY(-2px) scale(1.03);
+  box-shadow:
+    0 7px 0 #082f49,
+    0 0 0 3px #fef08a,
+    0 0 36px rgb(56 189 248 / 0.85),
+    0 0 60px rgb(250 204 21 / 0.45);
+  outline: none;
+}
+
+.chapter-card-start:active {
+  transform: translateY(2px) scale(0.99);
+  box-shadow:
+    0 2px 0 #082f49,
+    0 0 0 2px #fde047,
+    0 0 20px rgb(56 189 248 / 0.65);
+}
+
+.chapter-card-start-key {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px 5px;
+  border: 1px solid rgb(254 240 138 / 0.82);
+  border-bottom-width: 3px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #172038, #070b17);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14), 0 2px 6px rgb(0 0 0 / 0.45);
+  color: #fef08a;
+  font-family: var(--font-mono);
+  font-size: clamp(12px, 0.95vw, 13.5px);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  text-shadow: none;
+  text-transform: none;
+}
+
+@keyframes chapter-start-pulse {
+  0%, 100% {
+    box-shadow:
+      0 5px 0 #082f49,
+      0 0 0 3px rgb(2 6 23 / 0.72),
+      0 0 26px rgb(56 189 248 / 0.58),
+      0 0 42px rgb(250 204 21 / 0.24);
+  }
+  50% {
+    box-shadow:
+      0 5px 0 #082f49,
+      0 0 0 3px rgb(253 224 71 / 0.45),
+      0 0 38px rgb(56 189 248 / 0.85),
+      0 0 58px rgb(250 204 21 / 0.45);
+  }
+}
+
+@keyframes card-in {
+  from { opacity: 0; transform: scale(1.08); }
+}
+
+/* Something in the scene the player can look at. Positioned every frame by the scene. */
+.hotspot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 31;
+  width: 0;
+  height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.hotspot .ring {
+  position: absolute;
+  top: -22px;
+  left: -22px;
+  width: 44px;
+  height: 44px;
+  border: 3px solid #fde047;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px rgb(2 3 10 / 0.6), 0 0 18px rgb(253 224 71 / 0.8);
+  animation: ring-pulse 1.1s ease-in-out infinite;
+}
+
+.hotspot .ring::after {
+  position: absolute;
+  inset: 11px;
+  border-radius: 50%;
+  background: #fde047;
+  content: "";
+}
+
+/* Chapter 1 moves the label to whichever side of the ring has room (--label-x/y). */
+.hotspot .label {
+  position: absolute;
+  top: var(--label-y, -19px);
+  left: var(--label-x, 36px);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px 6px 8px;
+  background: #fde047;
+  box-shadow: 4px 4px 0 rgb(2 3 10 / 0.7);
+  color: #02030a;
+  font-family: var(--font-pixel);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: transform 0.14s, background 0.14s, box-shadow 0.14s;
+}
+
+.hotspot .spot-key {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 4px;
+  background: #02030a;
+  color: #fde047;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.hotspot:hover .label,
+.hotspot:focus-visible .label,
+.hotspot.active .label {
+  background: #fff;
+  box-shadow: 0 0 0 2px #fde047, 0 0 22px rgb(253 224 71 / 0.75), 4px 4px 0 rgb(2 3 10 / 0.7);
+  transform: scale(1.04);
+}
+
+@keyframes ring-pulse {
+  50% { opacity: 0.7; transform: scale(1.25); }
+}
+
+.dialogue {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 30;
+  padding: 6vh 5vw max(2.6vh, env(safe-area-inset-bottom));
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent, rgb(2 3 10 / 0.82) 40%, rgb(2 3 10 / 0.97));
+  animation: dialogue-in 0.22s ease-out both;
+}
+
+.dialogue-inner {
+  max-width: min(1000px, 62vw);
+  margin: 0 auto;
+}
+
+/* At the desk on portrait screens Mia sits in the bottom-right corner: the subtitle wraps
+   before her (the Ch 1 scene sets --desk-dog-clear to the width she takes up). */
+.game.view-desk .dialogue-inner {
+  padding-right: var(--desk-dog-clear, 0px);
+  /* ...and in portrait tablets the hero stands at the left (--desk-hero-clear, also Ch 1). */
+  padding-left: var(--desk-hero-clear, 0px);
+}
+
+.dialogue .speaker {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 5px 12px 4px;
+  background: var(--tone);
+  box-shadow: 4px 4px 0 rgb(0 0 0 / 0.55);
+  color: #02030a;
+  font-family: var(--font-pixel);
+  font-size: clamp(12px, 1vw, 15px);
+  letter-spacing: 0.2em;
+}
+
+.dialogue p {
+  min-height: 2.64em;
+  margin: 0;
+  color: #fff;
+  font-size: clamp(18px, 2.05vw, 30px);
+  font-weight: 500;
+  line-height: 1.32;
+  text-shadow: 0 2px 0 rgb(0 0 0 / 0.6);
+}
+
+/* Not yet typed out, but already laid out, so words never jump lines mid-sentence. */
+.dialogue .rest {
+  opacity: 0;
+}
+
+/* Inline keyboard keycaps inside subtitles ("Hold [⇧ Shift] and press [⇥ Tab]...") */
+.dialogue .sub-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22em;
+  margin: 0 0.12em;
+  padding: 0.06em 0.42em 0.1em;
+  border: 1px solid color-mix(in srgb, var(--tone) 75%, #fff);
+  border-bottom-width: 3px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #1d243b, #0e1324);
+  box-shadow: 0 2px 10px color-mix(in srgb, var(--tone) 28%, transparent);
+  color: #fef08a;
+  font-family: var(--font-mono);
+  font-size: 0.74em;
+  font-weight: 700;
+  line-height: 1.2;
+  vertical-align: 0.08em;
+  text-shadow: none;
+}
+
+.dialogue .sub-key .glyph {
+  color: var(--tone);
+}
+
+.dialogue .sub-key.rest,
+.dialogue .sub-cmd.rest {
+  opacity: 0;
+}
+
+.dialogue .sub-cmd {
+  display: inline-block;
+  margin: 0 0.1em;
+  padding: 0.04em 0.42em 0.08em;
+  border: 1px solid rgb(56 189 248 / 0.75);
+  border-radius: 6px;
+  background: rgb(56 189 248 / 0.18);
+  box-shadow: 0 0 14px rgb(56 189 248 / 0.35);
+  color: #e0f2fe;
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  line-height: 1.2;
+  vertical-align: 0.08em;
+  text-shadow: 0 0 10px rgb(56 189 248 / 0.55);
+}
+
+.dialogue .next {
+  display: inline-block;
+  width: 0.5em;
+  height: 0.45em;
+  margin-left: 0.5em;
+  background: var(--tone);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  animation: next-bob 0.7s ease-in-out infinite;
+}
+
+@keyframes dialogue-in {
+  from { opacity: 0; transform: translateY(12px); }
+}
+
+@keyframes next-bob {
+  50% { transform: translateY(0.2em); }
+}
+
+.hud-button.skip {
+  position: fixed;
+  top: max(14px, env(safe-area-inset-top));
+  left: max(14px, env(safe-area-inset-left));
+  z-index: 70;
+  width: auto;
+  padding: 0 14px;
+  font-family: var(--font-pixel);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.hud-button.skip .skip-short {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .hud-button.skip .skip-full {
+    display: none;
+  }
+
+  .hud-button.skip .skip-short {
+    display: inline;
+  }
+}
+
+/* ----------------------------------------------------------------- laptop */
+
+.laptop {
+  position: absolute;
+  top: 5.5vh;
+  left: 21.5vw;
+  z-index: 10;
+  width: 57.5vw;
+  perspective: 1800px;
+}
+
+.laptop-lid {
+  height: 68vh;
+  padding: 14px 14px 18px;
+  border-radius: 18px 18px 6px 6px;
+  opacity: 0;
+  background: linear-gradient(180deg, #2b3040, #161925);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08), 0 30px 80px rgb(0 0 0 / 0.6), 0 0 90px rgb(56 189 248 / 0.2);
+  transform: rotateX(-86deg);
+  transform-origin: 50% 100%;
+  transition: transform 1s cubic-bezier(0.2, 0.9, 0.25, 1.1), opacity 0.25s;
+}
+
+.laptop.open .laptop-lid {
+  opacity: 1;
+  transform: rotateX(0);
+}
+
+.laptop-screen {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #070a13;
+}
+
+/* Glass: one soft diagonal reflection and faint scanlines. */
+.laptop-screen::after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(115deg, rgb(255 255 255 / 0.05) 0 20%, transparent 20.2%),
+    repeating-linear-gradient(0deg, rgb(255 255 255 / 0.016) 0 1px, transparent 1px 3px);
+  content: "";
+}
+
+.laptop-deck {
+  height: 8vh;
+  margin: 0 -2.2vw;
+  border-radius: 4px 4px 22px 22px;
+  opacity: 0;
+  background: linear-gradient(180deg, #3a4052, #1b1e2b 60%, #12141d);
+  box-shadow: 0 20px 40px rgb(0 0 0 / 0.5);
+  transform: perspective(700px) rotateX(48deg);
+  transform-origin: 50% 0;
+  transition: opacity 0.4s 0.2s;
+}
+
+.laptop.open .laptop-deck {
+  opacity: 1;
+}
+
+/* Desktop and landscape tablets: the lid starts below the HUD row (at any HUD zoom) and its bottom
+   edge stays where it was, so the HUD never sits on the screen's top-right corner. (Short
+   landscape phones have their own desk layout: desk-layout.css.) */
+@media (min-width: 900px) and (min-height: 501px) and (min-aspect-ratio: 1151/1000) {
+  .laptop {
+    --laptop-top: max(5.5vh, calc(var(--hud-bottom) + 12px));
+
+    top: var(--laptop-top);
+  }
+
+  .laptop-lid {
+    height: calc(73.5vh - var(--laptop-top));
+  }
+}
+
+.term {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: #d7e0f0;
+  font-family: var(--font-mono);
+  font-size: clamp(12px, 0.62vw + 7.5px, 17px);
+  font-variant-ligatures: none;
+  line-height: 1.55;
+  cursor: text;
+}
+
+.term p {
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.term-bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 14px;
+  border-bottom: 1px solid #1b2233;
+  background: #0d111d;
+  color: #7c8aa5;
+  font-size: 0.8em;
+}
+
+.term-bar i,
+.preview-bar i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #ef4444;
+}
+
+.term-bar i:nth-of-type(2),
+.preview-bar i:nth-of-type(2) {
+  background: #f59e0b;
+}
+
+.term-bar i:nth-of-type(3),
+.preview-bar i:nth-of-type(3) {
+  background: #22c55e;
+}
+
+.term-bar span {
+  margin-left: 10px;
+}
+
+.term-body {
+  flex: 1;
+  min-height: 0;
+  padding: 14px 18px 8px;
+  overflow: hidden auto;
+  scrollbar-width: none;
+}
+
+.term .dim {
+  color: #66758f;
+}
+
+.term .bad {
+  color: #f87171;
+}
+
+.term .warn {
+  margin-top: 0.35em;
+  color: #fbbf24;
+  font-weight: 500;
+}
+
+.term .ok {
+  margin-top: 0.5em;
+  color: #4ade80;
+}
+
+.term .ps1 {
+  color: #38bdf8;
+}
+
+.term .ps1 b {
+  color: #a78bfa;
+  font-weight: 600;
+}
+
+.term .cursor {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.15em;
+  margin-left: 1px;
+  background: #e2e8f0;
+  vertical-align: text-bottom;
+  animation: blink 1s steps(2, jump-none) infinite;
+}
+
+.term .ghost {
+  color: #7c8fb0;
+}
+
+.term .banner {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin: 0.7em 0 0.95em;
+}
+
+.agy-cli-logo {
+  flex: none;
+  width: 60px;
+  height: 50px;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 0 10px rgb(56 189 248 / 0.28));
+}
+
+.term .banner-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  line-height: 1.38;
+}
+
+.term .banner-info .cli-title {
+  color: #82aaff;
+  font-weight: 700;
+}
+
+.term .choice.clickable {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.term .inline-key {
+  margin-left: auto;
+  padding: 1px 7px;
+  border: 1px solid rgb(250 204 21 / 0.7);
+  border-radius: 5px;
+  background: rgb(250 204 21 / 0.16);
+  color: #fde047;
+  font-size: 0.78em;
+  font-weight: 700;
+}
+
+.term .inline-key.glow {
+  animation: key-glow 1.25s ease-in-out infinite;
+}
+
+.term .refine-note {
+  margin-top: 0.45em;
+  color: #fde047;
+  font-weight: 600;
+}
+
+.term .plan-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #2dd4bf;
+  font-weight: 600;
+}
+
+.term .plan-icon {
+  flex: none;
+}
+
+.term .ask,
+.term .plan {
+  margin: 0.3em 0 0.6em;
+  padding: 0.7em 0.9em;
+  border: 1px solid #2a3550;
+  border-radius: 6px;
+  background: rgb(56 189 248 / 0.05);
+}
+
+.term .ask .q {
+  color: #fff;
+  font-weight: 600;
+}
+
+.term .choice {
+  color: #8fa0bd;
+}
+
+.term .choice.on {
+  color: #38bdf8;
+  font-weight: 600;
+}
+
+.term .keys {
+  margin-top: 0.4em;
+  font-size: 0.86em;
+}
+
+.term .you {
+  margin-top: 0.8em;
+  padding: 0.45em 0.7em;
+  border-left: 3px solid #38bdf8;
+  background: rgb(56 189 248 / 0.08);
+  color: #fff;
+}
+
+.term .you span {
+  color: #38bdf8;
+}
+
+.term .think {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  margin-top: 0.7em;
+  color: #fbbf24;
+}
+
+.term .spinner {
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  vertical-align: -0.1em;
+  animation: spin 0.7s linear infinite;
+}
+
+.term .plan {
+  margin-top: 0.8em;
+}
+
+.term .plan-title {
+  color: #2dd4bf;
+  font-weight: 600;
+}
+
+.term .plan ol {
+  margin: 0.4em 0;
+  padding: 0;
+  list-style: none;
+}
+
+.term .plan li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7em;
+  padding: 0.1em 0;
+  color: #c3cee0;
+}
+
+.term .plan li .mark {
+  flex: none;
+  width: 1.3em;
+  color: #66758f;
+  text-align: center;
+}
+
+.term .plan li.done .mark {
+  color: #4ade80;
+}
+
+.term .plan li.busy {
+  color: #fff;
+}
+
+.term .plan li.busy .mark {
+  color: #fbbf24;
+}
+
+.term .plan li em {
+  margin-left: auto;
+  padding-left: 1em;
+  color: #4ade80;
+  font-size: 0.86em;
+  font-style: normal;
+  white-space: nowrap;
+}
+
+.term-input {
+  padding: 6px 14px 10px;
+}
+
+.term-input .box {
+  display: flex;
+  gap: 0.6em;
+  min-height: 2.5em;
+  padding: 0.45em 0.8em;
+  border: 1px solid #33415e;
+  border-radius: 8px;
+  background: #0b0f1b;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.term-input .box.active-focus {
+  border-color: rgb(250 204 21 / 0.65);
+  box-shadow: 0 0 18px rgb(250 204 21 / 0.16);
+}
+
+.term-input .box.auto-fixed {
+  border-color: #4ade80;
+  box-shadow: 0 0 22px rgb(74 222 128 / 0.24);
+}
+
+.validating-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  color: #38bdf8;
+  font-size: 0.92em;
+}
+
+.inline-tab-badge {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 7px;
+  border: 1px solid #fde047;
+  border-radius: 5px;
+  background: rgb(250 204 21 / 0.2);
+  color: #fef08a;
+  font-size: 0.8em;
+  font-weight: 700;
+  vertical-align: middle;
+  animation: key-glow 1.15s ease-in-out infinite;
+}
+
+.term-input .chev {
+  color: #38bdf8;
+}
+
+.term-input .status {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  padding-top: 6px;
+  font-size: 0.84em;
+}
+
+.term-input .model {
+  margin-left: auto;
+  color: #8fa0bd;
+}
+
+.term-input .mode {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 1px 8px;
+  border-radius: 4px;
+  background: #fbbf24;
+  color: #02030a;
+  font-weight: 700;
+  transition: background 0.15s;
+}
+
+.term-input .mode.pulse-mode {
+  animation: key-glow 1.1s ease-in-out infinite;
+}
+
+.term-input .shift-callout {
+  color: #fde047;
+  font-weight: 600;
+  animation: key-glow-text 1.2s ease-in-out infinite;
+}
+
+.term-input .mode.accept-edits {
+  background: #38bdf8;
+}
+
+.term-input .mode.plan {
+  background: #2dd4bf;
+  box-shadow: 0 0 14px rgb(45 212 191 / 0.7);
+}
+
+/* Luminous objective bar showing the exact command/keys to press next. */
+.term-hint {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 16px;
+  border-top: 2px solid #facc15;
+  background: linear-gradient(90deg, rgb(250 204 21 / 0.24), rgb(56 189 248 / 0.14) 55%, rgb(250 204 21 / 0.18));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18), 0 -4px 24px rgb(250 204 21 / 0.25);
+  color: #fef9c3;
+  font-family: var(--font-sans);
+  font-size: clamp(13px, 0.95vw + 3.5px, 16px);
+  font-weight: 600;
+  animation: dialogue-in 0.3s ease-out both, hint-bar-glow 2.2s ease-in-out infinite;
+}
+
+@keyframes hint-bar-glow {
+  0%, 100% {
+    border-top-color: #facc15;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16), 0 -4px 18px rgb(250 204 21 / 0.22);
+  }
+  50% {
+    border-top-color: #fef08a;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3), 0 -6px 30px rgb(250 204 21 / 0.48);
+  }
+}
+
+.term-hint > .hint-text {
+  display: block;
+  flex: 1 1 200px;
+  line-height: 1.85;
+}
+
+.term-hint > .hint-text::before {
+  margin-right: 6px;
+  color: #fde047;
+  text-shadow: 0 0 10px rgb(253 224 71 / 0.9);
+  content: "▸" / "";
+}
+
+.term-hint .hint-cmd {
+  display: inline-block;
+  margin: 0 2px;
+  padding: 1px 9px 2px;
+  border: 1.5px solid #38bdf8;
+  border-radius: 6px;
+  background: rgb(14 165 233 / 0.28);
+  box-shadow: 0 0 14px rgb(56 189 248 / 0.55);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 1.04em;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1.25;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.term-hint .hint-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0 2px;
+  padding: 1px 8px 2px;
+  border: 1px solid #fde047;
+  border-bottom-width: 3px;
+  border-radius: 6px;
+  background: #171c2e;
+  box-shadow: 0 0 12px rgb(250 204 21 / 0.4);
+  color: #fef08a;
+  font-family: var(--font-mono);
+  font-size: max(12px, 0.9em);
+  font-weight: 700;
+  line-height: 1.2;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.term-hint .hint-mode {
+  display: inline-block;
+  margin: 0 2px;
+  padding: 1px 8px;
+  border-radius: 5px;
+  background: #2dd4bf;
+  box-shadow: 0 0 12px rgb(45 212 191 / 0.65);
+  color: #02030a;
+  font-family: var(--font-mono);
+  font-size: max(12px, 0.9em);
+  font-weight: 800;
+  line-height: 1.3;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.keycap {
+  padding: 5px 11px;
+  border: 1px solid rgb(250 204 21 / 0.6);
+  border-bottom-width: 3px;
+  border-radius: 7px;
+  background: #1a1d2b;
+  color: #fde68a;
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+
+.keycap.glow {
+  border-color: #fde047;
+  background: #facc15;
+  color: #02030a;
+  font-weight: 700;
+  box-shadow: 0 0 0 2px rgb(250 204 21 / 0.35), 0 0 20px rgb(250 204 21 / 0.85);
+  animation: key-glow 1.15s ease-in-out infinite;
+}
+
+@keyframes key-glow {
+  0%, 100% {
+    box-shadow: 0 0 0 2px rgb(250 204 21 / 0.28), 0 0 14px rgb(250 204 21 / 0.65);
+    transform: translateY(0);
+  }
+  50% {
+    box-shadow: 0 0 0 4px rgb(250 204 21 / 0.45), 0 0 26px rgb(250 204 21 / 0.95);
+    transform: translateY(-1px);
+  }
+}
+
+@keyframes key-glow-text {
+  50% { opacity: 0.6; }
+}
+
+.keycap:hover {
+  background: #facc15;
+  color: #02030a;
+}
+
+.keycap:active {
+  border-bottom-width: 1px;
+  transform: translateY(2px);
+}
+
+/* Receives the keystrokes; 16px keeps iOS from zooming when it takes focus. */
+.term-capture {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+  font-size: 16px;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---------------------------------------------------------------- preview */
+
+.preview {
+  position: absolute;
+  top: 9vh;
+  right: max(clamp(120px, 14vw, 220px), calc(22vh + 28px));
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  width: min(46vw, 640px);
+  height: min(65vh, 620px);
+  overflow: hidden;
+  border: 1px solid rgb(230 214 195 / 0.85);
+  border-radius: 14px;
+  background: #fffaf3;
+  box-shadow: 0 36px 96px rgb(0 0 0 / 0.65), 0 0 0 1px rgb(255 255 255 / 0.14);
+  color: #3b2a1d;
+  animation: preview-in 0.7s cubic-bezier(0.2, 1.2, 0.3, 1) both;
+}
+
+@keyframes preview-in {
+  from { opacity: 0; transform: translate(40%, 6%) rotate(6deg) scale(0.8); }
+}
+
+.preview-bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 13px;
+  border-bottom: 1px solid #dfd0bc;
+  background: linear-gradient(180deg, #efe4d4, #e7d9c6);
+}
+
+.preview-bar > span {
+  flex: 1;
+  margin-left: 10px;
+  padding: 4px 12px;
+  border: 1px solid rgb(180 145 115 / 0.28);
+  border-radius: 999px;
+  background: #fffaf3;
+  color: #7c624c;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.preview-page {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+  padding: 16px 20px;
+}
+
+.preview-page header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.preview-page .brand {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #c2410c;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.preview-page nav {
+  display: flex;
+  gap: 14px;
+  color: #7c624d;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.preview-page h2 {
+  margin: 0;
+  color: #2b1d13;
+  font-size: clamp(17px, 1.75vw, 25px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.18;
+}
+
+.dog-card {
+  display: grid;
+  grid-template-columns: 42% 1fr;
+  gap: 15px;
+  padding: 13px;
+  border: 1.5px solid #e7d8c5;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgb(120 70 20 / 0.11);
+}
+
+.dog-photo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 154px;
+  padding: 6px;
+  border: 2px solid rgb(180 145 115 / 0.55);
+  border-radius: 12px;
+  background: linear-gradient(160deg, #e0f2fe 0%, #bae6fd 52%, #7dd3fc 100%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.7), 0 4px 12px rgb(120 70 20 / 0.1);
+  overflow: hidden;
+}
+
+.dog-photo-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: 154px;
+  object-fit: contain;
+  object-position: center bottom;
+  image-rendering: auto;
+  filter: drop-shadow(0 4px 6px rgb(15 23 42 / 0.18));
+}
+
+.dog-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.dog-info .tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border: 1px solid #bbf7d0;
+  border-radius: 999px;
+  background: #dcfce7;
+  color: #166534;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.dog-info .tag.vet {
+  border-color: #bfdbfe;
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.map-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1.5px solid #99f6e4;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #e0f2fe, #ccfbf1);
+  color: #0f766e;
+  font-size: 12.5px;
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgb(15 118 110 / 0.08);
+}
+
+.dog-info h3 {
+  margin: 6px 0 2px;
+  color: #291c13;
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.dog-info p {
+  margin: 0 0 7px;
+  color: #6b5444;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.dog-info .where {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #c2410c;
+  font-weight: 700;
+}
+
+.dog-info .adopt {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 15px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #f97316, #ea580c);
+  box-shadow: 0 4px 12px rgb(234 88 12 / 0.28);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.more-dogs {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  min-height: 36px;
+}
+
+.more-dogs span {
+  border: 1.5px solid #e6d7c4;
+  border-radius: 12px;
+  background: linear-gradient(160deg, #f9f2e7, #efe3d2);
+}
+
+/* Ch 1 v0.1 Starter Local Prototype accents (neutral slate before Ch 3 AGENTS.md warm brand) */
+.ch1-preview .preview-page h2 {
+  color: #0f172a;
+}
+
+.ch1-preview .dog-card {
+  border-color: #e2e8f0;
+  box-shadow: 0 6px 20px rgb(15 23 42 / 0.08);
+}
+
+.ch1-preview .dog-photo {
+  border-color: #cbd5e1;
+}
+
+.ch1-preview .dog-info h3 {
+  color: #0f172a;
+}
+
+.ch1-preview .dog-info p {
+  color: #475569;
+}
+
+.ch1-preview .dog-info .where {
+  color: #2563eb;
+}
+
+.ch1-preview .dog-info .adopt {
+  background: linear-gradient(180deg, #3b82f6, #2563eb);
+  box-shadow: 0 4px 12px rgb(37 99 235 / 0.25);
+}
+
+.ch1-preview .more-dogs span {
+  border: 1.5px dashed #cbd5e1;
+  background: linear-gradient(160deg, #ffffff, #f1f5f9);
+}
+
+/* --------------------------------------------------------------- complete */
+
+/* The HUD row (44px controls + safe area) sits in a transparent top border. A border is outside
+   the scrollport, so the card scrolls only below the HUD and its text never slides under it. */
+.complete {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  border-top: calc(max(14px, env(safe-area-inset-top)) + 52px) solid transparent;
+  padding: 4px max(16px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom))
+    max(16px, env(safe-area-inset-left));
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: rgb(2 3 10 / 0.72);
+  backdrop-filter: blur(4px);
+  animation: fade-in 0.5s ease-out both;
+}
+
+.complete-card {
+  width: min(580px, 100%);
+  min-width: 0;
+  padding: 30px 32px;
+  overflow-wrap: anywhere;
+  border: 2px solid var(--tone);
+  border-radius: 14px;
+  background: linear-gradient(180deg, #101528, #080b17);
+  box-shadow: 8px 8px 0 rgb(0 0 0 / 0.5), 0 0 60px color-mix(in srgb, var(--tone) 40%, transparent);
+  animation: card-pop 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+
+.complete-card .kicker {
+  color: #facc15;
+  font-family: var(--font-pixel);
+  font-size: 13px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.complete-card h2 > span:last-child {
+  min-width: 0;
+}
+
+.complete-card h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0 8px;
+  color: #fff;
+  font-family: var(--font-arcade);
+  font-size: clamp(18px, 2.5vw, 30px);
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.complete-card .paws-logo-badge {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: clamp(36px, 4vw, 44px);
+  height: clamp(36px, 4vw, 44px);
+  border-radius: 11px;
+  background: linear-gradient(135deg, #fb923c, #ea580c);
+  box-shadow: 0 4px 16px rgb(234 88 12 / 0.45), inset 0 1px 0 rgb(255 255 255 / 0.35);
+  color: #fffaf3;
+}
+
+.complete-card .sub {
+  margin: 0 0 18px;
+  color: #aab6cc;
+}
+
+.complete-card ul {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+}
+
+.complete-card li {
+  display: grid;
+  grid-template-columns: 164px minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  color: #dbe4f3;
+  font-size: 15px;
+  line-height: 1.38;
+}
+
+.complete-card kbd.learn-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 7px 10px;
+  border: 1px solid #3a4763;
+  border-bottom-width: 3px;
+  border-radius: 7px;
+  background: #141a2c;
+  color: var(--tone);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  text-align: center;
+}
+
+.complete-card .modal-shortcuts {
+  margin: 14px 0 0;
+  color: #6b7c9c;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-align: center;
+}
+
+.complete-card .next-up {
+  margin: 0 0 20px;
+  color: #8fa0bd;
+  font-size: 14px;
+}
+
+.complete-card .actions {
+  display: flex;
+  gap: 12px;
+}
+
+.complete-card button {
+  flex: 1;
+  padding: 13px 12px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--tone);
+  box-shadow: 0 4px 0 rgb(0 0 0 / 0.45);
+  color: #02030a;
+  font-family: var(--font-pixel);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.complete-card button.ghost {
+  background: transparent;
+  box-shadow: inset 0 0 0 2px #3a4763;
+  color: #dbe4f3;
+}
+
+.complete-card button:hover,
+.complete-card button:focus-visible {
+  filter: brightness(1.15);
+  outline: none;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+
+@keyframes card-pop {
+  from { opacity: 0; transform: translateY(20px) scale(0.92); }
+}
+
+/* Narrow or tall screens: the terminal takes the full width. */
+@media (max-width: 899px), (max-aspect-ratio: 115/100) {
+  .laptop {
+    top: 9vh;
+    left: 3vw;
+    width: 94vw;
+  }
+
+  .laptop-lid {
+    height: 58vh;
+    padding: 8px 8px 12px;
+  }
+
+  .dialogue-inner {
+    max-width: 100%;
+  }
+
+  .preview {
+    top: 12vh;
+    right: 4vw;
+    left: 4vw;
+    width: auto;
+    height: 54vh;
+  }
+}
+
+/* A learned-move chip ("mcp_config.json") never breaks mid-word. */
+.complete-card kbd.learn-kbd {
+  overflow-wrap: normal;
+}
+
+/* Phones: a compact card that fits the screen without scrolling. Each learned move keeps its
+   chip on the left and its explanation beside it; the chips share one column (as wide as the
+   widest, at most 44%) so the explanations line up. */
+@media (max-width: 560px) {
+  .complete {
+    padding-right: max(10px, env(safe-area-inset-right));
+    padding-left: max(10px, env(safe-area-inset-left));
+  }
+
+  .complete-card {
+    padding: 18px 16px 4px;
+  }
+
+  .complete-card .kicker {
+    font-size: 12px;
+    letter-spacing: 0.22em;
+  }
+
+  .complete-card h2 {
+    gap: 10px;
+    margin: 8px 0 6px;
+    font-size: 18px;
+  }
+
+  .complete-card .paws-logo-badge {
+    width: 34px;
+    height: 34px;
+  }
+
+  .complete-card .sub {
+    margin-bottom: 12px;
+    font-size: 14px;
+    line-height: 1.42;
+  }
+
+  .complete-card ul {
+    grid-template-columns: fit-content(40%) minmax(0, 1fr);
+    gap: 8px 10px;
+    margin-bottom: 12px;
+  }
+
+  .complete-card li {
+    grid-column: 1 / -1;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-columns: subgrid;
+    gap: 10px;
+    font-size: 13px;
+    line-height: 1.32;
+  }
+
+  .complete-card kbd.learn-kbd {
+    justify-self: start;
+    max-width: 100%;
+    gap: 5px;
+    padding: 5px 8px;
+    font-size: 12px;
+  }
+
+  .complete-card .next-up {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .complete-card .attribution-badge.in-modal {
+    margin-top: 4px;
+  }
+}
+
+/* The narrowest phones: the chips drop their icons, so the explanations keep more of the row. */
+@media (max-width: 430px) {
+  .complete-card kbd.learn-kbd svg {
+    display: none;
+  }
+}
+
+/* Phones whose browser bars leave under ~720px: the Next chapter button says what comes next,
+   and the card tightens, so it still fits without scrolling. Under 600px (an iPhone SE in
+   Safari) the summary gives way to the moves learnt. */
+@media (max-width: 560px) and (max-height: 720px) {
+  .complete-card .next-up {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) and (max-height: 680px) {
+  .complete-card {
+    padding-top: 14px;
+  }
+
+  .complete-card h2 {
+    margin: 6px 0 4px;
+  }
+
+  .complete-card .sub {
+    margin-bottom: 10px;
+    font-size: 13.5px;
+    line-height: 1.38;
+  }
+}
+
+@media (max-width: 560px) and (max-height: 600px) {
+  .complete-card .sub {
+    display: none;
+  }
+}
+
+@media (max-height: 540px) {
+  .preview {
+    top: 3dvh;
+    height: auto;
+    max-height: 78dvh;
+    overflow-y: auto;
+  }
+
+  .dog-photo {
+    min-height: 80px;
+  }
+
+  .complete-card {
+    padding: 18px 20px;
+  }
+
+  .complete-card h2 {
+    margin: 6px 0 4px;
+    font-size: 20px;
+  }
+
+  .complete-card .sub,
+  .complete-card ul,
+  .complete-card .next-up {
+    margin-bottom: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .term-hint,
+  .keycap.glow,
+  .term .inline-key.glow,
+  .inline-tab-badge,
+  .term-input .mode.pulse-mode,
+  .term-input .shift-callout,
+  .hotspot .ring,
+  .hud-button.lang .pending-dot,
+  .dialogue,
+  .dialogue .next,
+  .term .cursor,
+  .caption,
+  .chapter-card,
+  .chapter-card-start,
+  .preview,
+  .complete,
+  .complete-card,
+  .resume-card,
+  .reset-popover,
+  .nameplate.locked {
+    animation: none;
+  }
+}
+
+/* =================================================== Attribution Badge */
+
+.attribution-badge {
+  position: fixed;
+  left: max(12px, env(safe-area-inset-left));
+  bottom: max(10px, env(safe-area-inset-bottom));
+  z-index: 42;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  background: rgb(6 10 22 / 0.76);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: rgb(226 232 240 / 0.88);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.32);
+  pointer-events: auto;
+}
+
+.attribution-muted {
+  color: rgb(203 213 225 / 0.78);
+}
+
+.attribution-agy {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #f8fafc;
+}
+
+.attribution-icon {
+  border-radius: 4px;
+  image-rendering: auto;
+  display: block;
+}
+
+.attribution-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: #7dd3fc;
+  font-weight: 800;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.attribution-link:hover,
+.attribution-link:focus-visible {
+  color: #fde047;
+  text-decoration: underline;
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.attribution-x {
+  flex: none;
+}
+
+.attribution-sep {
+  color: rgb(148 163 184 / 0.72);
+  font-weight: 600;
+  user-select: none;
+}
+
+.attribution-github {
+  color: #e2e8f0;
+  font-weight: 700;
+}
+
+.attribution-github-icon {
+  flex: none;
+  display: block;
+}
+
+@media (max-width: 820px) {
+  .attribution-badge {
+    left: max(10px, env(safe-area-inset-left));
+    top: max(14px, env(safe-area-inset-top));
+    bottom: auto;
+    padding: 4px 9px;
+    font-size: 12px;
+  }
+
+  .attribution-badge .attribution-github-label,
+  .attribution-badge.in-modal .attribution-github-label {
+    display: none;
+  }
+
+  .attribution-badge.logos-attribution {
+    top: auto;
+    bottom: max(10px, env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 600px) {
+  .attribution-badge {
+    left: max(8px, env(safe-area-inset-left));
+    gap: 4px;
+    padding: 5px 9px;
+  }
+
+  .attribution-badge .attribution-muted {
+    display: none;
+  }
+
+  .attribution-badge .attribution-agy::after {
+    content: "·";
+    color: rgb(148 163 184 / 0.72);
+    font-weight: 600;
+  }
+
+  .attribution-icon {
+    width: 12px;
+    height: 12px;
+  }
+
+  .attribution-x {
+    width: 9px;
+    height: 9px;
+  }
+
+  .attribution-github-icon {
+    width: 11px;
+    height: 11px;
+  }
+}
+
+/* Landscape phones: back to the bottom-left corner, where the title heroes' heads and the HUD
+   are not, in its compact form so it clears the title legend. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .attribution-badge {
+    top: auto;
+    bottom: max(10px, env(safe-area-inset-bottom));
+    gap: 4px;
+  }
+
+  .attribution-badge .attribution-muted,
+  .attribution-badge .attribution-github-label,
+  .attribution-badge.in-modal .attribution-github-label {
+    display: none;
+  }
+
+  .attribution-badge .attribution-agy::after {
+    content: "·";
+    color: rgb(148 163 184 / 0.72);
+    font-weight: 600;
+  }
+}
+
+/* Phones up to 419px: the top-left badge drops its logos so it clears the HUD row (the 401-419px
+   phones show both EN and ES in the HUD). */
+@media (max-width: 419px) {
+  .attribution-badge:not(.in-modal) {
+    gap: 3px;
+    padding: 5px 8px;
+  }
+
+  .attribution-badge:not(.in-modal) .attribution-icon,
+  .attribution-badge:not(.in-modal) .attribution-x {
+    display: none;
+  }
+}
+
+/* Narrowest phones: the map pill drops its logo too so the badge clears the HUD at 360px. */
+@media (max-width: 365px) {
+  .attribution-badge:not(.in-modal) {
+    padding: 5px 7px;
+  }
+
+  .hud-button.chapters > svg {
+    display: none;
+  }
+}
+
+/*
+ * Chapter scenes: the dialogue spans the bottom and the HUD the top, so the badge
+ * only stays where neither can reach it (wide, tall desktops). The completion modal
+ * carries its own in-flow copy, and the resume gate covers the screen.
+ */
+body:has(.game.chapter) .attribution-badge:not(.in-modal, .logos-attribution),
+body:has(.complete) .attribution-badge:not(.in-modal, .logos-attribution) {
+  display: none;
+}
+
+@media (min-width: 1320px) and (min-height: 700px) and (min-aspect-ratio: 116/100) {
+  body:has(.game.chapter):not(:has(.complete)) .attribution-badge:not(.in-modal, .logos-attribution) {
+    display: inline-flex;
+  }
+}
+
+/* Up to 1860px the subtitle starts at 19vw (250-353px): the badge drops its "Built with / by"
+   and "GitHub" words (in every language) so it ends well short of the subtitle's first letter. */
+@media (min-width: 1320px) and (max-width: 1859.98px) and (min-height: 700px) and (min-aspect-ratio: 116/100) {
+  body:has(.game.chapter) .attribution-badge:not(.in-modal, .logos-attribution) {
+    gap: 4px;
+  }
+
+  body:has(.game.chapter) .attribution-badge:not(.in-modal, .logos-attribution) .attribution-muted,
+  body:has(.game.chapter) .attribution-badge:not(.in-modal, .logos-attribution) .attribution-github-label {
+    display: none;
+  }
+
+  body:has(.game.chapter) .attribution-badge:not(.in-modal, .logos-attribution) .attribution-agy::after {
+    content: "·";
+    margin-left: 3px;
+    color: rgb(148 163 184 / 0.72);
+    font-weight: 600;
+  }
+}
+
+/* While a completion card scrolls underneath, the HUD sits on one solid strip. */
+body:has(.complete) .hud-bar {
+  margin: -4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgb(6 9 20 / 0.94);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.5);
+}
+
+.attribution-badge.in-modal {
+  position: static;
+  z-index: auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: fit-content;
+  max-width: 100%;
+  margin: 16px auto 0;
+  padding: 5px 11px;
+  font-size: 12px;
+  box-shadow: none;
+}
+
+.attribution-badge.in-modal .attribution-muted {
+  display: inline;
+}
+
+.attribution-badge.in-modal .attribution-agy::after {
+  content: none;
+}
+
+/* ------------------------------------------------------- touch + small screens */
+
+/* Narrow phones: the language pill shows only the active language. */
+@media (max-width: 400px) {
+  .hud-bar {
+    right: max(8px, env(safe-area-inset-right));
+    gap: 6px;
+  }
+
+  .hud-button.lang {
+    justify-content: center;
+    min-width: 40px;
+    padding: 0 10px;
+  }
+
+  .hud-button.lang span:not(.active) {
+    display: none;
+  }
+
+  .hud-button.chapters {
+    padding: 0 10px;
+  }
+}
+
+/* Landscape phones: the HUD is one short row (map icon + chapter badge, the active language),
+   so it fits the strip right of the terminal and clears the title wordmark. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .hud-button.chapters .hud-chapters-label {
+    display: none;
+  }
+
+  .hud-button.chapters {
+    padding: 0 10px;
+  }
+
+  .hud-button.lang {
+    justify-content: center;
+    min-width: 44px;
+    padding: 0 10px;
+  }
+
+  .hud-button.lang span:not(.active) {
+    display: none;
+  }
+}
+
+/* Skip: short label below tablet width, a bare ▸▸ icon on phones. */
+@media (max-width: 760px) {
+  .hud-button.skip .skip-full {
+    display: none;
+  }
+
+  .hud-button.skip .skip-short {
+    display: inline;
+  }
+}
+
+@media (max-width: 600px) {
+  .hud-button.skip {
+    width: 38px;
+    padding: 0;
+    font-size: 0;
+    letter-spacing: 0;
+  }
+
+  .hud-button.skip .skip-short {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .hud-button.skip::before {
+    content: "▸▸";
+    content: "▸▸" / "";
+    font-size: 15px;
+    letter-spacing: -0.12em;
+  }
+}
+
+/* Fingers: every HUD control is at least 44px, keyboard hints go away. */
+@media (pointer: coarse) {
+  .hud-bar {
+    gap: 6px;
+  }
+
+  .hud-button {
+    width: 44px;
+    height: 44px;
+  }
+
+  .hud-button.lang,
+  .hud-button.chapters,
+  .hud-button.skip {
+    width: auto;
+    min-width: 44px;
+  }
+
+  .hud-button.reset {
+    width: 44px;
+    height: 44px;
+    opacity: 0.6;
+  }
+
+  .reset-popover {
+    top: 52px;
+  }
+
+  .reset-actions button {
+    min-height: 44px;
+    font-size: 12px;
+  }
+
+  .hud-button.skip .skip-full {
+    display: none;
+  }
+
+  .hud-button.skip .skip-short {
+    display: inline;
+  }
+
+  .chapter-card-start {
+    padding: 14px 30px;
+  }
+
+  .chapter-card-start-key,
+  .hotspot .spot-key,
+  .complete-card .modal-shortcuts,
+  .chapter-map-footer,
+  .chapter-map-toggle kbd {
+    display: none;
+  }
+
+  .hotspot .label {
+    padding: 8px 12px 7px;
+  }
+
+  .complete-card .actions-secondary button,
+  .chapter-map-toggle {
+    min-height: 44px;
+  }
+
+  .chapter-map-close {
+    width: 44px;
+    height: 44px;
+  }
+
+  /* iOS zooms into any focused field under 16px. */
+  .game input:not([type="checkbox"], [type="radio"], [type="range"]),
+  .game textarea,
+  .game select {
+    font-size: 16px !important;
+  }
+}
+
+@media (pointer: coarse) and (max-width: 600px) {
+  .hud-button.skip {
+    width: 44px;
+  }
+}
+
+/* Phones and touch tablets: nothing under 12px. */
+@media (max-width: 600px), (max-height: 500px), (pointer: coarse) {
+  .title-shortcuts,
+  .caption,
+  .dialogue .speaker,
+  .attribution-badge,
+  .attribution-badge.in-modal {
+    font-size: 12px;
+  }
+
+  .title-shortcuts {
+    letter-spacing: 0.02em;
+  }
+}
+
+/* Portrait phones: the hint can wrap to two lines, so the nameplates sit above it. */
+@media (max-width: 600px) and (orientation: portrait) {
+  .nameplate {
+    bottom: calc(max(14px, env(safe-area-inset-bottom)) + 62px);
+  }
+}
+
+/* Landscape phones: the hint sits just right of centre, clear of the bottom-left badge. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .title-shortcuts {
+    left: calc(50% + 40px);
+    max-width: calc(100vw - 260px);
+  }
+}
+
+/* A subtitle chip and the punctuation touching it ("/diff.") wrap as one (Dialogue.tsx). */
+.dialogue .sub-glue {
+  white-space: nowrap;
+}
+
+/* Touch screens in portrait: the heroes stand on the bottom edge, so the hint moves up into the
+   sky between the wordmark and their heads, off their shoes. */
+@media (orientation: portrait) and (pointer: coarse) {
+  .title-shortcuts {
+    top: 19vh;
+    bottom: auto;
+  }
+}
+
+/* After the first tap ("Tap Lu again to play"): the one thing left to do, so it reads at a
+   glance: larger, white on an opaque pill ringed in the hero's colour, over any sparkle. */
+.title-shortcuts.armed {
+  padding: 9px 18px;
+  border: 2px solid var(--hero);
+  background: rgb(3 4 12 / 0.94);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.55), 0 0 22px color-mix(in srgb, var(--hero) 55%, transparent);
+  color: #fff;
+  font-size: clamp(14px, 2.2vmin, 20px);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+/* --------------------------------------------------- big screens (2K and up) */
+
+/* The HUD and the cards grow with the screen (the scene already does): roughly with its height,
+   counting a browser's toolbars (a 2560x1440 screen shows a ~1300px tall page). */
+.hud-bar,
+.hud-button.skip,
+.attribution-badge:not(.in-modal),
+.title-shortcuts,
+.complete-card,
+.chapter-map-dialog,
+.resume-card {
+  zoom: var(--hud-zoom);
+}
+
+@media (min-width: 1680px) and (min-height: 940px) {
+  :root {
+    --hud-zoom: 1.15;
+  }
+
+  .complete {
+    border-top-width: calc(var(--hud-bottom) + 16px);
+  }
+}
+
+@media (min-width: 1880px) and (min-height: 1040px) {
+  :root {
+    --hud-zoom: 1.3;
+  }
+}
+
+@media (min-width: 2200px) and (min-height: 1250px) {
+  :root {
+    --hud-zoom: 1.45;
+  }
+}
+
+@media (min-width: 2400px) and (min-height: 1400px) {
+  :root {
+    --hud-zoom: 1.6;
+  }
+}
+
+@media (min-width: 3000px) and (min-height: 1650px) {
+  :root {
+    --hud-zoom: 1.85;
+  }
+}
+
+@media (min-width: 3600px) and (min-height: 1950px) {
+  :root {
+    --hud-zoom: 2.1;
+  }
+}
+
+/* Touch: last tap-target and legibility gaps found in the final sweep. */
+@media (pointer: coarse) {
+  .complete-card button {
+    min-height: 44px;
+  }
+
+  /* 44px hit area without changing the badge's layout. */
+  .attribution-link {
+    padding: 15px 6px;
+    margin: -15px -6px;
+  }
+}
+
+@media (pointer: coarse) and (min-width: 601px) {
+  .hud-button.skip {
+    font-size: 12px;
+  }
+}

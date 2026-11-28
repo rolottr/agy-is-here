@@ -1,0 +1,680 @@
+/* Desk view layout on phones, short landscape screens and while the on-screen keyboard is up.
+ *
+ * The base laptop (src/app/globals.css) is sized for desktop: a 68vh lid with a bezel and a
+ * deck, and the dialogue across the bottom. On phones that leaves the terminal log 0-150px tall
+ * and lets the dialogue cover the hint row. These rules only re-flow the desk view
+ * (.game.view-desk); desktop and tablets keep the original look.
+ *
+ * Vars set on <html> by useVisualViewport(): --vvh, --vv-top, --kb-inset and data-kb.
+ */
+
+/* ------------------------------------------------------------ phones, portrait */
+
+/* HUD button height: 38px, 44px for fingers (see the touch rules in globals.css). */
+.game.view-desk {
+  --desk-hud-size: 38px;
+}
+
+@media (pointer: coarse) {
+  .game.view-desk {
+    --desk-hud-size: 44px;
+  }
+}
+
+@media (orientation: portrait) and (max-width: 600px) {
+  .game.view-desk {
+    --desk-hud-bottom: calc(max(14px, env(safe-area-inset-top)) + var(--desk-hud-size));
+    /* The dog stands in the bottom 18% and the dialogue needs ~4 lines. */
+    --desk-dialogue: max(18dvh, calc(120px + env(safe-area-inset-bottom)));
+  }
+
+  /* --dialogue-reserve (useVisualViewport) is the room the current line really takes: a long
+     line on a small phone must not cover the hint row or a widget's button. */
+  .game.view-desk .laptop {
+    top: calc(var(--desk-hud-bottom) + 6px);
+    right: max(8px, env(safe-area-inset-right));
+    bottom: max(var(--desk-dialogue), var(--dialogue-reserve, 0px));
+    left: max(8px, env(safe-area-inset-left));
+    display: flex;
+    flex-direction: column;
+    width: auto;
+  }
+
+  .game.view-desk .laptop-lid {
+    flex: 1 1 auto;
+    height: auto;
+    min-height: 0;
+    padding: 6px 6px 8px;
+    border-radius: 14px 14px 5px 5px;
+  }
+
+  .game.view-desk .laptop-deck {
+    flex: none;
+    height: 14px;
+    margin: 0 -6px;
+    border-radius: 3px 3px 14px 14px;
+  }
+
+  /* Widget steps show a static "/model"-style label and a status line there that repeat the
+     widget: give the room to the widget, as in landscape. */
+  .game.view-desk .term[data-step-kind="widget"] .term-input {
+    display: none;
+  }
+
+  /* The whole suggestion stays readable; only a very long one scrolls inside the input
+     instead of pushing the keys out. When the lid runs out of room the log gives way first,
+     then the input box, never the hint row and its keys. */
+  .game.view-desk .term-input {
+    display: flex;
+    flex: 0 1 auto;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .game.view-desk .term-input .box {
+    flex: 0 1 auto;
+    max-height: min(16em, 38dvh);
+    overflow-y: auto;
+  }
+
+  .game.view-desk .term-input .status,
+  .game.view-desk .term-hint {
+    flex: none;
+  }
+
+  /* Speaker tag inline with the line: one line less, nothing covering the hint row. */
+  .game.view-desk .dialogue {
+    padding: 16px max(14px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom))
+      max(14px, env(safe-area-inset-left));
+    background: linear-gradient(180deg, transparent, rgb(2 3 10 / 0.86) 16px, rgb(2 3 10 / 0.97));
+  }
+
+  .game.view-desk .dialogue .speaker {
+    margin: 0 8px 0 0;
+    padding: 3px 8px 2px;
+    font-size: 12px;
+    line-height: 1;
+    letter-spacing: 0.16em;
+    vertical-align: 2px;
+    box-shadow: 3px 3px 0 rgb(0 0 0 / 0.55);
+  }
+
+  .game.view-desk .dialogue p {
+    display: inline;
+    font-size: 16px;
+    line-height: 1.36;
+  }
+}
+
+/* Keys beside the hint text when they fit, instead of on a row of their own. */
+@media (orientation: portrait) and (max-width: 600px) {
+  .game.view-desk .term-hint {
+    gap: 8px 10px;
+    padding: 8px 10px 8px 12px;
+  }
+
+  .game.view-desk .term-hint > .hint-text {
+    flex: 1 1 150px;
+    line-height: 1.6;
+  }
+
+  /* Two or three keys (Type, Fill, Enter) get their own row under the text. */
+  .game.view-desk .term-hint:has(> button + button) > .hint-text {
+    flex-basis: 100%;
+  }
+}
+
+@media (orientation: portrait) and (max-width: 600px) and (max-height: 620px) {
+  .game.view-desk .term-input .box {
+    max-height: min(14em, 40dvh);
+  }
+
+  .game.view-desk .term-input .status .model {
+    display: none;
+  }
+
+  /* Small phones: the Fill key and the "Double-tap" cue right under the box already say it,
+     so the box keeps every line for the suggestion. */
+  .game.view-desk .term:has(.term-hint .keycap + .keycap) .term-input .inline-tab-badge:not(.enter-badge) {
+    display: none;
+  }
+
+  /* The mode pill is only worth its row while it is the thing to tap. */
+  .game.view-desk .term-input .status:not(:has(.tappable-mode)) {
+    display: none;
+  }
+}
+
+@media (orientation: portrait) and (max-width: 340px) {
+  .game.view-desk .dialogue p {
+    font-size: 14px;
+  }
+}
+
+/* The narrowest phones: Type is the keyboard glyph alone, so Type, Fill and Enter share one row
+   under the instruction instead of wrapping onto two. */
+@media (orientation: portrait) and (max-width: 360px) {
+  .game.view-desk .term-hint .mobile-kbd-btn {
+    min-width: 44px;
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+
+  .game.view-desk .term-hint .mobile-kbd-btn .kbd-label {
+    display: none;
+  }
+
+  .game.view-desk .term-hint .mobile-kbd-btn > [aria-hidden] {
+    font-size: 1.8em;
+    line-height: 1;
+  }
+}
+
+/* Keycaps and command pills inside a compact dialogue line stay readable. */
+@media (max-width: 600px), (max-height: 500px) {
+  .game.view-desk .dialogue .sub-key,
+  .game.view-desk .dialogue .sub-cmd {
+    font-size: max(12px, 0.8em);
+  }
+}
+
+/* -------------------------------------------------- phones and small windows, landscape */
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .game.view-desk {
+    --desk-top: max(4px, env(safe-area-inset-top));
+    --desk-hud-bottom: calc(max(14px, env(safe-area-inset-top)) + var(--desk-hud-size));
+  }
+
+  .game.view-desk .laptop {
+    top: var(--desk-top);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .game.view-desk .laptop-lid {
+    flex: 1 1 auto;
+    height: auto;
+    min-height: 0;
+    padding: 3px;
+    border-radius: 12px;
+  }
+
+  .game.view-desk .laptop-deck {
+    display: none;
+  }
+
+  .game.view-desk .laptop-screen {
+    border-radius: 9px;
+  }
+
+  /* The title bar is the strip the HUD buttons sit in, so they never cover the log: as tall as
+     the HUD plus the same gap above and below it. */
+  .game.view-desk .term-bar {
+    min-height: calc(var(--desk-hud-size) + 2 * (max(14px, env(safe-area-inset-top)) - var(--desk-top) - 3px));
+    padding: 0 12px;
+  }
+
+  .game.view-desk .term-body {
+    padding: 8px 12px 6px;
+  }
+
+  /* Input and status on one row; the model name is decoration here. When the lid runs out of
+     room the log gives way first, then the input box (its text scrolls inside it), never the
+     hint row and its keys. */
+  .game.view-desk .term-input {
+    display: flex;
+    flex: 0 1 auto;
+    align-items: stretch;
+    gap: 8px;
+    min-height: 0;
+    padding: 4px 8px;
+  }
+
+  .game.view-desk .term-input .box {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 36px;
+    max-height: 48dvh;
+    padding: 0.32em 0.65em;
+    overflow-y: auto;
+  }
+
+  .game.view-desk .term-input .status {
+    flex: none;
+    flex-wrap: nowrap;
+    align-self: center;
+    gap: 6px;
+    padding-top: 0;
+  }
+
+  .game.view-desk .term-input .status .model {
+    display: none;
+  }
+
+  /* Widget steps show a static "/model"-style label there: give the row to the widget. */
+  .game.view-desk .term[data-step-kind="widget"] .term-input {
+    display: none;
+  }
+
+  /* One compact hint row: the whole instruction (no clamping, WebKit adds a stray ellipsis
+     after a trailing keycap), keys on the right. */
+  .game.view-desk .term-hint {
+    flex: none;
+    flex-wrap: nowrap;
+    gap: 8px;
+    padding: 4px 8px 4px 12px;
+    font-size: 13px;
+  }
+
+  .game.view-desk .term-hint > .hint-text {
+    flex: 1 1 auto;
+    min-width: 0;
+    line-height: 1.5;
+  }
+
+  .game.view-desk .term-hint .hint-key,
+  .game.view-desk .term-hint .hint-cmd,
+  .game.view-desk .term-hint .hint-mode {
+    padding-top: 0;
+    padding-bottom: 0;
+    line-height: 1.3;
+  }
+
+  .game.view-desk .term-hint .keycap,
+  .game.view-desk .term-hint .mobile-kbd-btn {
+    flex: none;
+    min-height: 44px;
+    padding: 4px 12px;
+  }
+
+  /* Type is the keyboard glyph alone here (the prompt box opens the keyboard too): its label's
+     room goes to the instruction, which then fits on two lines next to Fill and Enter. */
+  .game.view-desk .term-hint .mobile-kbd-btn {
+    min-width: 44px;
+    padding: 4px 10px;
+  }
+
+  .game.view-desk .term-hint .mobile-kbd-btn .kbd-label {
+    display: none;
+  }
+
+  .game.view-desk .term-hint .mobile-kbd-btn > [aria-hidden] {
+    font-size: 1.8em;
+    line-height: 1;
+  }
+
+  /* The Fill key and the hint's "Double-tap" cue already say it: the prompt box keeps its few
+     lines for the suggestion instead of a cue that would sit cut off under it. */
+  .game.view-desk .term:has(.term-hint .keycap + .keycap) .term-input .inline-tab-badge:not(.enter-badge) {
+    display: none;
+  }
+
+  /* Compact dialogue: inline speaker tag, smaller type. */
+  .game.view-desk .dialogue .speaker {
+    margin: 0 8px 0 0;
+    padding: 3px 7px 2px;
+    line-height: 1;
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    vertical-align: 2px;
+    box-shadow: 3px 3px 0 rgb(0 0 0 / 0.55);
+  }
+
+  .game.view-desk .dialogue p {
+    display: inline;
+    min-height: 0;
+    font-size: 15px;
+    line-height: 1.34;
+  }
+}
+
+/* The HUD sits inside the terminal's title bar, its right end 8px in from the laptop's edge, so
+   it never straddles the frame (useHudReserve() then truncates the title before it). The
+   laptop's right edge: the dialogue column (under 900px wide) or the 21vw gutter (900px up).
+   While a completion card is open the HUD goes back to the corner, above the card. */
+@media (orientation: landscape) and (max-height: 500px) {
+  body:has(.game.view-desk):not(:has(.complete)) .hud-bar {
+    right: calc(21vw + 3px + 8px);
+  }
+}
+
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 899.98px) {
+  body:has(.game.view-desk):not(:has(.complete)) .hud-bar {
+    right: calc(clamp(190px, 31vw, 290px) + max(10px, env(safe-area-inset-right)) + 3px + 8px);
+  }
+}
+
+/* Under 900px wide the scene draws no hero beside the laptop, so the dialogue moves into a
+   column on the right (from the top: the HUD is in the title bar) and the terminal gets the
+   full height. */
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 899.98px) {
+  .game.view-desk {
+    --desk-side: clamp(190px, 31vw, 290px);
+  }
+
+  .game.view-desk .laptop {
+    right: calc(var(--desk-side) + max(10px, env(safe-area-inset-right)));
+    bottom: max(4px, env(safe-area-inset-bottom));
+    left: max(6px, env(safe-area-inset-left));
+    width: auto;
+  }
+
+  .game.view-desk .dialogue {
+    top: var(--desk-top);
+    right: max(8px, env(safe-area-inset-right));
+    bottom: auto;
+    left: auto;
+    width: var(--desk-side);
+    max-height: calc(100% - var(--desk-top) - max(8px, env(safe-area-inset-bottom)));
+    overflow: hidden;
+    padding: 10px 12px 11px;
+    border: 1px solid rgb(255 255 255 / 0.1);
+    border-radius: 12px;
+    background: rgb(3 5 14 / 0.86);
+    box-shadow: 0 14px 34px rgb(0 0 0 / 0.5);
+  }
+
+  .game.view-desk .dialogue .speaker {
+    display: table;
+    margin: 0 0 7px;
+  }
+
+  .game.view-desk .dialogue p {
+    display: block;
+    font-size: 15px;
+  }
+
+  .game.view-desk .dialogue-inner {
+    max-width: none;
+  }
+}
+
+/* 900px and wider: the hero and the dog stand in the gutters, the dialogue goes under the
+   laptop as a compact band and the lid takes the rest of the height. */
+@media (orientation: landscape) and (max-height: 500px) and (min-width: 900px) {
+  .game.view-desk .laptop {
+    bottom: max(calc(92px + env(safe-area-inset-bottom)), var(--dialogue-reserve, 0px));
+  }
+
+  .game.view-desk .dialogue {
+    padding: 12px 0 max(8px, env(safe-area-inset-bottom));
+    background: linear-gradient(180deg, transparent, rgb(2 3 10 / 0.86) 12px, rgb(2 3 10 / 0.96));
+  }
+
+  .game.view-desk .dialogue-inner {
+    max-width: 57.5vw;
+  }
+}
+
+/* ----------------------------------------------------- on-screen keyboard is up */
+
+/* The laptop fills the part of the screen the keyboard leaves visible. The dialogue and the
+   HUD step aside while typing; the terminal hint keeps saying what to do. */
+html[data-kb] .game.view-desk .laptop {
+  position: fixed;
+  /* Above the front scene layer (the characters), which would otherwise cover the keys. */
+  z-index: 25;
+  top: calc(var(--vv-top, 0px) + 4px);
+  bottom: auto;
+  display: flex;
+  flex-direction: column;
+  height: calc(var(--vvh, 100dvh) - 8px);
+}
+
+html[data-kb] .game.view-desk .laptop-lid {
+  flex: 1 1 auto;
+  height: auto;
+  min-height: 0;
+  padding: 3px;
+  border-radius: 12px;
+}
+
+html[data-kb] .game.view-desk .dialogue,
+html[data-kb] .hud-bar,
+html[data-kb] .attribution-badge {
+  visibility: hidden;
+}
+
+/* The deck takes no room either: the lid gets all of it. */
+html[data-kb] .game.view-desk .laptop-deck {
+  display: none;
+}
+
+html[data-kb] .game.view-desk .term-bar {
+  min-height: 0;
+  padding: 5px 12px;
+}
+
+html[data-kb] .game.view-desk .term-bar > * {
+  visibility: visible;
+}
+
+html[data-kb] .game.view-desk .term-input .status {
+  display: none;
+}
+
+html[data-kb] .game.view-desk .term-input .box {
+  max-height: min(10em, calc(var(--vvh, 100dvh) * 0.36));
+  overflow-y: auto;
+}
+
+/* The player is typing: the Fill / Enter keys in the hint row (and the keyboard's own send key)
+   do the badge's job, so the box keeps its few lines for the text. */
+html[data-kb] .game.view-desk .term-input .inline-tab-badge,
+html[data-kb] .game.view-desk .term-hint .mobile-kbd-btn {
+  display: none;
+}
+
+/* Phone landscape leaves ~80-200px: one line saying what to do, then the input and its send
+   keys on one row, across the full width. */
+/* Sized by its content (about 70px), not by --vvh: iOS reports a stale, far too small visual
+   viewport after rotating with the keyboard up, and the content must not be cut to it. */
+html[data-kb="tiny"] .game.view-desk .laptop {
+  top: var(--vv-top, 0px);
+  right: env(safe-area-inset-right);
+  left: env(safe-area-inset-left);
+  width: auto;
+  height: auto;
+  min-height: var(--vvh, 0px);
+}
+
+html[data-kb="tiny"] .game.view-desk .laptop-lid {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  border-radius: 0;
+}
+
+html[data-kb="tiny"] .game.view-desk .laptop-screen {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  height: auto;
+  border-radius: 0;
+}
+
+html[data-kb="tiny"] .game.view-desk .term {
+  flex: 1 1 auto;
+  height: auto;
+  flex-flow: row wrap;
+  place-content: center;
+  align-items: center;
+  gap: 3px 6px;
+  padding: 3px 8px;
+  background: linear-gradient(90deg, rgb(250 204 21 / 0.16), rgb(56 189 248 / 0.1) 55%, rgb(250 204 21 / 0.12)), #070a14;
+}
+
+html[data-kb="tiny"] .game.view-desk .term-bar,
+html[data-kb="tiny"] .game.view-desk .term-body,
+html[data-kb="tiny"] .game.view-desk .term-input .status {
+  display: none;
+}
+
+/* The hint row's text and keys join the terminal's own row so the text can sit on top. */
+html[data-kb="tiny"] .game.view-desk .term-hint {
+  display: contents;
+}
+
+html[data-kb="tiny"] .game.view-desk .term-hint > .hint-text {
+  display: block;
+  flex: 1 0 100%;
+  order: -1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  -webkit-line-clamp: none;
+  line-clamp: none;
+}
+
+html[data-kb="tiny"] .game.view-desk .term-hint .hint-key,
+html[data-kb="tiny"] .game.view-desk .term-hint .hint-cmd,
+html[data-kb="tiny"] .game.view-desk .term-hint .hint-mode {
+  padding-top: 0;
+  padding-bottom: 0;
+  line-height: 1.25;
+  box-shadow: none;
+}
+
+html[data-kb="tiny"] .game.view-desk .term-input {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0;
+}
+
+html[data-kb="tiny"] .game.view-desk .term-input .box {
+  min-height: 44px;
+  max-height: max(44px, calc(var(--vvh, 100dvh) - 32px));
+  overflow-y: auto;
+}
+
+html[data-kb="tiny"] .game.view-desk .term-hint > button {
+  flex: none;
+  min-height: 44px;
+}
+
+/* A shell step (`agy`, `agy --sandbox`) types into the log's live prompt line, not an input box:
+   that line stays, on the row with Fill / Enter, and the instruction gives way (the dialogue and
+   the hint said it before the keyboard came up). */
+html[data-kb="tiny"] .game.view-desk .term:has(.shell-live) .term-body {
+  display: block;
+  flex: 1 1 0;
+  min-width: 0;
+  max-height: max(44px, calc(var(--vvh, 100dvh) - 12px));
+  padding: 0;
+  overflow-y: auto;
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+html[data-kb="tiny"] .game.view-desk .term:has(.shell-live) .term-body > div > :not(.shell-live),
+html[data-kb="tiny"] .game.view-desk .term:has(.shell-live) .shell-live .inline-tab-badge,
+html[data-kb="tiny"] .game.view-desk .term:has(.shell-live) .term-hint > .hint-text {
+  display: none;
+}
+
+/* ------------------------------------------------ Touch: slim keys, every cue shown once */
+
+/* The hint row's keys are drawn about 34px tall; an invisible halo keeps the 44px touch target. */
+.term[data-touch] .term-hint .keycap,
+.term[data-touch] .term-hint .mobile-kbd-btn {
+  position: relative;
+  min-height: 34px;
+  padding: 3px 14px 2px;
+  line-height: 1.2;
+}
+
+.term[data-touch] .term-hint .keycap {
+  border-bottom-width: 2px;
+}
+
+.term[data-touch] .term-hint .keycap::after,
+.term[data-touch] .term-hint .mobile-kbd-btn::after {
+  content: "";
+  position: absolute;
+  inset: -5px -3px;
+}
+
+.term[data-touch] .term-hint .mobile-kbd-btn:disabled,
+.term[data-touch] .term-hint .keycap:disabled {
+  opacity: 0.45;
+}
+
+/* Chapter 3 on, a typing step's row holds only its keys (Type, Enter): they sit on the right. */
+.term[data-touch] .term-hint[data-keys-only] {
+  justify-content: flex-end;
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+/* The inline "👆👆 Double-tap" cue (Chapters 1-2) is a slim chip, not a second big button; the
+   halo keeps it easy to hit. */
+.term[data-touch] .inline-tab-badge,
+.term[data-touch] .term-input .inline-tab-badge {
+  position: relative;
+  min-height: 24px;
+  padding: 1px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  line-height: 1.25;
+}
+
+.term[data-touch] .term-input .inline-tab-badge {
+  margin: 6px 0 0;
+}
+
+.term[data-touch] .inline-tab-badge:not(.enter-badge) {
+  letter-spacing: -0.12em;
+}
+
+.term[data-touch] .inline-tab-badge::after {
+  content: "";
+  position: absolute;
+  inset: -10px -4px;
+}
+
+/* Chapter 3 on: the double-tap reminder is this mark in the title bar, and nothing else. It
+   pulses while a double-tap would fill a suggestion. */
+.term-bar .term-dbltap-mark {
+  flex: none;
+  margin-left: auto;
+  padding-left: 8px;
+  font-size: 14px;
+  line-height: 1;
+  letter-spacing: -0.14em;
+  opacity: 0.72;
+  filter: drop-shadow(0 0 4px rgb(250 204 21 / 0.45));
+}
+
+.term-bar .term-dbltap-mark.glow {
+  opacity: 1;
+  animation: dbltap-nudge 1.8s ease-in-out infinite;
+}
+
+@keyframes dbltap-nudge {
+  0%,
+  30%,
+  56%,
+  100% {
+    transform: none;
+  }
+  18%,
+  44% {
+    transform: translateY(1px) scale(0.92);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .term-bar .term-dbltap-mark.glow {
+    animation: none;
+  }
+}
+
+/* Touch: a "⏎ Enter" (or "👆 Tap") chip inside a tappable row only repeats the hint row's key;
+   the row itself is the button. */
+.term[data-touch] .term-body .inline-key {
+  display: none;
+}

@@ -1,0 +1,44 @@
+{
+  "en": {
+    "hero": {
+      "ch5_arrive": "Good afternoon, Doctor Carmen! Mia is walking so much better already, and she wanted to say hello.",
+      "ch5_manual": "Forty shelter dogs all need verified vaccine and microchip records, and typing every single certificate by hand would take forever.",
+      "ch5_prompt_intro": "We have real clinic data straight from Doctor Carmen. Let us wire these verified vet passports into our local Paws build.",
+      "ch5_celebrate": "Every dog in our Paws prototype now carries a real clinic seal and microchip badge. Once we launch, families will adopt with total peace of mind.",
+      "ch5_oops_fill": "Hmm, that's not about Paws. Press Tab for my idea, or try again.",
+      "ch5_oops_fill@touch": "Hmm, that's not about Paws. Double-tap for my idea, or try again."
+    },
+    "carmen": {
+      "ch5_check": "Look at that bright little face, Mia! Your paw healed cleanly — bandage off! And since our clinic treats all forty shelter dogs, every record is officially on file.",
+      "ch5_server": "Our Ruzafa clinic already exposes a secure MCP server with live vaccine and municipal microchip tools. Your agent can query it directly.",
+      "ch5_proud": "Bravo! Seeing our official clinic passport seal right beside Mia will make every adopter trust the shelter from the first click."
+    },
+    "aggy": {
+      "ch5_open_mcp": "Ooh, an external clinic server! Open /mcp in the slash menu so I can read mcp_config.json and discover Doctor Carmen's tools.",
+      "ch5_connect_tools": "Now connect to valencia-vet-mcp and run both tools! Watch live verified JSON stream straight from the clinic into our session.",
+      "ch5_wire_prompt": "Both clinic tools returned verified records! Now tell me in plain words to display Vet Passport badges on Mia and the shelter dogs.",
+      "ch5_next": "That is the magic of MCP: I never guess medical facts when I can ask a real tool. Next up, let us build reusable rescue skills at Turia Park!"
+    }
+  },
+  "es": {
+    "hero": {
+      "ch5_arrive": "¡Buenas tardes, doctora Carmen! Mia ya camina muchísimo mejor y quería pasar a saludarte.",
+      "ch5_manual": "Cuarenta perros del refugio necesitan sus vacunas y microchips verificados, y copiar cada cartilla a mano nos llevaría días enteros.",
+      "ch5_prompt_intro": "Ya tenemos datos reales directos de la clínica de la doctora Carmen. Vamos a conectar estos pasaportes veterinarios en nuestra copia local de Huellas.",
+      "ch5_celebrate": "Ahora cada perro en nuestro prototipo de Huellas lleva su sello clínico real y su microchip verificado. Cuando lancemos, las familias adoptarán con total confianza.",
+      "ch5_oops_fill": "Mmm, eso no va de Huellas. Pulsa Tab para mi idea, o prueba otra vez.",
+      "ch5_oops_fill@touch": "Mmm, eso no va de Huellas. Haz doble toque para mi idea, o prueba otra vez."
+    },
+    "carmen": {
+      "ch5_check": "¡Mira qué carita tan alegre tiene Mia! Su patita ha curado genial, ¡fuera vendaje! Y como nuestra clínica atiende a los cuarenta perros del refugio, todo consta ya en el archivo.",
+      "ch5_server": "Nuestra clínica de Ruzafa ya ofrece un servidor MCP seguro con consultas de vacunas y microchip municipal. Tu agente puede consultarlo directo.",
+      "ch5_proud": "¡Bravo! Ver el sello oficial de nuestra clínica junto a Mia hará que cada familia adoptante confíe en el refugio desde el primer clic."
+    },
+    "aggy": {
+      "ch5_open_mcp": "¡Uy, un servidor clínico externo! Abre /mcp en el menú slash para leer mcp_config.json y descubrir las herramientas de la doctora Carmen.",
+      "ch5_connect_tools": "¡Ahora conecta valencia-vet-mcp y ejecuta las dos herramientas! Verás llegar el JSON verificado en directo desde la clínica.",
+      "ch5_wire_prompt": "¡Las dos consultas han devuelto datos verificados! Ahora pídeme con tus palabras añadir las insignias de Pasaporte Veterinario en Huellas.",
+      "ch5_next": "Esa es la magia de MCP: nunca invento datos médicos cuando puedo consultar una herramienta real. ¡Siguiente parada, skills reutilizables en el Turia!"
+    }
+  }
+}

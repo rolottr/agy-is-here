@@ -1,0 +1,62 @@
+{
+  "en": {
+    "hero": {
+      "ch2_morning": "Morning light in Ruzafa! After our late-night call, Elena from the shelter just texted us photos of Canela and Toby and invited us over at noon.",
+      "ch2_quiz_idea": "Before we head to Elena's shelter office, let us add Canela and Toby alongside Mia in an Adoption Matchmaker Quiz so families find their perfect match.",
+      "ch2_grill_answer": "Smart questions! Let me pick how Valencia families should answer the matchmaker quiz.",
+      "ch2_q1_pick_quick_cards": "Let's go with three rapid visual cards for space, energy, and routine so it feels instant on mobile.",
+      "ch2_q1_pick_sliders": "Let's use interactive lifestyle sliders with a live match score so families feel every tweak.",
+      "ch2_q1_pick_chat_wizard": "Let's build a friendly step-by-step shelter interview so new adopters feel welcomed right away.",
+      "ch2_q2_pick_why_match": "Let's lead with clear 'Why you match' tags and Mia's story to build instant trust with families.",
+      "ch2_q2_pick_vet_ready": "Let's put vet-checked status and neighborhood distance right at the top for Ruzafa and Turia.",
+      "ch2_q2_pick_meet_now": "Let's highlight a one-tap weekend meet-and-greet slot so families can visit the dogs fast.",
+      "ch2_oops": "Oops, my coffee brain wandered off! Let me type the real matchmaker prompt and you just press Enter.",
+      "ch2_oops@touch": "Oops, my coffee brain wandered off! Let me type the real matchmaker prompt and you just tap Enter.",
+      "ch2_preview_done": "Look at that matchmaker quiz running locally on Paws! Wait until Elena sees how fast families will find their match.",
+      "ch2_oops_fill": "Hmm, that's not about Paws. Press Tab for my idea, or try again.",
+      "ch2_oops_fill@touch": "Hmm, that's not about Paws. Double-tap for my idea, or try again."
+    },
+    "aggy": {
+      "ch2_brain_intro": "Time for trick number two! You can pick my brain with /model and tune how deeply I think with /effort.",
+      "ch2_slash_pick": "Open the slash menu and choose /model so you can compare speed against deep reasoning.",
+      "ch2_model_pick": "Test-drive my Google brains! Try Turbo Speed with Gemini 4 Hydrogen or /effort low, then Deep Thinking with Gemini 4 Carbon on high, and watch me react before you press Enter!",
+      "ch2_model_pick@touch": "Test-drive my Google brains! Try Turbo Speed with Gemini 4 Hydrogen or /effort low, then Deep Thinking with Gemini 4 Carbon on high, and watch me react before you tap Lock In!",
+      "ch2_grill_intro": "Before I touch code, pick /grill-me so I can interview you with two quick questions to sharpen the spec.",
+      "ch2_grill_q1": "First question for our spec: how should Valencia adopters answer the Matchmaker Quiz?",
+      "ch2_grill_q2": "Second question: what should the top match highlight first on each puppy card?",
+      "ch2_prompt_build": "Great spec! Now describe the Adoption Matchmaker Quiz in your own words, or press Tab and Enter to build it.",
+      "ch2_prompt_build@touch": "Great spec! Now describe the Adoption Matchmaker Quiz in your own words, or double-tap and tap Enter to build it.",
+      "ch2_next": "Right brain, crisp spec, working prototype! Next stop is the Valencia shelter office to demo Paws to Elena and set house rules."
+    }
+  },
+  "es": {
+    "hero": {
+      "ch2_morning": "¡Mañana de sol en Ruzafa! Tras nuestra llamada de anoche, Elena del refugio nos acaba de enviar fotos de Canela y Toby y nos invita al mediodía.",
+      "ch2_quiz_idea": "Antes de ir a la oficina de Elena, añadamos a Canela y Toby junto a Mia en un test de adopción para que cada familia encuentre a su perro ideal.",
+      "ch2_grill_answer": "¡Buenas preguntas! Déjame elegir cómo deberían responder las familias de Valencia al test de afinidad.",
+      "ch2_q1_pick_quick_cards": "Vamos con tres tarjetas visuales rápidas de espacio, energía y rutina para que vuele en móvil.",
+      "ch2_q1_pick_sliders": "Usemos controles interactivos de estilo de vida con afinidad en vivo para notar cada ajuste.",
+      "ch2_q1_pick_chat_wizard": "Hagamos una entrevista amable paso a paso del refugio para que las familias se sientan acompañadas.",
+      "ch2_q2_pick_why_match": "Destaquemos las etiquetas de afinidad y la historia de Mia para generar confianza al instante.",
+      "ch2_q2_pick_vet_ready": "Pongamos arriba del todo el estado veterinario y la distancia por barrio en Ruzafa y el Turia.",
+      "ch2_q2_pick_meet_now": "Destaquemos la cita en un toque para el fin de semana y así las familias puedan conocerlos rápido.",
+      "ch2_oops": "¡Ups, se me fue el santo al cielo con el café! Te escribo la idea del test y tú solo pulsa Enter.",
+      "ch2_oops@touch": "¡Ups, se me fue el santo al cielo con el café! Te escribo la idea del test y tú solo toca Enter.",
+      "ch2_preview_done": "¡Mira ese test de adopción funcionando en local en Huellas! Verás cuando Elena vea lo rápido que las familias encontrarán a su compañero ideal.",
+      "ch2_oops_fill": "Mmm, eso no va de Huellas. Pulsa Tab para mi idea, o prueba otra vez.",
+      "ch2_oops_fill@touch": "Mmm, eso no va de Huellas. Haz doble toque para mi idea, o prueba otra vez."
+    },
+    "aggy": {
+      "ch2_brain_intro": "¡Hora del segundo truco! Puedes elegir mi cerebro con /model y ajustar cuánto profundizo con /effort.",
+      "ch2_slash_pick": "Abre el menú de comandos y elige /model para comparar velocidad frente a razonamiento profundo.",
+      "ch2_model_pick": "¡Pon a prueba mis cerebros de Google! Prueba Velocidad Turbo con Gemini 4 Hydrogen o /effort bajo, luego Pensar a Fondo con Gemini 4 Carbon en alto, y mírame reaccionar antes de pulsar Enter.",
+      "ch2_model_pick@touch": "¡Pon a prueba mis cerebros de Google! Prueba Velocidad Turbo con Gemini 4 Hydrogen o /effort bajo, luego Pensar a Fondo con Gemini 4 Carbon en alto, y mírame reaccionar antes de tocar Fijar.",
+      "ch2_grill_intro": "Antes de escribir código, elige /grill-me para hacerte dos preguntas rápidas y afinar el diseño.",
+      "ch2_grill_q1": "Primera pregunta para afinar el diseño: ¿cómo deberían responder las familias de Valencia al test de afinidad?",
+      "ch2_grill_q2": "Segunda pregunta: ¿qué debería destacar primero la ficha del perro más compatible?",
+      "ch2_prompt_build": "¡Diseño redondo! Ahora describe el test de adopción con tus palabras, o pulsa Tab y Enter para construirlo.",
+      "ch2_prompt_build@touch": "¡Diseño redondo! Ahora describe el test de adopción con tus palabras, o haz doble toque y toca Enter para construirlo.",
+      "ch2_next": "¡Cerebro elegido, diseño claro y prototipo listo! Próxima parada: la oficina del refugio para enseñarle Huellas a Elena y fijar las reglas."
+    }
+  }
+}
